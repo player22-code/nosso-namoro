@@ -6,7 +6,20 @@
 <link rel="preload" as="image" href="inicio-quarto-rosa.webp" fetchpriority="high">
 <link rel="prefetch" as="image" href="imagens/quarto_acordado.webp">
 <link rel="prefetch" as="image" href="imagens/quarto_dormindo.webp">
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#b37a9f"><title>Nossa História ❤️</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="nh-release" content="20261229-mobile-care-v2">
+<script id="nh-phone-viewport">
+(()=>{'use strict';
+ const preference=new URLSearchParams(location.search).get('mobile');
+ const physicalPhone=()=>navigator.userAgentData?.mobile===true||/Android.*Mobile|iPhone|iPod|Windows Phone/i.test(navigator.userAgent)||(navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<=700);
+ const responsive=()=>matchMedia('(max-width:760px), (max-width:950px) and (max-height:600px) and (hover:none) and (pointer:coarse)').matches;
+ window.nhMobileLayout=()=>preference==='1'||(preference!=='0'&&(physicalPhone()||responsive()));
+ const viewport=document.querySelector('meta[name="viewport"]');
+ const setViewport=()=>{if(!viewport||!window.nhMobileLayout())return;const w=Math.round(screen.width);if(w>=280&&w<=760&&window.innerWidth>w*1.35){const value='width='+w+', initial-scale=1, viewport-fit=cover';if(viewport.content!==value)viewport.content=value;}};
+ setViewport();
+ window.addEventListener('orientationchange',()=>{if(viewport){viewport.content='width=device-width, initial-scale=1.0, viewport-fit=cover';requestAnimationFrame(setViewport)}},{passive:true});
+})();
+</script><meta name="theme-color" content="#b37a9f"><title>Nossa História ❤️</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#fff5f7;color:#51343d;text-align:center}
@@ -3501,7 +3514,7 @@ body[data-interface="vidro"] #conteudo-privado button#modo-abrir-opcoes{border:0
  document.addEventListener('pointerdown',e=>{if(owner&&wanted&&musica.paused&&faixaAtual>=0&&!e.target.closest('#alternar-musica,.faixa-musica,#proxima-musica,#chat-ligar,#chat-video,#voz-tela'))musica.play().catch(()=>{});},{passive:true});
  if(typeof usuario!=='undefined')window.nhPreferencias.entrar(usuario);
 })();
-</script><script>window.NH_PATCH_BRIDGE={context:()=>({storyId:historiaAtual?.historia_id||null,userId:usuario?.id||null,modo:modoAtual}),rpc:async(nome,args)=>{const {data,error}=await db.rpc(nome,args);if(error)throw error;return data;},subscribe:(story,fn)=>{const ch=db.channel('patch-jogo-'+story).on('postgres_changes',{event:'*',schema:'public',table:'patch_estado',filter:'story_id=eq.'+story},fn).on('postgres_changes',{event:'*',schema:'public',table:'patch_inventario',filter:'story_id=eq.'+story},fn).subscribe();return ()=>db.removeChannel(ch);}};</script><script type="module" src="patch-game.js"></script><script defer src="poupy/pet-art.js?v=20261126-motion-v4"></script><script defer src="poupy/game.js?v=20261229-care-v1"></script><script id="nh-celestial-script">(()=>{'use strict';function start(){const hero=document.querySelector('body[data-interface="vidro"] > header.nh-hero-referencia');if(!hero||hero.querySelector('.nh-celestial'))return;const wrap=document.createElement('div');wrap.className='nh-celestial';wrap.setAttribute('aria-hidden','true');wrap.innerHTML='<span class="nh-celestial__stars"></span><span class="nh-celestial__sun"></span><span class="nh-celestial__moon"></span>';hero.prepend(wrap);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();})();</script><script defer src="nh-theme-film.js?v=20261126-visual3"></script><style id="nh-desktop-workspace">
+</script><script>window.NH_PATCH_BRIDGE={context:()=>({storyId:historiaAtual?.historia_id||null,userId:usuario?.id||null,modo:modoAtual}),rpc:async(nome,args)=>{const {data,error}=await db.rpc(nome,args);if(error)throw error;return data;},subscribe:(story,fn)=>{const ch=db.channel('patch-jogo-'+story).on('postgres_changes',{event:'*',schema:'public',table:'patch_estado',filter:'story_id=eq.'+story},fn).on('postgres_changes',{event:'*',schema:'public',table:'patch_inventario',filter:'story_id=eq.'+story},fn).subscribe();return ()=>db.removeChannel(ch);}};</script><script type="module" src="patch-game.js"></script><script defer src="poupy/pet-art.js?v=20261126-motion-v4"></script><script defer src="poupy/game.js?v=20261229-care-v2"></script><script id="nh-celestial-script">(()=>{'use strict';function start(){const hero=document.querySelector('body[data-interface="vidro"] > header.nh-hero-referencia');if(!hero||hero.querySelector('.nh-celestial'))return;const wrap=document.createElement('div');wrap.className='nh-celestial';wrap.setAttribute('aria-hidden','true');wrap.innerHTML='<span class="nh-celestial__stars"></span><span class="nh-celestial__sun"></span><span class="nh-celestial__moon"></span>';hero.prepend(wrap);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();})();</script><script defer src="nh-theme-film.js?v=20261126-visual3"></script><style id="nh-desktop-workspace">
 /* NH desktop workspace — visual layer only; mobile and application logic unchanged. */
 @media (min-width: 900px) {
  body[data-interface="vidro"] { --desk-edge:max(24px,calc((100vw - 1480px)/2)); --desk-side:clamp(180px,17vw,228px); --desk-gap:24px; --desk-right:76px; --desk-left:calc(var(--desk-edge) + var(--desk-side) + var(--desk-gap)); --ui-float-bottom:24px; }
@@ -4014,4 +4027,4 @@ for(const event of ['playing','seeked','canplay'])audio.addEventListener(event,(
 for(const event of ['pause','ended','waiting','seeking','emptied','loadstart','error','abort'])audio.addEventListener(event,()=>spin(false));
 audio.addEventListener('timeupdate',()=>spin(playable()));
 spin(playable());
-})();</script><link rel="stylesheet" href="nh-mobile-app.css?v=20261229-1"><script src="nh-mobile-app.js?v=20261229-1"></script></body></html>
+})();</script><link rel="stylesheet" href="nh-mobile-app.css?v=20261229-2"><script src="nh-mobile-app.js?v=20261229-2"></script></body></html>

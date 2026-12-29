@@ -3,6 +3,10 @@
 (() => {
   'use strict';
   const media = matchMedia('(max-width: 760px), (max-width: 950px) and (max-height: 600px) and (hover: none) and (pointer: coarse)');
+  // Use the physical device as well as the viewport: Android browsers can
+  // report a desktop-sized layout viewport even on a phone.
+  const mobileRequested = () => typeof window.nhMobileLayout === 'function'
+    ? window.nhMobileLayout() : media.matches;
   const by = id => document.getElementById(id);
   const body = document.body;
   const originalNav = by('nh-clean-nav'), dashboard = by('nh-clean-dashboard'), panel = by('historia-painel');
@@ -110,7 +114,7 @@
     sheet.showModal();dock.querySelector('[data-mobile-action="mais"]')?.setAttribute('aria-expanded','true');
   }
   function handle(e){
-    const control=e.target.closest('[data-mobile-action]');if(!control||!activeMode||!media.matches)return;
+    const control=e.target.closest('[data-mobile-action]');if(!control||!activeMode||!mobileRequested())return;
     e.preventDefault();
     const key=control.dataset.mobileAction;const isCouple=activeMode==='casal';
     if(key==='mais'){openSheet();return}
@@ -133,16 +137,18 @@
     queue();
   }
   function setDock(mode){
-    const items=mode==='casal'?[['inicio','home','Início'],['galeria','gallery','Memórias'],['chat','chat','Chat'],['mais','more','Mais']]:[['inicio','home','Início'],['pet','pet','Pet'],['jogos','games','Jogos'],['mais','more','Mais']];
+    const items=mode==='casal'?[['inicio','home','Início'],['galeria','gallery','Memórias'],['pet','pet','Pet'],['chat','chat','Chat'],['mais','more','Mais']]:[['inicio','home','Início'],['pet','pet','Pet'],['jogos','games','Jogos'],['mais','more','Mais']];
     dock.innerHTML=items.map(([key,glyph,label])=>button(key,glyph,label,'nh-mob-dock-btn')).join('');
     const more=dock.querySelector('[data-mobile-action="mais"]');more.setAttribute('aria-haspopup','dialog');more.setAttribute('aria-controls','nh-mobile-sheet');more.setAttribute('aria-expanded','false');
   }
   function queue(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;sync()})}
   function sync(){
-    if(!media.matches&&!mounted)return;
-    if(media.matches)build();
+    const onPhone=mobileRequested();
+    body.classList.toggle('nh-mobile-view',onPhone);
+    if(!onPhone&&!mounted)return;
+    if(onPhone)build();
     if(!mounted)return;
-    const mode=media.matches?(couple()?'casal':solo()?'solo':''):'';
+    const mode=onPhone?(couple()?'casal':solo()?'solo':''):'';
     if(mode!==activeMode){
       if(sheet.open)sheet.close();
       activeMode=mode;soloPet=false;lastTab='';body.classList.remove('nh-mobile-mode-open');
@@ -157,7 +163,7 @@
     const tab=body.dataset.aba||'inicio';const ws=body.dataset.nhWorkspace||'inicio';
     if(mode==='solo'&&tab!==lastTab&&tab!=='inicio')soloPet=false;
     lastTab=tab;
-    const selected=mode==='casal'?(ws==='chat'?'chat':tab==='galeria'?'galeria':tab==='inicio'&&(ws==='inicio'||ws==='data')?'inicio':'mais'):(tab==='jogos'?'jogos':tab==='inicio'?(soloPet?'pet':'inicio'):'mais');
+    const selected=mode==='casal'?(ws==='chat'?'chat':ws==='pet'?'pet':tab==='galeria'?'galeria':tab==='inicio'&&(ws==='inicio'||ws==='data')?'inicio':'mais'):(tab==='jogos'?'jogos':tab==='inicio'?(soloPet?'pet':'inicio'):'mais');
     dock.querySelectorAll('button').forEach(b=>{const on=b.dataset.mobileAction===selected;if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
     const dark=body.classList.contains('tema-escuro');const theme=top.querySelector('[data-mobile-action="tema"]');const themeName=dark?'sun':'moon';if(theme.dataset.themeIcon!==themeName){theme.dataset.themeIcon=themeName;theme.innerHTML=icon(themeName)}
     const vv=window.visualViewport;const active=document.activeElement;
@@ -165,5 +171,9 @@
     body.classList.toggle('nh-mobile-keyboard',keyboard);
     body.style.setProperty('--nh-mobile-vh',Math.round(vv?.height||window.innerHeight)+'px');
   }
-  media.addEventListener('change',queue);sync();
+  media.addEventListener('change',queue);
+  window.addEventListener('orientationchange',queue,{passive:true});
+  window.addEventListener('pageshow',queue);
+  sync();
 })();
+
