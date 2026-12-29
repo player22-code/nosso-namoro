@@ -152,3 +152,124 @@ body[data-interface="vidro"].nh-mobile-app #poupy-web>.pou-message{grid-area:mes
 body[data-interface="vidro"].nh-mobile-app #poupy-web>small{grid-area:credit;font-size:10px!important;line-height:1.3}
 body[data-interface="vidro"].nh-mobile-app #poupy-web .pou-care-dialog{width:min(520px,calc(100vw - 20px))}
 @media(max-width:350px){body[data-interface="vidro"].nh-mobile-app #poupy-web>.pou-stats>div{font-size:10px!important}body[data-interface="vidro"].nh-mobile-app #poupy-web>.pou-controls button{font-size:11px!important}}
+
+
+/* Closer mobile composition: larger touch targets and type, smaller outer margins. */
+body[data-interface="vidro"].nh-mobile-app{
+  --mob-nav-height:82px;--mob-top-height:66px;
+  font-size:17px!important;line-height:1.42;overscroll-behavior-y:none;
+}
+html:has(body.nh-mobile-app){overscroll-behavior-y:none}
+body.nh-mobile-app #nh-mobile-top:not([hidden]){padding:8px max(8px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left));gap:6px}
+body.nh-mobile-app #nh-mobile-top .nh-mob-brand{font-size:clamp(21px,6vw,28px);letter-spacing:-.65px;gap:7px}
+body.nh-mobile-app #nh-mobile-top .nh-mob-brand span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+body.nh-mobile-app #nh-mobile-top .nh-mob-brand svg{width:29px;height:29px}
+body.nh-mobile-app #nh-mobile-top .nh-mob-icon-btn{width:47px;height:47px}
+body.nh-mobile-app #nh-mobile-top .nh-mob-icon-btn svg{width:27px;height:27px}
+body.nh-mobile-app #nh-mobile-dock:not([hidden]){padding-top:5px;padding-bottom:max(6px,env(safe-area-inset-bottom,0px));gap:3px}
+body.nh-mobile-app .nh-mob-dock-btn{min-height:65px;font-size:13px;font-weight:700;border-radius:13px;gap:4px}
+body.nh-mobile-app .nh-mob-dock-btn svg{width:28px;height:28px}
+body[data-interface="vidro"].nh-mobile-app:has(#historia-painel:not([hidden])):has(#login-painel[hidden]) #conteudo-privado{
+  width:100%!important;max-width:none!important;padding:6px 6px calc(var(--mob-nav-height) + env(safe-area-inset-bottom,0px) + 16px)!important;
+  font-size:17px!important;line-height:1.45;
+}
+body[data-interface="vidro"].nh-mobile-app #historia-painel,
+body[data-interface="vidro"].nh-mobile-app #historia-painel>.aba-painel{width:100%!important;max-width:none!important;min-width:0!important}
+body[data-interface="vidro"].nh-mobile-app #historia-painel>.aba-painel>section:not([hidden]){padding:15px 11px!important;margin:0 0 10px!important;border-radius:17px!important}
+body[data-interface="vidro"].nh-mobile-app #historia-painel>.aba-painel>section h2{font-size:26px!important;line-height:1.16!important}
+body[data-interface="vidro"].nh-mobile-app #historia-painel>.aba-painel>section :is(p,label,.mensagem,.muted,.subtitulo){font-size:16px!important;line-height:1.45}
+body[data-interface="vidro"].nh-mobile-app #historia-painel>.aba-painel>section .mensagem{font-size:18px!important}
+body[data-interface="vidro"].nh-mobile-app #conteudo-privado :is(.primary,.secondary,.actions>button){min-height:52px;font-size:16px!important;padding:12px 16px!important;line-height:1.2;white-space:normal}
+body[data-interface="vidro"].nh-mobile-app #conteudo-privado .actions{gap:8px}
+body[data-interface="vidro"].nh-mobile-app #conteudo-privado .actions>button{flex:1 1 min(100%,140px)}
+body[data-interface="vidro"].nh-mobile-app #conteudo-privado input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),
+body[data-interface="vidro"].nh-mobile-app #conteudo-privado textarea,
+body[data-interface="vidro"].nh-mobile-app #conteudo-privado select{font-size:17px!important;min-height:50px}
+body[data-interface="vidro"].nh-mobile-app>header.nh-hero-referencia #titulo-site{font-size:clamp(25px,6.6vw,32px)!important;line-height:1.08!important;left:12px!important}
+body[data-interface="vidro"].nh-mobile-app>header.nh-hero-referencia #personagem-com-recado{top:9px!important;left:10px!important}
+body.nh-mobile-couple #nh-clean-dashboard .nh-clean-time{padding:15px 12px 12px!important;gap:9px}
+body.nh-mobile-couple #nh-clean-dashboard .nh-clean-time-top{grid-template-columns:58px minmax(0,1fr);gap:10px}
+body.nh-mobile-couple #nh-clean-dashboard .nh-clean-ring{width:58px;padding:5px}
+body.nh-mobile-couple #nh-clean-dashboard .nh-clean-ring span{font-size:29px}
+body.nh-mobile-couple #nh-clean-dashboard .nh-clean-time h2{font-size:15px!important}
+body.nh-mobile-couple #nh-clean-duration{font-size:clamp(22px,6.2vw,30px)!important}
+body.nh-mobile-couple #nh-clean-since{font-size:14px!important}
+body.nh-mobile-couple #nh-clean-dashboard .nh-clean-textbtn{font-size:15px!important;min-height:42px!important;padding:7px 8px!important}
+body.nh-mobile-couple #nh-clean-dashboard .nh-mob-grid-heading h2{font-size:26px!important}
+body.nh-mobile-couple .nh-mob-grid-heading button{font-size:15px;min-height:44px}
+body.nh-mobile-couple .nh-mob-grid{gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}
+body.nh-mobile-couple #nh-mobile-tiles .nh-mob-tile{min-height:clamp(150px,43vw,205px);padding:14px 10px;border-radius:15px;width:100%}
+body.nh-mobile-couple .nh-mob-art>svg{width:96px;height:96px}
+body.nh-mobile-couple .nh-mob-tile-icon{width:34px;height:34px;margin-bottom:8px}
+body.nh-mobile-couple .nh-mob-tile-icon svg{width:23px;height:23px}
+body.nh-mobile-couple .nh-mob-tile-body strong{font-size:clamp(19px,5.4vw,25px)!important;overflow-wrap:anywhere}
+body.nh-mobile-couple .nh-mob-tile-body small{font-size:13px;line-height:1.3}
+body.nh-mobile-couple .nh-mob-arrow{right:6px;bottom:14px}
+body.nh-mobile-couple .nh-mob-arrow svg{width:17px;height:17px}
+body.nh-mobile-couple #nh-clean-dashboard .nh-clean-feature{aspect-ratio:1.55;min-height:220px}
+body.nh-mobile-couple #nh-clean-dashboard .nh-clean-feature-open strong{font-size:26px!important}
+body.nh-mobile-couple #nh-clean-dashboard .nh-clean-feature-open span{font-size:15px!important}
+body.nh-mobile-couple #nh-clean-dashboard .nh-clean-timeline{padding:11px!important}
+body.nh-mobile-couple #nh-clean-dashboard .nh-clean-timeline-head h2{font-size:24px!important}
+body.nh-mobile-couple #nh-clean-dashboard #nh-clean-memory-list{grid-auto-columns:minmax(175px,76%)}
+body.nh-mobile-couple #nh-clean-dashboard .nh-clean-memory strong{font-size:19px!important}
+body.nh-mobile-couple #nh-clean-dashboard .nh-clean-memory :is(span,small){font-size:14px!important}
+body.nh-mobile-app .nh-mobile-sheet-inner{padding:12px 8px max(18px,env(safe-area-inset-bottom,0px))}
+body.nh-mobile-app .nh-mob-sheet-heading h2{font-size:28px}
+body.nh-mobile-app .nh-mob-sheet-grid{gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}
+body.nh-mobile-app .nh-mob-sheet-btn{min-height:64px;font-size:16px;padding:10px 8px;gap:7px}
+body.nh-mobile-app .nh-mob-sheet-btn svg{width:27px;height:27px}
+body[data-interface="vidro"].nh-mobile-app #galeria{gap:6px!important}
+body[data-interface="vidro"].nh-mobile-app #galeria .botao-excluir{font-size:13px!important;min-height:44px}
+body[data-interface="vidro"].nh-mobile-app #adicionar-foto{min-height:58px!important;font-size:17px!important}
+body[data-interface="vidro"].nh-mobile-app #aba-jogos .nh-cassinos-grade{grid-template-columns:minmax(0,1fr)!important;gap:9px!important;width:100%!important;max-width:none!important}
+body[data-interface="vidro"].nh-mobile-app #aba-jogos .nh-cassinos-grade>button{min-height:155px!important;max-height:none!important;aspect-ratio:2.25!important;width:100%!important}
+body[data-interface="vidro"].nh-mobile-app #aba-jogos .nh-cassino-copy strong{font-size:clamp(17px,5vw,24px)!important;white-space:normal}
+body[data-interface="vidro"].nh-mobile-app #aba-jogos .nh-jogar{font-size:14px!important;padding:7px 16px!important}
+body[data-interface="vidro"].nh-mobile-app #aba-inicio>#mascote-juntos:not(.nh-workspace-hidden){width:100%!important;max-width:none!important;margin:0 auto 10px!important;padding:12px 8px!important}
+body[data-interface="vidro"].nh-mobile-app #mascote-juntos #poupy-web{max-width:none!important;width:100%!important;gap:10px!important}
+body[data-interface="vidro"].nh-mobile-app #poupy-web>.pou-top h2{font-size:clamp(24px,6.4vw,30px)!important;line-height:1.12!important}
+body[data-interface="vidro"].nh-mobile-app #poupy-web>.pou-top button{min-height:48px!important;font-size:15px!important;padding:10px 14px!important}
+body[data-interface="vidro"].nh-mobile-app #poupy-web>.pou-evolution{font-size:16px!important;gap:8px}
+body[data-interface="vidro"].nh-mobile-app #poupy-web>.pou-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+body[data-interface="vidro"].nh-mobile-app #poupy-web>.pou-stats>div{font-size:15px!important;padding:10px 9px!important;border-radius:13px}
+body[data-interface="vidro"].nh-mobile-app #poupy-web>.pou-stats b{font-size:18px!important;margin:4px 0}
+body[data-interface="vidro"].nh-mobile-app #poupy-web .pou-track{height:11px}
+body[data-interface="vidro"].nh-mobile-app #poupy-web .pou-progress-trigger{font-size:15px!important;min-height:44px!important;padding:9px 12px!important}
+body[data-interface="vidro"].nh-mobile-app #poupy-web>.pou-controls{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+body[data-interface="vidro"].nh-mobile-app #poupy-web>.pou-controls button{min-height:60px!important;padding:10px 7px!important;font-size:16px!important;line-height:1.2!important;border-radius:13px!important}
+body[data-interface="vidro"].nh-mobile-app #poupy-web>.pou-controls button[data-pou-action="reward"]{grid-column:1/-1!important;min-height:58px!important}
+body[data-interface="vidro"].nh-mobile-app #poupy-web>.pou-message{font-size:16px!important;line-height:1.4}
+body[data-interface="vidro"].nh-mobile-app #poupy-web>small{font-size:12px!important;line-height:1.35}
+body[data-interface="vidro"].nh-mobile-app #poupy-web .pou-care-dialog{width:min(560px,calc(100vw - 12px));padding:14px!important}
+body[data-interface="vidro"].nh-mobile-app #poupy-web .pou-care-head h3{font-size:24px!important}
+body[data-interface="vidro"].nh-mobile-app #poupy-web .pou-care-dialog button{min-height:56px;font-size:16px;padding:10px 9px}
+body[data-interface="vidro"].nh-mobile-app #poupy-web .pou-care-dialog small{font-size:13px;line-height:1.3}
+body[data-interface="vidro"].nh-mobile-app #poupy-web .pou-care-dialog p{font-size:16px}
+body[data-interface="vidro"].nh-mobile-app #poupy-web .pou-care-dialog .pou-game-cell{min-height:0;font-size:clamp(25px,8vw,38px);padding:2px}
+body[data-interface="vidro"].nh-mobile-app #poupy-web .pou-care-dialog .pou-care-close{width:46px;min-height:46px}
+body[data-interface="vidro"].nh-mobile-app #nh-work-chat #chat-mensagens{font-size:17px!important}
+body[data-interface="vidro"].nh-mobile-app #chat-texto-enviar{font-size:17px!important}
+body[data-interface="vidro"].nh-mobile-app #chat-rodape button{min-height:44px}
+body[data-interface="vidro"].nh-mobile-view #login-painel{width:calc(100% - 12px)!important;margin-inline:6px!important;padding:26px 14px!important;font-size:17px}
+body[data-interface="vidro"].nh-mobile-view #login-painel h2{font-size:28px!important}
+body[data-interface="vidro"].nh-mobile-view #login-google{font-size:17px!important;min-height:58px!important}
+
+/* Elastic edge motion only while a mobile touch gesture is in progress.
+   Fixed navigation stays stationary and normal document scrolling is untouched. */
+body.nh-mobile-app.nh-rubber-active :is(#conteudo-privado,header.nh-hero-referencia){
+  translate:0 var(--nh-mobile-rubber-y,0px);transition:translate 0s!important;will-change:translate;
+}
+body.nh-mobile-app.nh-rubber-active.nh-rubber-spring :is(#conteudo-privado,header.nh-hero-referencia){
+  transition:translate 430ms cubic-bezier(.17,.84,.27,1.13)!important;
+}
+@media(max-width:350px){
+  body.nh-mobile-app .nh-mob-dock-btn{font-size:12px}
+  body.nh-mobile-app #nh-mobile-top .nh-mob-icon-btn{width:42px;height:42px}
+  body.nh-mobile-couple .nh-mob-tile-body strong{font-size:19px!important}
+  body.nh-mobile-couple .nh-mob-tile-body small{font-size:12px}
+  body[data-interface="vidro"].nh-mobile-app #poupy-web>.pou-controls button{font-size:15px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body.nh-mobile-app.nh-rubber-active :is(#conteudo-privado,header.nh-hero-referencia){translate:none!important;transition:none!important}
+}
