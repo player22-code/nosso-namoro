@@ -14,8 +14,9 @@ function favKey(){return 'nhCleanFavorites:'+story}
 function reset(next){if(story===next)return;story=next;photos=[];selected=0;signature='';fav=new Set();if(modal.open)modal.close();heroArt.replaceChildren();list.replaceChildren();try{const v=JSON.parse(localStorage.getItem(favKey())||'[]');if(Array.isArray(v))fav=new Set(v.filter(x=>typeof x==='string'))}catch{}}
 let memoryWrite=0,metadataBusy=false,metadataVersion=0;
 async function showPhoto(p){
+ const requestedStory=current();if(!p||!requestedStory)return;
  if(!p.src){const im=[...gallery.querySelectorAll('img[data-foto-path]')].find(x=>x.dataset.fotoPath===p.path);if(im){await nhFotoCarregar(im);p={...p,src:im.getAttribute('src')||''}}}
- if(!p||current()!==story)return;
+ if(!p||current()!==story||current()!==requestedStory)return;
  const id=story,content=[];if(p.src)content.push(photoNode(p.src));
  const dateText=node('p','Data da lembrança: '+dateFmt(p.date));content.push(dateText);
  if(p.id){const form=node('form',undefined,'nh-memory-date-form'),label=node('label','Personalizar data da foto'),input=node('input'),status=node('p','','nh-memory-date-status'),actions=node('div',undefined,'nh-memory-date-actions');
