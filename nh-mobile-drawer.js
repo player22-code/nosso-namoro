@@ -199,19 +199,21 @@
   function openSheet(){
     if(!activeMode||sheet.open)return;
     const isCouple=activeMode==='casal';
-    const menu=isCouple?[
-      ['inicio','home','Início'],['memorias','heart','Linha do tempo'],['galeria','gallery','Galeria de fotos'],
-      ['mensagem','letter','Cartas'],['chat','chat','Chat'],['pet','pet','Nosso pet'],
-      ['arvore','tree','Árvore do amor'],['jogos','games','Jogos'],['cinema','cinema','Cineminha'],
-      ['musica','music','Playlist'],['datas','calendar','Datas especiais'],['editar-data','calendar','Data do casal'],['conexao','link','Conexão']
-    ]:[['inicio','home','Início'],['pet','pet','Meu pet'],['jogos','games','Jogos'],['cassinos','games','Cassinos'],['musica','music','Playlist'],...(!by('aba-btn-mensagem').hidden?[['mensagem','letter','Mensagens']]:[])];
-    const prefs=[['notificacoes','bell','Notificações'],['perfil','settings','Configurações'],['tema',body.classList.contains('tema-escuro')?'sun':'moon','Alternar tema'],...(isCouple?[['cenario','scene',sceneHidden?'Mostrar cenário':'Ocultar cenário']]:[]),['modo','mode','Alterar modo']];
+    const groups=isCouple?[
+      ['Nosso relacionamento',[['inicio','home','Início'],['chat','chat','Chat'],['mensagem','letter','Cartas'],['planner','calendar','Planejamento'],['datas','calendar','Datas especiais']]],
+      ['Memórias',[['memorias','heart','Linha do tempo'],['galeria','gallery','Galeria de fotos'],['arvore','tree','Árvore do amor']]],
+      ['Diversão',[['pet','pet','Nosso pet'],['jogos','games','Jogos'],['cinema','cinema','Cineminha'],['musica','music','Playlist']]],
+      ['Conta e conexão',[['editar-data','calendar','Data do casal'],['conexao','link','Conexão']]]
+    ]:[['Meu espaço',[['inicio','home','Início'],['pet','pet','Meu pet'],['jogos','games','Jogos'],['cassinos','games','Cassinos'],['musica','music','Playlist'],...(!by('aba-btn-mensagem').hidden?[['mensagem','letter','Mensagens']]:[])]]];
+    const prefs=[['notificacoes','bell','Notificações'],['perfil','settings','Configurações'],['tema',body.classList.contains('tema-escuro')?'sun':'moon','Alternar tema'],['modo','mode','Alterar modo']];
     const rows=items=>items.map(([key,glyph,label])=>button(key,glyph,label,'nh-mob-sheet-btn')).join('');
-    sheet.innerHTML='<div class="nh-mobile-sheet-inner"><div class="nh-mob-sheet-heading"><div><h2 id="nh-mobile-sheet-title">Menu</h2></div><button class="nh-mob-icon-btn" type="button" data-mobile-action="fechar" aria-label="Fechar menu">'+icon('close')+'</button></div><nav aria-label="Páginas do site"><div class="nh-menu-group-label">Navegação</div><div class="nh-mob-sheet-grid">'+rows(menu)+'</div></nav><div class="nh-menu-group-label">Preferências</div><div class="nh-mob-sheet-grid">'+rows(prefs)+'</div></div>';
+    sheet.innerHTML='<div class="nh-mobile-sheet-inner"><div class="nh-mob-sheet-heading"><div><h2 id="nh-mobile-sheet-title">Menu</h2></div><button class="nh-mob-icon-btn" type="button" data-mobile-action="fechar" aria-label="Fechar menu">'+icon('close')+'</button></div><nav aria-label="Páginas do site">'+groups.map(([label,items])=>'<div class="nh-menu-group-label">'+label+'</div><div class="nh-mob-sheet-grid">'+rows(items)+'</div>').join('')+'</nav><div class="nh-menu-group-label">Preferências</div><div class="nh-mob-sheet-grid">'+rows(prefs)+'</div></div>';
     const selected=currentPage();sheet.querySelectorAll('nav [data-mobile-action]').forEach(b=>{if(b.dataset.mobileAction===selected)b.setAttribute('aria-current','page')});
     lastFocus=document.activeElement;
     sheet.showModal();top.querySelector('[data-mobile-action="mais"]').setAttribute('aria-expanded','true');
   }
+  let restoring=false;
+  window.addEventListener('popstate',e=>{if(!activeMode||!e.state?.nhPage)return;if(sheet?.open)sheet.close();restoring=true;try{const page=e.state.nhPage;if(activeMode==='casal'){timelineOpen=page==='memorias';nativeGo(timelineOpen?'inicio':page);queue();requestAnimationFrame(()=>window.scrollTo({top:e.state.nhScroll||0,behavior:'auto'}))}}finally{restoring=false}});
   function handle(e){
     const control=e.target.closest('[data-mobile-action]');if(!control||!activeMode||!mobileRequested())return;
     e.preventDefault();
@@ -226,6 +228,7 @@
     if(sheet.open)sheet.close();
     if(key!=='modo')body.classList.remove('nh-mobile-mode-open');
     if(key==='notificacoes'){by('nh-notificacoes')?.click();return}
+    if(key==='planner'){window.nhQuality?.openPlanner();return}
     if(key==='perfil'){by('botao-configuracoes')?.click();return}
     if(key==='tema'){by('botao-tema')?.click();queue();return}
     if(key==='musica'){if(by('janela-musicas').hidden)by('botao-musica')?.click();return}
@@ -235,6 +238,7 @@
     }
     if(key==='cenario'&&isCouple){timelineOpen=false;sceneHidden=!sceneHidden;body.classList.toggle('nh-mobile-scene-off',sceneHidden);nativeGo('inicio');queue();return}
     if(isCouple){
+      if(['inicio','memorias','galeria','mensagem','chat','pet','arvore','jogos','cinema','editar-data','conexao'].includes(key)&&key!==currentPage()&&!restoring){history.replaceState({...history.state,nhPage:currentPage(),nhScroll:window.scrollY},'');history.pushState({nhPage:key,nhScroll:0},'')}
       if(key==='datas'){nativeGo(key);return}
       timelineOpen=key==='memorias';nativeGo(timelineOpen?'inicio':key);queue();return;
     }
@@ -266,6 +270,7 @@
     top.hidden=!mode;dock.hidden=true;tiles.hidden=true;
     if(!mode){body.classList.remove('nh-mobile-keyboard');body.style.removeProperty('--nh-mobile-vh');delete body.dataset.nhMobileScreen;const hero=by('nh-design-hero');if(hero)hero.hidden=true;if(diaryCover)diaryCover.hidden=true;return}
     if(enteringMobile){
+      history.replaceState({...history.state,nhPage:'inicio',nhScroll:0},'');
       if(mode==='casal')nativeGo('inicio');else by('aba-btn-inicio')?.click();
     }
     const tab=body.dataset.aba||'inicio';const ws=body.dataset.nhWorkspace||'inicio';

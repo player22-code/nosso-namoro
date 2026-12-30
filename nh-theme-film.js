@@ -4,8 +4,8 @@ function init(){
  const hero=document.querySelector('header.nh-hero-referencia');if(!hero||hero.querySelector('.nh-theme-film'))return;
  const make=(tag,cls)=>{const el=document.createElement(tag);el.className=cls;el.setAttribute('aria-hidden','true');return el};
  const day=make('div','nh-scene-photo nh-scene-day'),night=make('div','nh-scene-photo nh-scene-night'),video=make('video','nh-theme-film'),canvas=make('canvas','nh-theme-reverse');
- video.src='diapranoite.mp4';video.preload='auto';video.muted=true;video.playsInline=true;video.setAttribute('playsinline','');video.disablePictureInPicture=true;
- hero.prepend(day,night,canvas,video);hero.classList.add('nh-scenes-ready');
+ video.preload='none';video.muted=true;video.playsInline=true;video.setAttribute('playsinline','');video.disablePictureInPicture=true;
+ hero.prepend(day,night,canvas,video);document.getElementById('botao-tema')?.addEventListener('click',()=>{if(!video.hasAttribute('src')){video.src='diapranoite.mp4';video.load()}},{once:true});hero.classList.add('nh-scenes-ready');
  const ctx=canvas.getContext('2d',{alpha:false}),reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
  let target=document.body.classList.contains('tema-escuro')?1:0,progress=target,raf=0,job=0,from=progress,started=0,length=0,cache=[],record=[],last=-1,playing=false,kind='none',frameId=0,abort=null;
