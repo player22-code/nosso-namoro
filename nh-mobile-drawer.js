@@ -252,6 +252,7 @@
     if(onPhone)build();
     if(!mounted)return;
     const mode=onPhone?(couple()?'casal':solo()?'solo':''):'';
+    const enteringMobile=!!mode&&mode!==activeMode;
     if(mode!==activeMode){
       if(sheet.open)sheet.close();
       rubberReset();
@@ -264,6 +265,9 @@
     body.classList.toggle('nh-mobile-scene-off',!!mode&&sceneHidden);
     top.hidden=!mode;dock.hidden=true;tiles.hidden=true;
     if(!mode){body.classList.remove('nh-mobile-keyboard');body.style.removeProperty('--nh-mobile-vh');delete body.dataset.nhMobileScreen;const hero=by('nh-design-hero');if(hero)hero.hidden=true;if(diaryCover)diaryCover.hidden=true;return}
+    if(enteringMobile){
+      if(mode==='casal')nativeGo('inicio');else by('aba-btn-inicio')?.click();
+    }
     const tab=body.dataset.aba||'inicio';const ws=body.dataset.nhWorkspace||'inicio';
     if(mode==='solo'&&tab!==lastTab&&tab!=='inicio'){soloPet=false;soloCasino=false;}
     if(mode==='casal'&&(tab!=='inicio'||ws!=='inicio'))timelineOpen=false;
