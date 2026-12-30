@@ -1,4 +1,40 @@
-(()=>{'use strict';const root=document.querySelector('#poupy-web');if(!root)return;const c=root.querySelector('canvas[data-pou-game]'),ctx=c.getContext('2d');c.width=960;c.height=540;const base='https://raw.githubusercontent.com/mts-lucas/POUPY/main/assets/sprites/';const names=['fundo_jardim_1920x1080','cobrinha_idle_32x32','cobrinha_walk_32x32','cobrinha_pet_32x32','cobrinha_eat_32x32','cobrinha_scrub_32x32','cobrinha_hungry_32x32','cobrinha_dirty_32x32','cobrinha_sad_32x32','carne_puft_168x24','osso_puft_168x24','espuma_sabao_24x24'];const im={};for(const n of names){const i=new Image;i.src=base+n+'.png';im[n]=i}let old={};try{old=JSON.parse(localStorage.getItem('nh-poupy-v2')||'{}')||{}}catch{}
+(()=>{'use strict';const root=document.querySelector('#poupy-web');if(!root)return;const c=root.querySelector('canvas[data-pou-game]'),ctx=c.getContext('2d');c.width=960;c.height=540;
+// Mobile artwork and world geometry are isolated from the desktop pet.
+let phoneScene=false,mobileGarden=null,mobilePoses=null,phoneOrder=null,phoneDrawer=null;
+const mobileWanted=()=>!!document.body?.classList?.contains('nh-mobile-app')&&document.body?.dataset?.nhMobileScreen==='pet';
+function ensurePhoneArt(){
+ if(mobileGarden&&mobilePoses)return;
+ mobileGarden=new Image();mobileGarden.decoding='async';mobileGarden.src='assets/mobile-reference/pet-garden.webp?v=1';
+ mobilePoses=new Image();mobilePoses.decoding='async';mobilePoses.src='assets/mobile-reference/pet-poses.webp?v=1';
+ mobilePoses.addEventListener('load',()=>{if(progressDetails?.open)drawPreview()});
+}
+function syncPhoneWorld(){
+ const want=mobileWanted();if(want===phoneScene)return;
+ phoneScene=want;c.width=960;c.height=want?840:540;adaptPhoneControls(want);if(want){ensurePhoneArt();s.x=Math.max(260,Math.min(700,s.x));s.target=Math.max(260,Math.min(700,s.target))}
+}
+function adaptPhoneControls(on){
+ if(on&&!phoneDrawer){
+  phoneOrder=[...controls.children];
+  phoneDrawer=document.createElement('details');phoneDrawer.className='nh-pet-extra';
+  const summary=document.createElement('summary');summary.textContent='Mais cuidados e loja';
+  const grid=document.createElement('div');grid.className='nh-pet-extra-grid';
+  for(const b of phoneOrder){const action=b.dataset.pouAction;if(['feed','pet','shop','reward'].includes(action)||b.dataset.pouToggle==='accessories')grid.append(b)}
+  phoneDrawer.append(summary,grid);controls.append(phoneDrawer)
+ }else if(!on&&phoneDrawer){controls.append(...phoneOrder);phoneDrawer.remove();phoneDrawer=null;phoneOrder=null}
+ const labels={hunger:on?'🍖 Fome ':'🍖 Fome ',clean:on?'💧 Higiene ':'🧼 Limpeza ',happy:on?'💗 Alegria ':'💕 Felicidade '};
+ for(const [key,label] of Object.entries(labels)){const node=root.querySelector('[data-pou-value="'+key+'"]')?.parentElement?.firstChild;if(node?.nodeType===3)node.nodeValue=label}
+}
+const phoneOffset=()=>phoneScene?215:0;
+const petSize=stage=>(phoneScene?[475,505,535,565,595]:[120,145,170,195,220])[stage];
+function drawMobilePet(g,stage,action,x,y,size,variant){
+ ensurePhoneArt();if(!mobilePoses.complete||!mobilePoses.naturalWidth)return false;
+ const cell=action==='sleep'?2:['sad','dirty','hungry'].includes(action)?3:['eat','pet'].includes(action)?1:0;
+ const w=mobilePoses.naturalWidth/2,h=mobilePoses.naturalHeight/2;
+ g.imageSmoothingEnabled=true;g.drawImage(mobilePoses,(cell%2)*w+7,Math.floor(cell/2)*h+7,w-14,h-14,x,y,size,size);
+ if(variant&&variant!=='none'&&variant!=='default')drawAccessory(g,variant,x+size*.58,y+size*.045,size*.88);
+ return true;
+}
+const base='https://raw.githubusercontent.com/mts-lucas/POUPY/main/assets/sprites/';const names=['fundo_jardim_1920x1080','cobrinha_idle_32x32','cobrinha_walk_32x32','cobrinha_pet_32x32','cobrinha_eat_32x32','cobrinha_scrub_32x32','cobrinha_hungry_32x32','cobrinha_dirty_32x32','cobrinha_sad_32x32','carne_puft_168x24','osso_puft_168x24','espuma_sabao_24x24'];const im={};for(const n of names){const i=new Image;i.src=base+n+'.png';im[n]=i}let old={};try{old=JSON.parse(localStorage.getItem('nh-poupy-v2')||'{}')||{}}catch{}
 const finite=(v,f)=>Number.isFinite(v)?v:f, stat=(v)=>Math.max(0,Math.min(100,finite(v,85)));
 const savedBoosts=old.boosts&&typeof old.boosts==='object'?old.boosts:{};
 let s={name:old.name||'Poupy',hunger:stat(old.hunger),clean:stat(old.clean),happy:stat(old.happy),energy:stat(old.energy),x:480,target:480,mode:old.sleeping?'sleep':'idle',until:0,last:performance.now(),food:[],nextWalk:0,level:Math.max(1,finite(old.level,1)),xp:Math.max(0,finite(old.xp,0)),coins:old.coins??30,outfit:old.outfit||'none',lastReward:old.lastReward||0,stars:Math.max(0,Math.floor(finite(old.stars,15))),sick:!!old.sick,scene:['garden','meadow','lagoon','space','candy'].includes(old.scene)?old.scene:'garden',ownedScenes:Array.isArray(old.ownedScenes)?old.ownedScenes.filter(x=>['meadow','lagoon','space','candy'].includes(x)):[],boosts:{xp:finite(savedBoosts.xp,0),fresh:finite(savedBoosts.fresh,0),joy:finite(savedBoosts.joy,0)},eatingEmoji:''};
@@ -11,7 +47,7 @@ const ages=[['Bebê',1],['Criança',4],['Jovem',9],['Adolescente',15],['Adulto',
  if(!window.nhPoupyWallet)return tell('Carteira ainda não disponível. Entre na sua conta.');
  walletBusy=true;const buttons=root.querySelectorAll('[data-pou-action="feed"],[data-pou-action="reward"]');buttons.forEach(b=>b.disabled=true);
  try{await window.nhPoupyWallet.action(a);
- if(a==='feed'){s.food.push({x:150+Math.random()*660,t:performance.now()});tell('Comidinha servida! −3 moedas 🍖')}
+ if(a==='feed'){s.food.push({x:phoneScene?250+Math.random()*460:150+Math.random()*660,t:performance.now()});tell('Comidinha servida! −3 moedas 🍖')}
  else tell('Presente diário: +15 moedas! 🪙');
  save();
  }catch(e){tell(e?.message||'Não foi possível atualizar a carteira.')}
@@ -36,7 +72,7 @@ function warmArt(stage,variant){const key=stage+':'+variant;if(warmed===key)retu
  const jobs=[['idle',0],['blink',0],['sad',0],['dirty',0],['hungry',0],...['walk','eat','scrub','pet'].flatMap(a=>Array.from({length:12},(_,f)=>[a,f]))];
  function batch(){if(token!==warmToken)return;for(let i=0;i<5&&jobs.length;i++){const [a,f]=jobs.shift();getArt(stage,a,f,variant)}if(jobs.length)setTimeout(batch,45)}batch()
 }
-let previewStage=0;const drawPreview=()=>{const imgPreview=root.querySelector('.pou-preview-image');if(!imgPreview)return;const cv=document.createElement('canvas');cv.width=320;cv.height=210;const g=cv.getContext('2d');g.clearRect(0,0,320,210);const size=[132,150,170,185,195][previewStage];const top=(210-size)/2-8;const variant=['bow','cap','glasses','crown','tie'][previewStage];const ok=petArt(g,previewStage,'idle',0,160-size/2,top,size,variant);if(!ok){setTimeout(drawPreview,120);return}imgPreview.src=cv.toDataURL('image/png');imgPreview.alt='PNG estático, fundo transparente: pet '+ages[previewStage][0]+' com '+outfitLabels[accessoryForStage(previewStage)];root.querySelector('.pou-preview-caption').textContent=ages[previewStage][0]+' · Nível '+ages[previewStage][1]+' · '+outfitLabels[accessoryForStage(previewStage)]+' (imagem estática)'};im.cobrinha_idle_32x32.addEventListener('load',drawPreview);const renderProgress=()=>{const target=root.querySelector('.pou-milestones');target.replaceChildren();ages.forEach(([name,level],i)=>{const row=document.createElement('div');row.className='pou-milestone '+(s.level>=level?(age()[0]===name?'current':'done'):'')+(previewStage===i?' selected':'');row.setAttribute('role','button');row.tabIndex=0;row.setAttribute('aria-label','Pré-visualizar '+name);const select=()=>{previewStage=i;renderProgress()};row.addEventListener('click',select);row.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select()}});const left=document.createElement('span');left.textContent=['👶','🧒','🌱','💗','✨'][i]+' '+name;const right=document.createElement('span');right.textContent='Nível '+level+(s.level>=level?' ✓':' 🔒');row.append(left,right);target.appendChild(row)});drawPreview();const next=ages.find(a=>a[1]>s.level);root.querySelector('[data-pou-next]').textContent=next?'Sua próxima fase real: '+next[0]+' no nível '+next[1]:'Todas as fases de crescimento desbloqueadas!'};root.querySelectorAll('[data-pou-toggle="accessories"]').forEach(b=>b.addEventListener('click',()=>{accessoryPanel.hidden=!accessoryPanel.hidden;b.setAttribute('aria-expanded',String(!accessoryPanel.hidden));if(!accessoryPanel.hidden)renderAccessories()}));progressDetails.addEventListener('toggle',()=>{if(progressDetails.open)renderProgress()});renderProgress();
+let previewStage=0;const drawPreview=()=>{const imgPreview=root.querySelector('.pou-preview-image');if(!imgPreview)return;const cv=document.createElement('canvas');cv.width=320;cv.height=210;const g=cv.getContext('2d');g.clearRect(0,0,320,210);const size=[132,150,170,185,195][previewStage];const top=(210-size)/2-8;const variant=['bow','cap','glasses','crown','tie'][previewStage];const ok=(mobileWanted()&&drawMobilePet(g,previewStage,'idle',160-size/2,top,size,variant))||petArt(g,previewStage,'idle',0,160-size/2,top,size,variant);if(!ok){setTimeout(drawPreview,120);return}imgPreview.src=cv.toDataURL('image/png');imgPreview.alt='PNG estático, fundo transparente: pet '+ages[previewStage][0]+' com '+outfitLabels[accessoryForStage(previewStage)];root.querySelector('.pou-preview-caption').textContent=ages[previewStage][0]+' · Nível '+ages[previewStage][1]+' · '+outfitLabels[accessoryForStage(previewStage)]+' (imagem estática)'};im.cobrinha_idle_32x32.addEventListener('load',drawPreview);const renderProgress=()=>{const target=root.querySelector('.pou-milestones');target.replaceChildren();ages.forEach(([name,level],i)=>{const row=document.createElement('div');row.className='pou-milestone '+(s.level>=level?(age()[0]===name?'current':'done'):'')+(previewStage===i?' selected':'');row.setAttribute('role','button');row.tabIndex=0;row.setAttribute('aria-label','Pré-visualizar '+name);const select=()=>{previewStage=i;renderProgress()};row.addEventListener('click',select);row.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select()}});const left=document.createElement('span');left.textContent=['👶','🧒','🌱','💗','✨'][i]+' '+name;const right=document.createElement('span');right.textContent='Nível '+level+(s.level>=level?' ✓':' 🔒');row.append(left,right);target.appendChild(row)});drawPreview();const next=ages.find(a=>a[1]>s.level);root.querySelector('[data-pou-next]').textContent=next?'Sua próxima fase real: '+next[0]+' no nível '+next[1]:'Todas as fases de crescimento desbloqueadas!'};root.querySelectorAll('[data-pou-toggle="accessories"]').forEach(b=>b.addEventListener('click',()=>{accessoryPanel.hidden=!accessoryPanel.hidden;b.setAttribute('aria-expanded',String(!accessoryPanel.hidden));if(!accessoryPanel.hidden)renderAccessories()}));progressDetails.addEventListener('toggle',()=>{if(progressDetails.open)renderProgress()});renderProgress();
 // Original additional care mechanics. Pet stars are local rewards, not the shared wallet.
 const foods=[
  ['apple','🍎','Maçã',2,12,3],['berries','🫐','Frutas',3,16,5],['carrot','🥕','Cenoura',3,20,2],
@@ -110,7 +146,7 @@ function sleeping(on,automatic=false){if(on){if(!automatic&&s.energy>=100)return
 function setBath(on){if(on){if(s.clean>=100)return tell('O pet já está limpinho!');if(!careAllowed())return;s.mode='scrub';s.until=Infinity;s.target=s.x;c.classList.add('pou-scrubbing');tell('Esfregue o bichinho com o dedo ou mouse para tirar a sujeira.')}else{if(s.mode!=='scrub')return;s.mode='idle';s.until=0;c.classList.remove('pou-scrubbing');tell(s.clean>=100?'Banho completo! 🫧':'Banho encerrado.')}save();updateCareHud()}
 let lastScrub=0;
 function scrub(n=5){if(s.mode!=='scrub')return;const now=performance.now();if(now-lastScrub<120)return;lastScrub=now;const before=s.clean;s.clean=Math.min(100,s.clean+n);if(s.clean>before){s.happy=Math.min(100,s.happy+.8);gain(1);if(s.clean>=100)setBath(false);else tell('Limpando… '+Math.round(s.clean)+'% 🫧')}}
-function updateCareHud(){root.querySelector('[data-pou-stars]').textContent=s.stars;sleepBtn.textContent=s.mode==='sleep'?'☀️ Acordar':'🌙 Dormir';bathBtn.textContent=s.mode==='scrub'?'🧽 Esfregar':'🧼 Dar banho';finishBathBtn.hidden=s.mode!=='scrub';foodBtn.disabled=s.mode==='sleep';playBtn.disabled=s.mode==='sleep';energy.querySelector('b').textContent=Math.round(s.energy)+'%';energy.querySelector('[data-pou-bar]').style.width=s.energy+'%';energy.title=s.sick?'Pet indisposto: cuide da fome, higiene e use vitamina.':'Energia';healthNotice.hidden=!s.sick;
+function updateCareHud(){root.querySelector('[data-pou-stars]').textContent=s.stars;sleepBtn.textContent=s.mode==='sleep'?(phoneScene?'Acordar':'☀️ Acordar'):phoneScene?'Dormir':'🌙 Dormir';bathBtn.textContent=s.mode==='scrub'?(phoneScene?'Esfregar':'🧽 Esfregar'):phoneScene?'Banho':'🧼 Dar banho';foodBtn.textContent=phoneScene?'Comida':'🍽️ Cardápio';playBtn.textContent=phoneScene?'Brincar':'🎮 Brincar';finishBathBtn.hidden=s.mode!=='scrub';foodBtn.disabled=s.mode==='sleep';playBtn.disabled=s.mode==='sleep';energy.querySelector('b').textContent=Math.round(s.energy)+'%';energy.querySelector('[data-pou-bar]').style.width=s.energy+'%';energy.title=s.sick?'Pet indisposto: cuide da fome, higiene e use vitamina.':'Energia';healthNotice.hidden=!s.sick;
 }
 function rewardGame(score,kind,session){if(session!==gameSession||!dlg.open)return;gameSession++;clearInterval(gameTimer);gameTimer=0;s.energy=Math.max(0,s.energy-8);const stars=Math.max(2,Math.min(24,score));s.stars+=stars;s.happy=Math.min(100,s.happy+12+Math.floor(stars/2));gain(4+Math.floor(stars/2));save();careBody.replaceChildren();paragraph('Resultado: '+kind);paragraph('⭐ +'+stars+' estrelas · felicidade recuperada · XP ganho');const row=list();row.append(button('Jogar de novo',renderGames),button('Voltar ao pet',closeCare));tell('Seu pet se divertiu! 🎉');updateCareHud()}
 function renderGames(){if(!careAllowed())return;if(s.energy<8){tell('O pet precisa dormir antes de brincar.');closeCare();return}openCare('Brincar juntos','play');paragraph('Ganhe estrelas, XP e felicidade. Cada partida usa 8% de energia.');const grid=list();grid.append(button('💗 Caça aos corações',startCatch,'Toque nos corações antes que mudem de lugar.'),button('🧩 Pares coloridos',startPairs,'Encontre os pares escondidos.'),button('🎵 Memória de luzes',startSequence,'Repita o padrão de símbolos.'))}
@@ -123,7 +159,7 @@ function paintNewScene(){const night=s.mode==='sleep',scene=s.scene;if(!night&&s
 let needsClock=Date.now();
 function updateNeeds(){const now=Date.now(),seconds=Math.max(0,Math.min(86400,(now-needsClock)/1000));if(seconds<.25)return;needsClock=now;const slow=document.hidden||seconds>5;const scale=slow?.12:1;const resting=s.mode==='sleep';s.hunger=Math.max(0,s.hunger-seconds*.023*scale*(s.boosts.fresh>now?.35:1));s.clean=Math.max(0,s.clean-seconds*.014*scale);s.happy=Math.max(0,s.happy-seconds*.019*scale*(s.boosts.joy>now?.35:1));s.energy=Math.max(0,Math.min(100,s.energy+seconds*(resting?2:-.019*scale)));if((s.hunger<=2||s.clean<=2)&&!s.sick){s.sick=true;tell('Seu pet está indisposto. Cuide dele e use uma vitamina.');save()}if(resting&&s.energy>=100)sleeping(false,true);else if(s.energy<=0&&!resting&&s.mode!=='scrub'&&s.mode!=='eat'&&!s.food.length&&!walletBusy)sleeping(true,true)}
 
-root.querySelectorAll('[data-pou-action]').forEach(b=>b.addEventListener('click',()=>act(b.dataset.pouAction)));function inPet(e){const r=c.getBoundingClientRect();if(!r.width||!r.height)return false;const x=(e.clientX-r.left)*960/r.width,y=(e.clientY-r.top)*540/r.height;const size=[120,145,170,195,220][ages.findIndex(v=>v[0]===age()[0])];return Math.abs(x-s.x)<size*.58&&y>485-size&&y<520}
+root.querySelectorAll('[data-pou-action]').forEach(b=>b.addEventListener('click',()=>act(b.dataset.pouAction)));function inPet(e){const r=c.getBoundingClientRect();if(!r.width||!r.height)return false;const x=(e.clientX-r.left)*960/r.width,y=(e.clientY-r.top)*c.height/r.height-phoneOffset();const size=petSize(ages.findIndex(v=>v[0]===age()[0]));return Math.abs(x-s.x)<size*.58&&y>485-size&&y<520}
 let scrubbingPointer=null,lastScrubPoint=null;
 c.addEventListener('pointerdown',e=>{if(!inPet(e))return;if(s.mode==='scrub'){e.preventDefault();scrubbingPointer=e.pointerId;lastScrubPoint=[e.clientX,e.clientY];try{c.setPointerCapture(e.pointerId)}catch{}scrub(4)}else act('pet')});
 c.addEventListener('pointermove',e=>{if(s.mode!=='scrub'||scrubbingPointer!==e.pointerId||!inPet(e))return;if(lastScrubPoint&&Math.hypot(e.clientX-lastScrubPoint[0],e.clientY-lastScrubPoint[1])<5)return;lastScrubPoint=[e.clientX,e.clientY];scrub(5)});
@@ -160,27 +196,37 @@ function effects(g,m,p,size){
  if(m==='eat'){for(let i=0;i<5;i++){const q=(t*1.4+i/5)%1,alpha=Math.sin(Math.PI*q)*amp;sparkle(g,s.x+Math.cos(i*2.4+q)*size*.42,head+size*.25-q*size*.4,3+q*4,alpha,'#fff0a8')}}
 }
 function background(){
- if(paintNewScene())return;const garden=im.fundo_jardim_1920x1080;if(garden?.naturalWidth){ctx.imageSmoothingEnabled=false;ctx.drawImage(garden,0,0,960,540);ctx.imageSmoothingEnabled=true}
+ if(phoneScene){
+  ensurePhoneArt();
+  if(s.scene==='garden'&&s.mode!=='sleep'&&mobileGarden.complete&&mobileGarden.naturalWidth){
+   const ratio=Math.max(c.width/mobileGarden.naturalWidth,c.height/mobileGarden.naturalHeight),w=mobileGarden.naturalWidth*ratio,h=mobileGarden.naturalHeight*ratio;
+   ctx.imageSmoothingEnabled=true;ctx.drawImage(mobileGarden,(960-w)/2,(840-h)*.32,w,h);return;
+  }
+  ctx.save();ctx.scale(1,c.height/540);
+ }
+ if(paintNewScene()){if(phoneScene)ctx.restore();return}const garden=im.fundo_jardim_1920x1080;if(garden?.naturalWidth){ctx.imageSmoothingEnabled=false;ctx.drawImage(garden,0,0,960,540);ctx.imageSmoothingEnabled=true}
  else{const sky=ctx.createLinearGradient(0,0,0,540);sky.addColorStop(0,'#a7d8f2');sky.addColorStop(.75,'#e8f8f3');sky.addColorStop(.751,'#9ed39c');sky.addColorStop(1,'#69b46d');ctx.fillStyle=sky;ctx.fillRect(0,0,960,540)}
+ if(phoneScene)ctx.restore();
 }
 function draw(t,dt){
- ctx.clearRect(0,0,960,540);background();
+ ctx.clearRect(0,0,960,c.height);background();ctx.save();ctx.translate(0,phoneOffset());
  for(const f of s.food){if(!sprite('carne_puft_168x24',f.x-35,445,70,35,Math.floor(t/140),24,24)){ctx.fillStyle='#d97b58';ctx.beginPath();ctx.ellipse(f.x,466,17,11,0,0,Math.PI*2);ctx.fill()}}
  let m=s.mode;if(m==='idle')m=s.sick?'sad':s.hunger<20?'hungry':s.clean<20?'dirty':s.happy<20?'sad':s.energy<20?'blink':'idle';
- const stage=ages.findIndex(v=>v[0]===age()[0]),size=[120,145,170,195,220][stage],p=motion(m,t,dt);warmArt(stage,s.outfit);
+ const stage=ages.findIndex(v=>v[0]===age()[0]),size=petSize(stage),p=motion(m,t,dt);if(!phoneScene||!mobilePoses?.complete||!mobilePoses?.naturalWidth)warmArt(stage,s.outfit);
  ctx.save();ctx.globalAlpha=.17;ctx.fillStyle='#3c6040';ctx.beginPath();ctx.ellipse(s.x,480,size*.31*(1-pose.lift/80),size*.055,0,0,Math.PI*2);ctx.fill();ctx.restore();
- ctx.save();ctx.translate(s.x,485-pose.lift);ctx.rotate(pose.tilt);ctx.scale(pose.scaleX,pose.scaleY);
- if(!petArt(ctx,stage,p.face,p.frame,-size/2,-size,size,s.outfit,true)){if(!sprite('cobrinha_'+m+'_32x32',-size/2,-size,size,size,Math.floor(t/235),32,32))drawPetFallback(ctx,0,-size,size)}ctx.restore();
+ ctx.save();ctx.translate(s.x,485-pose.lift);ctx.rotate(pose.tilt);ctx.scale(pose.scaleX*(phoneScene&&m==='walk'&&pose.dir<0?-1:1),pose.scaleY);
+ if(!(phoneScene&&drawMobilePet(ctx,stage,p.face,-size/2,-size,size,s.outfit))&&!petArt(ctx,stage,p.face,p.frame,-size/2,-size,size,s.outfit,true)){if(!sprite('cobrinha_'+m+'_32x32',-size/2,-size,size,size,Math.floor(t/235),32,32))drawPetFallback(ctx,0,-size,size)}ctx.restore();
  effects(ctx,m,p,size);
  if(m==='sleep'){ctx.save();ctx.fillStyle='#e8defe';ctx.font='bold 24px system-ui';for(let i=0;i<3;i++){const q=reduced.matches?0:((t/1800+i/3)%1);ctx.globalAlpha=.9*(1-q);ctx.fillText('Z',s.x+size*.35+i*12,485-size+10-q*38)}ctx.restore()}
  if(m==='eat'&&s.eatingEmoji){ctx.save();ctx.font='32px system-ui';ctx.fillText(s.eatingEmoji,s.x+size*.39,485-size*.39);ctx.restore()}
- if(s.sick||s.happy<20||s.clean<20){ctx.save();ctx.font='24px system-ui';ctx.textAlign='center';ctx.fillText(s.sick?'💊':s.clean<20?'🫧':'💧',s.x,485-size-12);ctx.restore()}
+ if(s.sick||s.happy<20||s.clean<20){ctx.save();ctx.font=phoneScene?'32px system-ui':'24px system-ui';ctx.textAlign='center';ctx.fillText(s.sick?'💊':s.clean<20?'🫧':'💧',s.x,485-size-12);ctx.restore()}
+ ctx.restore();
 
 }
-function loop(t){const dt=Math.max(0,Math.min(.08,(t-s.last)/1000));s.last=t;
+function loop(t){syncPhoneWorld();const dt=Math.max(0,Math.min(.08,(t-s.last)/1000));s.last=t;
  updateNeeds();
  if(t>s.until&&['pet','eat'].includes(s.mode)){s.mode='idle';s.eatingEmoji=''}
- if(s.mode==='idle'&&s.food.length)s.target=s.food[0].x;else if(s.mode==='idle'&&t>s.nextWalk){s.target=160+Math.random()*640;s.nextWalk=t+4500}
+ if(s.mode==='idle'&&s.food.length)s.target=s.food[0].x;else if(s.mode==='idle'&&t>s.nextWalk){s.target=phoneScene?260+Math.random()*440:160+Math.random()*640;s.nextWalk=t+4500}
  if(!['scrub','pet','eat','sleep'].includes(s.mode)){let dx=s.target-s.x;if(Math.abs(dx)>3){s.x+=Math.sign(dx)*Math.min(Math.abs(dx),dt*85);s.mode='walk'}else s.mode='idle';if(s.food.length&&Math.abs(s.x-s.food[0].x)<28){s.food.shift();s.eatingEmoji='🍖';s.mode='eat';s.until=t+1900;s.hunger=Math.min(100,s.hunger+18);gain(8);s.happy=Math.min(100,s.happy+4);tell('Nhac! Que delícia! 🍖');save()}}
  if(s.mode==='scrub'&&t+dt*1000>=s.until)save();
  if(visible&&!document.hidden&&c.getClientRects().length&&t-lastPaint>=1000/60-1){draw(t,Math.min(.08,Math.max(dt,(t-lastPaint)/1000)));lastPaint=t}
@@ -188,3 +234,4 @@ function loop(t){const dt=Math.max(0,Math.min(.08,(t-s.last)/1000));s.last=t;
  requestAnimationFrame(loop)
 }
 root.querySelector('.pou-name').textContent=s.name;updateCareHud();setInterval(()=>{updateNeeds();save()},10000);window.addEventListener('pagehide',()=>{updateNeeds();save()});document.addEventListener('visibilitychange',()=>{updateNeeds();save()});requestAnimationFrame(loop)})();
+

@@ -47,7 +47,7 @@
   ];
   const button = (key, glyph, label, cls='') => '<button type="button" class="'+cls+'" data-mobile-action="'+key+'">'+icon(glyph)+'<span>'+label+'</span></button>';
   const tile = ([key,glyph,label,caption,art]) => '<button type="button" class="nh-mob-tile nh-mob-'+art+'" data-mobile-action="'+key+'"><span class="nh-mob-art" aria-hidden="true">'+icon(glyph)+'</span><span class="nh-mob-tile-body"><span class="nh-mob-tile-icon">'+icon(glyph)+'</span><strong>'+label+'</strong><small>'+caption+'</small></span><span class="nh-mob-arrow">'+icon('arrow')+'</span></button>';
-  let top, dock, sheet, tiles, mounted=false, observer, artObserver, soloPet=false;
+  let top, dock, sheet, tiles, mounted=false, observer, artObserver, soloPet=false, dockSignature='', diaryCover=null;
   let activeMode='', lastTab='', lastFocus=null, sceneHidden=false, frame=0;
   const couple = () => body.classList.contains('nh-clean-active') && !panel.hidden && by('login-painel').hidden;
   const solo = () => typeof usuario!=='undefined' && !!usuario && typeof modoAtual!=='undefined' && modoAtual==='solo' && !!historiaAtual?.historia_id && !panel.hidden && by('login-painel').hidden;
@@ -136,17 +136,39 @@
     mounted=true;
     installRubberScroll();
     top=document.createElement('div');top.id='nh-mobile-top';top.hidden=true;
-    top.innerHTML='<button type="button" class="nh-mob-brand" data-mobile-action="inicio">'+icon('heart')+'<span>Nossa História</span></button><div class="nh-mob-top-actions"><button type="button" class="nh-mob-icon-btn" data-mobile-action="tema" aria-label="Alternar tema">'+icon('moon')+'</button><button type="button" class="nh-mob-icon-btn" data-mobile-action="notificacoes" aria-label="Solicitações de conexão">'+icon('bell')+'</button></div>';
+    top.innerHTML='<button type="button" class="nh-mob-brand" data-mobile-action="inicio">'+icon('heart')+'<span>Nossa História</span></button><div class="nh-mob-top-actions"><button type="button" class="nh-mob-icon-btn" data-mobile-action="tema" aria-label="Alternar tema">'+icon('moon')+'</button><button type="button" class="nh-mob-icon-btn" data-mobile-action="notificacoes" aria-label="Solicitações de conexão">'+icon('bell')+'</button><button type="button" class="nh-mob-icon-btn nh-design-more" data-mobile-action="mais" aria-label="Mais espaços" aria-haspopup="dialog" aria-controls="nh-mobile-sheet" aria-expanded="false">'+icon('more')+'</button></div>';
     body.prepend(top);
     dock=document.createElement('nav');dock.id='nh-mobile-dock';dock.hidden=true;dock.setAttribute('aria-label','Navegação do celular');
     body.append(dock);
     tiles=document.createElement('div');tiles.id='nh-mobile-tiles';tiles.className='nh-mobile-only';tiles.hidden=true;
     tiles.innerHTML='<div class="nh-mob-grid-heading"><h2>Nossos espaços</h2><button type="button" data-mobile-action="mais">Ver tudo '+icon('arrow')+'</button></div><div class="nh-mob-grid">'+features.map(tile).join('')+'</div>';
     dashboard.querySelector('.nh-clean-hero').after(tiles);
+    const romanticHero=document.createElement('div');romanticHero.id='nh-design-hero';romanticHero.className='nh-mobile-only';romanticHero.hidden=true;
+    romanticHero.innerHTML='<div class="nh-design-romance-title"><span class="nh-design-heart" aria-hidden="true">♡</span><h1>Nossa História</h1><p class="nh-design-day-copy">♥ O nosso cantinho a dois ♥</p><p class="nh-design-night-copy">O nosso universo a dois</p></div>';
+    dashboard.prepend(romanticHero);
+    const galleryView=by('aba-galeria'),gallery=by('galeria');
+    if(galleryView&&gallery){
+      diaryCover=document.createElement('div');diaryCover.id='nh-diary-cover';diaryCover.hidden=true;
+      diaryCover.innerHTML='<div class="nh-diary-heading"><span aria-hidden="true" class="nh-design-heart">♡</span><h1>Nossa História</h1><p>Diário do nosso amor</p><span class="nh-diary-bookmark" aria-hidden="true">♡</span></div><div class="nh-diary-collage" aria-label="Lembranças do casal"><button type="button" class="nh-diary-photo" data-mobile-action="diario-fotos"><span class="nh-diary-photo-inner"></span><span aria-hidden="true">♡</span></button><button type="button" class="nh-diary-photo" data-mobile-action="diario-fotos"><span class="nh-diary-photo-inner"></span><span aria-hidden="true">♡</span></button></div><div class="nh-diary-grid">'+button('diario-fotos','gallery','Nossas memórias','nh-diary-tile')+button('arvore','tree','Árvore do amor','nh-diary-tile')+button('mensagem','letter','Cartas','nh-diary-tile')+button('pet','pet','Nosso pet','nh-diary-tile')+'</div>';
+      galleryView.prepend(diaryCover);
+      let lastSources='';
+      const syncDiary=()=>{
+        const photos=[...gallery.querySelectorAll('img.foto, .item-foto img')].filter(img=>img.getAttribute('src')).map(img=>img.getAttribute('src'));
+        const selected=photos.slice(0,2);
+        const signature=selected.join('|');if(signature===lastSources&&diaryCover.dataset.ready==='yes')return;
+        lastSources=signature;diaryCover.dataset.ready='yes';
+        diaryCover.querySelectorAll('.nh-diary-photo-inner').forEach((slot,i)=>{
+          if(selected[i]){const img=document.createElement('img');img.alt='Lembrança do casal';img.src=selected[i];img.decoding='async';slot.replaceChildren(img)}
+          else{slot.innerHTML=icon('gallery')+'<span>Adicionar foto</span>'}
+        });
+      };
+      new MutationObserver(syncDiary).observe(gallery,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+      syncDiary();
+    }
     sheet=document.createElement('dialog');sheet.id='nh-mobile-sheet';sheet.setAttribute('aria-labelledby','nh-mobile-sheet-title');
     body.append(sheet);
     sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()});
-    sheet.addEventListener('close',()=>{dock.querySelector('[data-mobile-action="mais"]')?.setAttribute('aria-expanded','false');if(lastFocus?.isConnected&&lastFocus.getClientRects().length)lastFocus.focus({preventScroll:true});lastFocus=null;sync()});
+    sheet.addEventListener('close',()=>{[...dock.querySelectorAll('[data-mobile-action="mais"]'),...top.querySelectorAll('[data-mobile-action="mais"]')].forEach(b=>b.setAttribute('aria-expanded','false'));if(lastFocus?.isConnected&&lastFocus.getClientRects().length)lastFocus.focus({preventScroll:true});lastFocus=null;sync()});
     // A screenshot-free preview of existing vector artwork; the source SVGs
     // are serialized into local data URLs and are not cloned into the DOM.
     const setArt=(kind,source) => {
@@ -162,6 +184,8 @@
     const tree=by('nh-tree-scene')?.querySelector('svg');
     if(tree){const copy=tree.cloneNode(true);copy.setAttribute('xmlns','http://www.w3.org/2000/svg');setArt('tree',svgURI(new XMLSerializer().serializeToString(copy)))}
     try{if(window.PoupyArt?.svg)setArt('pet',svgURI(window.PoupyArt.svg(0,'idle',0)))}catch{}
+    const petTop=by('poupy-web')?.querySelector('.pou-top');
+    if(petTop&&!petTop.querySelector('.nh-pet-title-board')){const nameBoard=document.createElement('div');nameBoard.className='nh-pet-title-board';nameBoard.setAttribute('aria-hidden','true');nameBoard.textContent='♥ Nosso Pet ♥';petTop.prepend(nameBoard)}
     const art=by('nh-clean-feature-art');
     function updateMemory(){
       const target=tiles.querySelector('.nh-mob-memory .nh-mob-art'), src=art?.querySelector('img')?.getAttribute('src');
@@ -192,13 +216,18 @@
     const tools=[['modo','mode','Alterar modo'],['tema',body.classList.contains('tema-escuro')?'sun':'moon','Alternar tema'],...(isCouple?[['cenario','scene',sceneHidden?'Mostrar cenário':'Ocultar cenário']]:[]),['perfil','settings','Configurações']];
     sheet.innerHTML='<div class="nh-mobile-sheet-inner"><div class="nh-mob-grabber"></div><div class="nh-mob-sheet-heading"><h2 id="nh-mobile-sheet-title">Mais espaços</h2><button class="nh-mob-icon-btn" type="button" data-mobile-action="fechar" aria-label="Fechar menu">'+icon('close')+'</button></div><div class="nh-mob-sheet-grid">'+[...menu,...extra,...tools].map(([key,glyph,label])=>button(key,glyph,label,'nh-mob-sheet-btn')).join('')+'</div></div>';
     lastFocus=document.activeElement;
-    sheet.showModal();dock.querySelector('[data-mobile-action="mais"]')?.setAttribute('aria-expanded','true');
+    sheet.showModal();[...dock.querySelectorAll('[data-mobile-action="mais"]'),...top.querySelectorAll('[data-mobile-action="mais"]')].forEach(b=>b.setAttribute('aria-expanded','true'));
   }
   function handle(e){
     const control=e.target.closest('[data-mobile-action]');if(!control||!activeMode||!mobileRequested())return;
     e.preventDefault();
     const key=control.dataset.mobileAction;const isCouple=activeMode==='casal';
     if(key==='mais'){openSheet();return}
+    if(key==='diario-fotos'){
+      if(!by('galeria')?.querySelector('img.foto, .item-foto img')){by('adicionar-foto')?.click();return}
+      by('galeria')?.scrollIntoView({behavior:rubberReduced.matches?'auto':'smooth',block:'start'});
+      return;
+    }
     if(key==='fechar'){sheet.close();return}
     if(sheet.open)sheet.close();
     if(key!=='modo')body.classList.remove('nh-mobile-mode-open');
@@ -217,10 +246,20 @@
     else if(['inicio','jogos','mensagem'].includes(key)){soloPet=false;by('aba-btn-'+key)?.click();window.scrollTo({top:0,behavior:'auto'})}
     queue();
   }
-  function setDock(mode){
-    const items=mode==='casal'?[['inicio','home','Início'],['galeria','gallery','Memórias'],['pet','pet','Pet'],['chat','chat','Chat'],['mais','more','Mais']]:[['inicio','home','Início'],['pet','pet','Pet'],['jogos','games','Jogos'],['mais','more','Mais']];
+  function setDock(mode,screen){
+    const currentSignature=mode+':'+screen;
+    if(dockSignature===currentSignature)return;
+    dockSignature=currentSignature;
+    let items;
+    if(mode==='solo')items=[['inicio','home','Início'],['pet','pet','Pet'],['jogos','games','Jogos'],['mais','heart','Nós']];
+    else if(screen==='romantic')items=[['inicio','home','Início'],['galeria','gallery','Memórias'],['pet','pet','Pet'],['chat','chat','Chat']];
+    else if(screen==='diary')items=[['inicio','home','Início'],['galeria','gallery','Diário'],['pet','pet','Pet'],['mais','heart','Nós']];
+    else if(screen==='pet')items=[['inicio','home','Início'],['pet','pet','Pet'],['galeria','gallery','Memórias'],['mais','heart','Nós']];
+    else if(screen==='night')items=[['inicio','home','Início'],['galeria','heart','Memórias'],['pet','pet','Pet'],['chat','chat','Chat'],['cinema','cinema','Cinema']];
+    else items=[['inicio','home','Início'],['galeria','gallery','Memórias'],['pet','pet','Pet'],['chat','chat','Chat'],['mais','heart','Nós']];
+    dock.dataset.items=String(items.length);
     dock.innerHTML=items.map(([key,glyph,label])=>button(key,glyph,label,'nh-mob-dock-btn')).join('');
-    const more=dock.querySelector('[data-mobile-action="mais"]');more.setAttribute('aria-haspopup','dialog');more.setAttribute('aria-controls','nh-mobile-sheet');more.setAttribute('aria-expanded','false');
+    const more=dock.querySelector('[data-mobile-action="mais"]');if(more){more.setAttribute('aria-haspopup','dialog');more.setAttribute('aria-controls','nh-mobile-sheet');more.setAttribute('aria-expanded',String(!!sheet.open));}
   }
   function queue(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;sync()})}
   function sync(){
@@ -234,20 +273,29 @@
       if(sheet.open)sheet.close();
       rubberReset();
       activeMode=mode;soloPet=false;lastTab='';body.classList.remove('nh-mobile-mode-open');
-      if(mode)setDock(mode);
+      dockSignature='';
     }
     body.classList.toggle('nh-mobile-app',!!mode);
     body.classList.toggle('nh-mobile-couple',mode==='casal');
     body.classList.toggle('nh-mobile-solo',mode==='solo');
     body.classList.toggle('nh-mobile-scene-off',!!mode&&sceneHidden);
     top.hidden=dock.hidden=!mode;tiles.hidden=mode!=='casal';
-    if(!mode){body.classList.remove('nh-mobile-keyboard');body.style.removeProperty('--nh-mobile-vh');return}
+    if(!mode){body.classList.remove('nh-mobile-keyboard');body.style.removeProperty('--nh-mobile-vh');delete body.dataset.nhMobileScreen;const hero=by('nh-design-hero');if(hero)hero.hidden=true;if(diaryCover)diaryCover.hidden=true;return}
     const tab=body.dataset.aba||'inicio';const ws=body.dataset.nhWorkspace||'inicio';
     if(mode==='solo'&&tab!==lastTab&&tab!=='inicio')soloPet=false;
     lastTab=tab;
-    const selected=mode==='casal'?(ws==='chat'?'chat':ws==='pet'?'pet':tab==='galeria'?'galeria':tab==='inicio'&&(ws==='inicio'||ws==='data')?'inicio':'mais'):(tab==='jogos'?'jogos':tab==='inicio'?(soloPet?'pet':'inicio'):'mais');
+    const dark=body.classList.contains('tema-escuro');
+    const screen=mode==='casal'?(tab==='galeria'?'diary':tab==='inicio'&&ws==='pet'?'pet':tab==='inicio'&&ws==='inicio'?(dark?'night':'romantic'):'other'):(tab==='inicio'&&soloPet?'pet':'other');
+    if(body.dataset.nhMobileScreen!==screen)body.dataset.nhMobileScreen=screen;
+    const hero=by('nh-design-hero');if(hero)hero.hidden=!['romantic','night'].includes(screen);
+    if(diaryCover)diaryCover.hidden=screen!=='diary';
+    setDock(mode,screen);
+    const petTile=tiles.querySelector('[data-mobile-action="pet"] strong'),cinemaTile=tiles.querySelector('[data-mobile-action="cinema"] strong');
+    if(petTile)petTile.textContent=screen==='night'?'Pet':'Nosso pet';
+    if(cinemaTile)cinemaTile.textContent=screen==='night'?'Cinema':'Cineminha';
+    const selected=mode==='casal'?(ws==='chat'?'chat':ws==='pet'?'pet':ws==='cinema'?'cinema':tab==='galeria'?'galeria':tab==='inicio'&&(ws==='inicio'||ws==='data')?'inicio':'mais'):(tab==='jogos'?'jogos':tab==='inicio'?(soloPet?'pet':'inicio'):'mais');
     dock.querySelectorAll('button').forEach(b=>{const on=b.dataset.mobileAction===selected;if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-    const dark=body.classList.contains('tema-escuro');const theme=top.querySelector('[data-mobile-action="tema"]');const themeName=dark?'sun':'moon';if(theme.dataset.themeIcon!==themeName){theme.dataset.themeIcon=themeName;theme.innerHTML=icon(themeName)}
+    const theme=top.querySelector('[data-mobile-action="tema"]');const themeName=dark?'sun':'moon';if(theme.dataset.themeIcon!==themeName){theme.dataset.themeIcon=themeName;theme.innerHTML=icon(themeName)}
     const vv=window.visualViewport;const active=document.activeElement;
     const keyboard=!!vv&&window.innerHeight-vv.height>110&&!!active?.matches('input,textarea,[contenteditable="true"]');
     body.classList.toggle('nh-mobile-keyboard',keyboard);
@@ -258,5 +306,6 @@
   window.addEventListener('pageshow',queue);
   sync();
 })();
+
 
 
