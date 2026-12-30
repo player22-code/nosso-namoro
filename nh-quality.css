@@ -28,3 +28,6 @@ body.nh-mobile-app input:not([type=range]),body.nh-mobile-app textarea{font-size
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 .nh-chat-photo{margin:5px 0;min-height:44px;border:1px solid var(--nh-quality-border)!important;color:var(--nh-quality-ink)!important;background:var(--nh-quality-paper)!important;border-radius:12px!important;padding:8px 12px!important}.nh-quality-dialog>button{margin:5px}
+
+body[data-interface="vidro"]:has(#login-painel:not([hidden])){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-height:100svh!important;margin:0!important;padding:24px 12px!important;box-sizing:border-box!important}
+body[data-interface="vidro"]:has(#login-painel:not([hidden])) #login-painel{margin:0 auto!important;flex:none!important}
