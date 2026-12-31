@@ -365,19 +365,19 @@ html.nh-phone-wide #nh-clean-modal button,html.nh-phone-wide .nh-quality-dialog 
 html.nh-phone-wide #login-painel h2{font-size:clamp(35px,calc(var(--nh-phone-width) * 0.09),42px)!important}
 html.nh-phone-wide #login-painel .subtitulo{font-size:18px!important}
 html.nh-phone-wide #login-painel #login-google{min-height:58px;font-size:18px!important}
-html.nh-phone-wide.nh-phone-compact .nh-clean-hero{grid-template-columns:minmax(0,1fr)}
-html.nh-phone-wide.nh-phone-compact .nh-clean-feature{aspect-ratio:1.3;min-height:240px}
-html.nh-phone-wide.nh-phone-compact .nh-clean-shortcuts{grid-template-columns:minmax(0,1fr);gap:12px}
-html.nh-phone-wide.nh-phone-compact .nh-clean-shortcut{grid-template-columns:88px minmax(0,1fr)}
-html.nh-phone-wide.nh-phone-compact .nh-clean-time-top{grid-template-columns:82px minmax(0,1fr)}
-html.nh-phone-wide.nh-phone-compact #nh-clean-memory-list{grid-auto-columns:minmax(145px,83%)}
-html.nh-phone-wide.nh-phone-compact body[data-interface="vidro"].nh-clean-active #janela-musicas:not([hidden]){width:calc(100% - 16px)!important;max-width:410px!important;right:8px!important;bottom:8px!important}
-html.nh-phone-wide.nh-phone-tiny #nh-clean-nav .nh-clean-brand{font-size:21px!important}
-html.nh-phone-wide.nh-phone-tiny #nh-clean-nav .nh-clean-brand svg{width:33px}
-html.nh-phone-wide.nh-phone-tiny #nh-clean-avatar{width:37px;height:37px}
-html.nh-phone-wide.nh-phone-tiny .nh-clean-shortcut{grid-template-columns:65px minmax(0,1fr)}
-html.nh-phone-wide.nh-phone-tiny .nh-clean-totals{grid-template-columns:repeat(2,minmax(0,1fr))}
-html.nh-phone-wide.nh-phone-tiny #nh-home-preview .nh-hp-grid{grid-template-columns:minmax(0,1fr)}
+html.nh-phone-wide:where(.nh-phone-compact) .nh-clean-hero{grid-template-columns:minmax(0,1fr)}
+html.nh-phone-wide:where(.nh-phone-compact) .nh-clean-feature{aspect-ratio:1.3;min-height:240px}
+html.nh-phone-wide:where(.nh-phone-compact) .nh-clean-shortcuts{grid-template-columns:minmax(0,1fr);gap:12px}
+html.nh-phone-wide:where(.nh-phone-compact) .nh-clean-shortcut{grid-template-columns:88px minmax(0,1fr)}
+html.nh-phone-wide:where(.nh-phone-compact) .nh-clean-time-top{grid-template-columns:82px minmax(0,1fr)}
+html.nh-phone-wide:where(.nh-phone-compact) #nh-clean-memory-list{grid-auto-columns:minmax(145px,83%)}
+html.nh-phone-wide:where(.nh-phone-compact) body[data-interface="vidro"].nh-clean-active #janela-musicas:not([hidden]){width:calc(100% - 16px)!important;max-width:410px!important;right:8px!important;bottom:8px!important}
+html.nh-phone-wide:where(.nh-phone-tiny) #nh-clean-nav .nh-clean-brand{font-size:21px!important}
+html.nh-phone-wide:where(.nh-phone-tiny) #nh-clean-nav .nh-clean-brand svg{width:33px}
+html.nh-phone-wide:where(.nh-phone-tiny) #nh-clean-avatar{width:37px;height:37px}
+html.nh-phone-wide:where(.nh-phone-tiny) .nh-clean-shortcut{grid-template-columns:65px minmax(0,1fr)}
+html.nh-phone-wide:where(.nh-phone-tiny) .nh-clean-totals{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.nh-phone-wide:where(.nh-phone-tiny) #nh-home-preview .nh-hp-grid{grid-template-columns:minmax(0,1fr)}
 html.nh-phone-wide body{font-size:19px;line-height:1.55}
 html.nh-phone-wide body[data-interface="vidro"] #conteudo-privado{padding-inline:max(6px,env(safe-area-inset-left,0px)) max(6px,env(safe-area-inset-right,0px))!important}
 html.nh-phone-wide #nh-clean-nav nav button{font-size:18px!important;min-height:52px;padding:11px 14px!important}
@@ -514,14 +514,19 @@ html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #poupy-web>.pou-
 html.nh-phone-wide .nh-chat-tools button,html.nh-phone-wide .nh-chat-actions button{min-height:52px!important;font-size:18px!important}
 html.nh-phone-wide #chat-texto-enviar,html.nh-phone-wide #chat-mensagens{font-size:20px!important}
 html.nh-phone-wide #nh-clean-modal p,html.nh-phone-wide .nh-quality-dialog p{font-size:20px}
-html.nh-phone-wide.nh-phone-tiny #nh-clean-dashboard .nh-clean-shortcut h2{font-size:19px!important}
-html.nh-phone-wide.nh-phone-tiny .nh-clean-shortcut p{font-size:15px}
-html.nh-phone-wide.nh-phone-tiny .nh-clean-shortcut{padding:14px 9px}
-html.nh-phone-wide.nh-phone-tiny #nh-home-preview .nh-hp-card{padding:14px 9px!important}
-html.nh-phone-wide.nh-phone-tiny #nh-home-preview .nh-hp-icon{width:24px;height:24px;font-size:17px}
-html.nh-phone-wide.nh-phone-tiny #nh-home-preview .nh-hp-label{font-size:16px!important}
-html.nh-phone-wide.nh-phone-tiny #nh-home-preview .nh-hp-card small{font-size:14px!important}
+html.nh-phone-wide:where(.nh-phone-tiny) #nh-clean-dashboard .nh-clean-shortcut h2{font-size:19px!important}
+html.nh-phone-wide:where(.nh-phone-tiny) .nh-clean-shortcut p{font-size:15px}
+html.nh-phone-wide:where(.nh-phone-tiny) .nh-clean-shortcut{padding:14px 9px}
+html.nh-phone-wide:where(.nh-phone-tiny) #nh-home-preview .nh-hp-card{padding:14px 9px!important}
+html.nh-phone-wide:where(.nh-phone-tiny) #nh-home-preview .nh-hp-icon{width:24px;height:24px;font-size:17px}
+html.nh-phone-wide:where(.nh-phone-tiny) #nh-home-preview .nh-hp-label{font-size:16px!important}
+html.nh-phone-wide:where(.nh-phone-tiny) #nh-home-preview .nh-hp-card small{font-size:14px!important}
 html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #nh-clean-dashboard #nh-home-preview:not([hidden]){background:transparent!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;margin:0!important;padding:0!important}
 html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #nh-home-preview .nh-hp-heading h2{color:var(--clean-ink)!important}
 html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #nh-home-preview .nh-hp-heading p{color:var(--clean-muted)!important}
 html.nh-phone-wide body[data-interface="vidro"] #modo-seletor{width:100%!important;max-width:100%!important}
+
+/* Top-level viewport units are still measured by the wide browser; use the
+   unscaled phone-height for a login card that remains visible and scrollable. */
+html.nh-phone-wide body[data-interface="vidro"]:has(#login-painel:not([hidden])){min-height:var(--nh-phone-height)!important;height:auto!important;justify-content:safe center!important;padding:24px 12px!important}
+html.nh-phone-wide body[data-interface="vidro"]:has(#login-painel:not([hidden])) #login-painel{width:calc(var(--nh-phone-width) - 30px)!important;max-width:100%!important}

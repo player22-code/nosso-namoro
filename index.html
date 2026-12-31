@@ -5,11 +5,12 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="nh-release" content="20261231-phone-fix"><script id="nh-phone-viewport">/* Detect physical phones even when an embedded browser requests the desktop viewport. */
+<meta name="nh-release" content="20261231-phone-fix2"><script id="nh-phone-viewport">/* Detect physical phones even when an embedded browser requests the desktop viewport. */
 (()=>{'use strict';
  const root=document.documentElement,meta=document.querySelector('meta[name="viewport"]');
  if(!meta)return;
- const pref=new URLSearchParams(location.search).get('mobile');
+ const explicit=new URLSearchParams(location.search).get('mobile');let pref=explicit;
+ try{if(explicit==='1'||explicit==='0')sessionStorage.setItem('nh-phone-preference',explicit);else pref=sessionStorage.getItem('nh-phone-preference')}catch{}
  const normal='width=device-width, initial-scale=1.0, viewport-fit=cover';
  const coarse=()=>matchMedia('(pointer:coarse)').matches;
  const isPhone=()=>{
@@ -2810,4 +2811,4 @@ for(const event of ['playing','seeked','canplay'])audio.addEventListener(event,(
 for(const event of ['pause','ended','waiting','seeking','emptied','loadstart','error','abort'])audio.addEventListener(event,()=>spin(false));
 audio.addEventListener('timeupdate',()=>spin(playable()));
 spin(playable());
-})();</script><link rel="stylesheet" href="nh-quality.css?v=20261230-3"><script src="nh-quality.js?v=20261230"></script><script src="nh-chat.js?v=20261230-2"></script><link rel="stylesheet" href="nh-home-preview.css?v=20261231-unified"><script src="nh-home-preview.js?v=20261231-unified"></script><link rel="stylesheet" href="nh-responsive-zoom.css?v=20261231-phone-fix"></body></html>
+})();</script><link rel="stylesheet" href="nh-quality.css?v=20261230-3"><script src="nh-quality.js?v=20261230"></script><script src="nh-chat.js?v=20261230-2"></script><link rel="stylesheet" href="nh-home-preview.css?v=20261231-unified"><script src="nh-home-preview.js?v=20261231-unified"></script><link rel="stylesheet" href="nh-responsive-zoom.css?v=20261231-phone-fix2"></body></html>
