@@ -1,37 +1,36 @@
-/* Liquid-glass surfaces, adapted from the supplied lighting reference.
-   No bitmap stretching or layout changes: every reflection follows its own box.
-   Media, game scenes, inputs, progress bars and selected action states stay intact. */
+/* Optical liquid glass: procedurally rendered rounded bevel with a CSS fallback.
+   Each card keeps its exact size, radius, content and hit area. */
 body[data-interface="vidro"] {
-  --nh-glass-fill: rgba(255, 244, 250, .56);
-  --nh-glass-popup: rgba(255, 248, 252, .94);
-  --nh-glass-hover: rgba(255, 236, 246, .86);
-  --nh-glass-rim: rgba(255, 255, 255, .90);
+  --nh-glass-fill: rgba(247, 230, 246, .35);
+  --nh-glass-popup: rgba(252, 243, 249, .92);
+  --nh-glass-hover: rgba(250, 233, 249, .57);
+  --nh-glass-rim: rgba(255, 255, 255, .80);
   --nh-glass-glint: rgba(255, 255, 255, .99);
-  --nh-glass-glow: rgba(255, 255, 255, .57);
-  --nh-glass-reflect: rgba(255, 214, 239, .58);
-  --nh-glass-cool: rgba(233, 222, 255, .64);
-  --nh-glass-inner: rgba(145, 74, 108, .13);
-  --nh-glass-depth: rgba(94, 42, 78, .16);
-  --nh-glass-outline: rgba(151, 88, 122, .20);
+  --nh-glass-glow: rgba(255, 255, 255, .54);
+  --nh-glass-reflect: rgba(236, 196, 224, .25);
+  --nh-glass-cool: rgba(189, 237, 249, .72);
+  --nh-glass-inner: rgba(95, 53, 94, .22);
+  --nh-glass-depth: rgba(82, 40, 79, .23);
+  --nh-glass-outline: rgba(124, 84, 125, .25);
 }
 body[data-interface="vidro"].tema-escuro {
-  --nh-glass-fill: rgba(57, 36, 56, .78);
-  --nh-glass-popup: rgba(49, 31, 49, .96);
-  --nh-glass-hover: rgba(82, 49, 74, .88);
-  --nh-glass-rim: rgba(246, 209, 239, .51);
+  --nh-glass-fill: rgba(37, 25, 44, .46);
+  --nh-glass-popup: rgba(39, 27, 47, .94);
+  --nh-glass-hover: rgba(70, 42, 74, .68);
+  --nh-glass-rim: rgba(220, 234, 255, .68);
   --nh-glass-glint: rgba(255, 242, 253, .84);
   --nh-glass-glow: rgba(242, 178, 226, .16);
   --nh-glass-reflect: rgba(213, 116, 178, .23);
-  --nh-glass-cool: rgba(170, 152, 237, .25);
+  --nh-glass-cool: rgba(184, 232, 250, .39);
   --nh-glass-inner: rgba(10, 5, 20, .27);
   --nh-glass-depth: rgba(10, 5, 20, .41);
   --nh-glass-outline: rgba(212, 151, 200, .17);
 }
 /* The pet has its own light illustration palette in both site themes. */
 body[data-interface="vidro"] :is(#poupy-web.p4-live, #pou-age-dialog, #nh-tree-dialog, #modal-limite-fotos > div) {
-  --nh-glass-fill: rgba(255, 247, 250, .66);
+  --nh-glass-fill: rgba(249, 235, 247, .56);
   --nh-glass-popup: rgba(255, 248, 252, .96);
-  --nh-glass-hover: rgba(255, 236, 246, .86);
+  --nh-glass-hover: rgba(250, 233, 249, .57);
   --nh-glass-rim: rgba(255, 255, 255, .94);
   --nh-glass-glint: #fff;
   --nh-glass-glow: rgba(255, 255, 255, .58);
@@ -62,42 +61,49 @@ html body[data-interface="vidro"] #conteudo-privado #historia-painel>.aba-painel
 html body[data-interface="vidro"] #aba-jogos :is(#quiz-amor,#compat-casal),
 html body[data-interface="vidro"].nh-clean-active #nh-home-preview .nh-hp-card,
 html body[data-interface="vidro"].nh-clean-active #nh-clean-more .nh-clean-menu,
-html body[data-interface="vidro"] #mascote-juntos #poupy-web.p4-live :is(.p4,.p4-world,.p4-wallet,.p4-need,.p4-row,.p4-dialog),
-html body[data-interface="vidro"] #mascote-juntos #poupy-web.p4-live :is(.p4-actions,.p4-menu) > button:not(.p4-primary):not([aria-pressed=true]) {
-  /* Two bright specular points plus soft reflected color, reproduced as
-     scalable radial gradients; edge highlights sit under the actual content. */
-  background-color: var(--nh-liquid-fill, var(--nh-glass-fill)) !important;
-  background-image:
-    radial-gradient(ellipse 45% 9% at 25% 0%, var(--nh-glass-glint), transparent 100%),
-    radial-gradient(ellipse 31% 8% at 74% 100%, var(--nh-glass-cool), transparent 100%),
-    radial-gradient(ellipse 7% 54% at 100% 24%, var(--nh-glass-glow), transparent 100%),
-    radial-gradient(ellipse 14% 64% at 0% 68%, var(--nh-glass-reflect), transparent 100%),
-    linear-gradient(152deg, var(--nh-glass-glow) 0%, transparent 28%, transparent 70%, var(--nh-glass-reflect) 100%) !important;
-  background-clip: padding-box !important;
-  border-color: var(--nh-glass-rim) !important;
-  box-shadow:
-    inset 0 1.5px 2px var(--nh-glass-glint),
-    inset 1px 0 4px var(--nh-glass-glow),
-    inset -1px -1.5px 4px var(--nh-glass-cool),
-    inset 0 0 13px var(--nh-glass-inner),
-    0 0 0 1px var(--nh-glass-outline),
-    0 5px 15px var(--nh-glass-depth) !important;
-}
-/* Important shorthands from the existing small-screen and dark theme rules. */
 html.nh-mobile-ux body[data-interface="vidro"].nh-clean-active #nh-clean-more .nh-clean-menu,
 html.nh-mobile-ux body[data-interface="vidro"].nh-clean-active #nh-home-preview .nh-hp-card,
-html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #nh-home-preview .nh-hp-card {
-  background-color: var(--nh-liquid-fill, var(--nh-glass-fill)) !important;
-  background-image:
-    radial-gradient(ellipse 45% 9% at 25% 0%, var(--nh-glass-glint), transparent 100%),
-    radial-gradient(ellipse 31% 8% at 74% 100%, var(--nh-glass-cool), transparent 100%),
-    radial-gradient(ellipse 7% 54% at 100% 24%, var(--nh-glass-glow), transparent 100%),
-    radial-gradient(ellipse 14% 64% at 0% 68%, var(--nh-glass-reflect), transparent 100%),
-    linear-gradient(152deg, var(--nh-glass-glow), transparent 28% 70%, var(--nh-glass-reflect)) !important;
-  border-color: var(--nh-glass-rim) !important;
-  box-shadow: inset 0 1.5px 2px var(--nh-glass-glint), inset 1px 0 4px var(--nh-glass-glow),
-    inset -1px -1.5px 4px var(--nh-glass-cool), inset 0 0 13px var(--nh-glass-inner),
-    0 0 0 1px var(--nh-glass-outline), 0 5px 15px var(--nh-glass-depth) !important;
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #nh-home-preview .nh-hp-card,
+html body[data-interface="vidro"] #mascote-juntos #poupy-web.p4-live :is(.p4,.p4-world,.p4-wallet,.p4-need,.p4-row,.p4-dialog),
+html body[data-interface="vidro"] #mascote-juntos #poupy-web.p4-live :is(.p4-actions,.p4-menu) > button:not(.p4-primary):not([aria-pressed=true]) {
+  --nh-glass-fallback: url("nh-glass-card.webp");
+  --nh-glass-render: var(--nh-glass-fallback);
+  --nh-glass-refraction: blur(4px);
+  --nh-glass-edge: transparent;
+  background-color: var(--nh-liquid-fill,var(--nh-glass-fill)) !important;
+  background-image: var(--nh-glass-render),
+    radial-gradient(ellipse 17% 3% at 24% 0%, #fff8, transparent),
+    linear-gradient(140deg, #ffffff12 0%, transparent 38% 66%, #ffffff18 100%) !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  background-origin: border-box !important;
+  background-clip: border-box !important;
+  border-color: var(--nh-glass-edge,var(--nh-glass-rim)) !important;
+  box-shadow:
+    inset 0 0 3px var(--nh-glass-inner),
+    0 0 0 1px var(--nh-glass-outline),
+    0 6px 13px -4px var(--nh-glass-depth),
+    0 14px 28px -17px var(--nh-glass-depth) !important;
+}
+/* Same shader pre-rendered at four common shapes for non-WebGL browsers.
+   Dynamic WebGL images replace these via inline custom properties when ready. */
+html body[data-interface="vidro"] :is(
+  #login-painel,#conteudo-configuracoes,#mascote-premios-caixa,#janela-chat,
+  #janela-musicas,#nh-clean-modal,#nh-tree-dialog,#pou-age-dialog,
+  #modal-limite-fotos>div,#nh-clean-more .nh-clean-menu,.nh-quality-dialog,
+  .nh-ux-dialog,#modo-seletor,#secao-historias,.p4-dialog,
+  .nh-clean-timeline
+),
+html body[data-interface="vidro"] #conteudo-privado #historia-painel>.aba-painel>section,
+html body[data-interface="vidro"] #mascote-juntos #poupy-web.p4-live :is(.p4,.p4-world) {
+  --nh-glass-fallback: url("nh-glass-panel.webp");
+}
+html body[data-interface="vidro"] :is(.nh-ux-search-dialog .nh-ux-result,.nh-plan-item,
+  #janela-musicas .faixa-musica,.nh-quality-plan-shortcut,#contador .tempo,.p4-row) {
+  --nh-glass-fallback: url("nh-glass-row.webp");
+}
+html body[data-interface="vidro"] :is(#nh-clean-memory-list .nh-clean-memory,#galeria .item-foto) {
+  --nh-glass-fallback: url("nh-glass-tall.webp");
 }
 /* Higher opacity keeps text readable above a busy background in open dialogs. */
 html body[data-interface="vidro"] :is(
@@ -116,8 +122,9 @@ html body[data-interface="vidro"] #nh-home-preview .nh-hp-card:hover { --nh-liqu
    contexts are preserved; no extra pseudo-elements intercept touch or clicks. */
 html body[data-interface="vidro"].nh-clean-active #nh-home-preview .nh-hp-card,
 html body[data-interface="vidro"].nh-clean-active .nh-clean-card:not(.nh-clean-timeline) {
-  -webkit-backdrop-filter: blur(7px) saturate(115%);
-  backdrop-filter: blur(7px) saturate(115%);
+  -webkit-backdrop-filter: blur(4px) saturate(112%);
+  backdrop-filter: blur(4px) saturate(112%);
+  backdrop-filter: var(--nh-glass-refraction,blur(4px)) blur(1px) saturate(112%);
 }
 /* Photo and game scene frames receive the reflective rim without tinting art. */
 html body[data-interface="vidro"] :is(.nh-clean-feature,#mascote-cenario,#nh-tree-scene,#poupy-web.p4-live .p4-stage,.nh-hp-cinema-screen,.nh-cassinos-grade>button) {
@@ -131,4 +138,23 @@ html body[data-interface="vidro"] :is(.nh-clean-feature,#mascote-cenario,#nh-tre
   body[data-interface="vidro"].tema-escuro { --nh-glass-fill: #3a293d; --nh-glass-popup: #3a293d; --nh-glass-hover: #52354b; }
   html body[data-interface="vidro"] #nh-home-preview .nh-hp-card,
   html body[data-interface="vidro"] .nh-clean-card { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+
+/* Add a subtle elastic response to the existing press animation without touching layout. */
+@media (prefers-reduced-motion: no-preference) {
+  html body[data-interface="vidro"].nh-clean-active #nh-home-preview .nh-hp-card {
+    transition: transform .22s cubic-bezier(.2,.8,.24,1.3), box-shadow .22s ease !important;
+  }
+  html body[data-interface="vidro"].nh-clean-active #nh-home-preview .nh-hp-card:active {
+    transform: scale(.985) !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  html body[data-interface="vidro"] { --nh-glass-popup: #fff7fb; }
+  html body[data-interface="vidro"].tema-escuro { --nh-glass-popup: #3a293d; }
+  html body[data-interface="vidro"] :is(#login-painel,#conteudo-configuracoes,#janela-chat,.nh-ux-dialog,.nh-quality-dialog,.nh-clean-card,#nh-home-preview .nh-hp-card) {
+    background-image: none !important;
+    border-color: var(--nh-glass-rim) !important;
+  }
 }
