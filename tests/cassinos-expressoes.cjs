@@ -13,9 +13,9 @@ for(const width of (process.argv[2]||'1280,390,320').split(',').map(Number)){
  await page.goto(base);await page.waitForTimeout(100);await page.evaluate(()=>{usuario={id:'test-user'};historiaAtual={historia_id:'test-story'};modoAtual='casal';document.getElementById('conteudo-privado').style.display='block';document.getElementById('historia-painel').hidden=false;document.getElementById('login-painel').hidden=true;document.getElementById('janela-configuracoes').hidden=true;atualizarInterfaceModo()});await page.click('#aba-btn-jogos');
  for(const game of [
   {id:'cassino-amor',spin:'cassino-girar',bet:'cassino-aposta',close:'cassino-fechar',header:'.ft-cabecalho',mask:[334,132,89,58],prize:'ft-premio'},
-  {id:'girininho-modal',spin:'girininho-spin',bet:'girininho-bet',close:'girininho-close',header:'.nh-girinnho-cabecalho',mask:[391,82,46,59],prize:'girininho-premio'}
+
  ]){
-  async function open(){if(game.id==='cassino-amor')await page.click('#cassino-abrir');else await page.evaluate(()=>window.abrirGirininhoSecreto())}
+  async function open(){await page.click('#cassino-abrir')}
   await open();const root=page.locator('#'+game.id),header=root.locator(game.header),layer=root.locator('.nh-expression-layer');
   await page.waitForFunction(id=>document.querySelector('#'+id+' .nh-expression-layer').dataset.ready==='true',game.id);
   assert.equal(await layer.isVisible(),false);const initial=await header.evaluate(el=>({bg:getComputedStyle(el).backgroundImage,animation:getComputedStyle(el).animationName,transform:getComputedStyle(el).transform,filter:getComputedStyle(el).filter}));assert.equal(initial.animation,'none');assert.equal(initial.transform,'none');assert.equal(initial.filter,'none');assert.match(initial.bg,/cassinos-referencia/);
@@ -52,3 +52,4 @@ for(const width of (process.argv[2]||'1280,390,320').split(',').map(Number)){
  assert.deepEqual(errors,[]);assert.deepEqual(missing,[]);for(const old of ['top3.webm','grande-ganho.webp','super-mega-ganho2.webp','speedlight.webm','stars.webm'])assert.ok(!requested.some(url=>url.endsWith('/'+old)),'Old tiger celebration: '+old);console.log('PASS',width,': expressions change only character pixels; scene/title static; correct win/loss/big-win, RPC, reduced motion, errors and reopen.');await page.close();
 }
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});
+

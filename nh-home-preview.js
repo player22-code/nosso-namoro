@@ -9,40 +9,40 @@ panel.innerHTML=`
  <header class="nh-hp-heading"><div><h2 id="nh-home-preview-title">Nosso cantinho</h2><p>Um pouco de tudo que vocês estão construindo.</p></div><span class="nh-hp-heading-heart" aria-hidden="true">♡</span></header>
  <div class="nh-hp-grid">
   <button class="nh-hp-card nh-hp-photo" type="button" data-nh-go="galeria">
-   <span class="nh-hp-cardhead"><span class="nh-hp-icon" aria-hidden="true">▧</span><span class="nh-hp-label">Memórias</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
+   <span class="nh-hp-cardhead"><span class="nh-hp-icon nh-ui-icon" data-icon="memorias" aria-hidden="true"></span><span class="nh-hp-label">Memórias</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
    <span class="nh-hp-photo-layout"><span class="nh-hp-photos" id="nh-hp-photos"><span>♡</span><span>♡</span><span>♡</span></span><span class="nh-hp-photo-caption"><strong id="nh-hp-photo-count">Nossas lembranças</strong><small id="nh-hp-photo-detail">Adicione a primeira foto</small></span></span>
   </button>
   <button class="nh-hp-card nh-hp-chat" type="button" data-nh-go="chat">
-   <span class="nh-hp-cardhead"><span class="nh-hp-icon" aria-hidden="true">♡</span><span class="nh-hp-label">Chat</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
+   <span class="nh-hp-cardhead"><span class="nh-hp-icon nh-ui-icon" data-icon="chat" aria-hidden="true"></span><span class="nh-hp-label">Chat</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
    <span class="nh-hp-bubble"><small id="nh-hp-chat-author">Nossa conversa</small><strong id="nh-hp-chat-text">Diga algo especial</strong></span><small class="nh-hp-footer" id="nh-hp-chat-time">Abrir conversa</small>
   </button>
   <button class="nh-hp-card nh-hp-pet" type="button" data-nh-go="pet">
-   <span class="nh-hp-cardhead"><span class="nh-hp-icon" aria-hidden="true">♧</span><span class="nh-hp-label">Nosso pet</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
+   <span class="nh-hp-cardhead"><span class="nh-hp-icon nh-ui-icon" data-icon="pet" aria-hidden="true"></span><span class="nh-hp-label">Nosso pet</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
    <span class="nh-hp-pet-title"><strong id="nh-hp-pet-name">Seu companheiro</strong><small id="nh-hp-pet-level">Cuide e evolua</small></span>
    <span class="nh-hp-meter"><small>Fome</small><span class="nh-hp-track"><span id="nh-hp-hunger"></span></span></span>
    <span class="nh-hp-meter"><small>Carinho</small><span class="nh-hp-track"><span id="nh-hp-happy"></span></span></span>
    <small class="nh-hp-footer" id="nh-hp-pet-status">Visitar o pet</small>
   </button>
   <button class="nh-hp-card nh-hp-plan" type="button" data-nh-go="planner">
-   <span class="nh-hp-cardhead"><span class="nh-hp-icon" aria-hidden="true">▣</span><span class="nh-hp-label">Nossos planos</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
+   <span class="nh-hp-cardhead"><span class="nh-hp-icon nh-ui-icon" data-icon="planner" aria-hidden="true"></span><span class="nh-hp-label">Nossos planos</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
    <span class="nh-hp-plan-body"><span class="nh-hp-date" id="nh-hp-date"><strong>♡</strong><small>A DOIS</small></span><span><small id="nh-hp-plan-label">Próximo encontro</small><strong id="nh-hp-plan-title">Planejem algo juntos</strong><small id="nh-hp-goal-count">Calendário, metas e diário</small></span></span>
   </button>
   <button class="nh-hp-card nh-hp-letter" type="button" data-nh-go="mensagem">
-   <span class="nh-hp-cardhead"><span class="nh-hp-icon" aria-hidden="true">✉</span><span class="nh-hp-label">Cartas</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
+   <span class="nh-hp-cardhead"><span class="nh-hp-icon nh-ui-icon" data-icon="mensagem" aria-hidden="true"></span><span class="nh-hp-label">Cartas</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
    <span class="nh-hp-letter-body"><span aria-hidden="true">“</span><strong id="nh-hp-letter-text">Uma mensagem especial espera por vocês.</strong></span>
    <small class="nh-hp-footer">Mensagem do dia</small>
   </button>
   <button class="nh-hp-card nh-hp-cinema" type="button" data-nh-go="cinema">
-   <span class="nh-hp-cardhead"><span class="nh-hp-icon" aria-hidden="true">▷</span><span class="nh-hp-label">Cineminha</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
+   <span class="nh-hp-cardhead"><span class="nh-hp-icon nh-ui-icon" data-icon="cinema" aria-hidden="true"></span><span class="nh-hp-label">Cineminha</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
    <span class="nh-hp-cinema-screen"><span aria-hidden="true">▶</span><strong id="nh-hp-cinema-text">Escolham um filme</strong></span>
    <small class="nh-hp-footer" id="nh-hp-cinema-status">Sessão a dois</small>
   </button>
   <button class="nh-hp-card nh-hp-game" type="button" data-nh-go="jogos">
-   <span class="nh-hp-cardhead"><span class="nh-hp-icon" aria-hidden="true">♧</span><span class="nh-hp-label">Jogos a dois</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
+   <span class="nh-hp-cardhead"><span class="nh-hp-icon nh-ui-icon" data-icon="jogos" aria-hidden="true"></span><span class="nh-hp-label">Jogos a dois</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
    <span class="nh-hp-game-body"><span class="nh-hp-game-chip">Quiz do amor</span><span class="nh-hp-game-chip">Compatibilidade</span><small>Descubram mais um sobre o outro.</small></span>
   </button>
   <button class="nh-hp-card nh-hp-tree" type="button" data-nh-go="arvore">
-   <span class="nh-hp-cardhead"><span class="nh-hp-icon" aria-hidden="true">♧</span><span class="nh-hp-label">Árvore do amor</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
+   <span class="nh-hp-cardhead"><span class="nh-hp-icon nh-ui-icon" data-icon="arvore" aria-hidden="true"></span><span class="nh-hp-label">Árvore do amor</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
    <span class="nh-hp-game-body"><strong id="nh-hp-tree-count">Cada lembrança faz crescer</strong><small>Revisitem os momentos de vocês.</small></span>
   </button>
  </div>`;

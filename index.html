@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
 <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="description" content="Um espaço privado para casais guardarem lembranças, conversarem, cuidarem do pet e planejarem momentos juntos."><meta property="og:title" content="Nossa História"><meta property="og:description" content="Um cantinho para construir nossa história juntos."><meta property="og:image" content="https://player22-code.github.io/nosso-namoro/nh-app-icon.png"><meta property="og:type" content="website"><meta property="og:url" content="https://player22-code.github.io/nosso-namoro/"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="nh-release" content="20261231-interaction-polish"><script id="nh-phone-viewport">/* Detect physical phones even when an embedded browser requests the desktop viewport. */
+<meta name="nh-release" content="20261231-icons-layout"><script id="nh-phone-viewport">/* Detect physical phones even when an embedded browser requests the desktop viewport. */
 (()=>{'use strict';
  const root=document.documentElement,meta=document.querySelector('meta[name="viewport"]');
  if(!meta)return;
@@ -947,7 +947,7 @@ input[type="radio"],input[type="checkbox"]{accent-color:#ec83b9}
   function preparar(e){const botao=e.target.closest('button,summary,label');if(!botao)return;
    const aba=botao.dataset.uiTab||botao.dataset.aba;
    if(aba){const painel=document.getElementById('aba-'+aba);if(painel)window.nhPrepararImagens([...painel.querySelectorAll('img[src]')].map(i=>i.getAttribute('src')))}
-   if(['nh-jogar-amor','nh-jogar-girinnho','cassino-abrir'].includes(botao.id))window.nhPrepararImagens(['coelho-expressoes.webp','girinnho-expressoes.webp']);
+   if(['nh-jogar-amor','cassino-abrir'].includes(botao.id))window.nhPrepararImagens(['coelho-expressoes.webp']);
    if(botao.closest('#mascote-progresso'))window.nhPrepararImagens(['bebe','filhote','juvenil','jovem','adulto'].map(i=>'pet-'+i+'-parado.gif'));
   }
   document.addEventListener('pointerover',preparar,{passive:true});document.addEventListener('focusin',preparar);document.addEventListener('pointerdown',preparar,{passive:true});
@@ -983,7 +983,7 @@ body[data-interface="vidro"]{transition:background-color 3s ease,color 3s ease}
 body[data-interface="vidro"] section,body[data-interface="vidro"] .aba-btn{transition:background-color 3s ease,color 3s ease,border-color 3s ease,box-shadow 3s ease}
 @media(prefers-reduced-motion:reduce){.nh-celestial *{transition-duration:.01ms!important}body[data-interface="vidro"],body[data-interface="vidro"] section{transition-duration:.01ms!important}}
 </style><link rel="preload" as="image" href="diafoto.jpg"><link rel="preload" as="image" href="noitefoto.jpg"><link rel="stylesheet" href="nh-theme-film.css?v=20261113k"></head>
-<body data-aba="inicio" data-interface="vidro"><div id="nh-clean-nav" hidden><button class="nh-clean-brand" data-nh-go="inicio" type="button" aria-label="Nossa História, início"><svg viewBox="0 0 74 42" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M35 35C22 28 3 19 5 9 7-1 23 0 28 11 35-2 49 2 49 12c0 9-10 18-14 23Z"/><path d="M45 38C34 31 24 24 25 16c2-11 15-12 21-1 6-11 22-10 22 1 0 9-13 18-23 22Z"/></svg><span>Nossa História</span></button><nav aria-label="Menu principal"><button type="button" data-nh-go="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3Z"/></svg><span>Início</span></button><button type="button" data-nh-go="memorias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 6-5 4 4 4-4 4 4"/></svg><span>Memórias</span></button><button type="button" data-nh-go="galeria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 6-5 4 4 4-4 4 4"/></svg><span>Galeria</span></button><button type="button" data-nh-go="mensagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span>Cartas</span></button><button type="button" data-nh-go="arvore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-9m0 5-6-4m6 2 6-5M12 8 9 5 12 2l3 3-3 3ZM6 14 2 10l4-4 4 4-4 4Zm12-3-4-4 4-4 4 4-4 4Z"/></svg><span>Árvore do amor</span></button><button type="button" data-nh-go="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>Perfil</span></button></nav><details id="nh-clean-more"><summary aria-label="Mais opções"><span id="nh-clean-avatar">♡</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></summary><div class="nh-clean-menu"><button type="button" data-nh-go="jogos">Jogos e cassinos</button><button type="button" data-nh-go="pet">Nosso pet</button><button type="button" data-nh-go="cinema">Cineminha</button><button type="button" data-nh-go="chat">Chat do casal</button><button type="button" data-nh-go="musica">Playlist</button><button type="button" data-nh-go="conexao">Conexão</button><button type="button" data-nh-go="tema">Alternar tema</button><button type="button" data-nh-go="cenario">Mostrar / ocultar cenário</button><button type="button" data-nh-go="modo">Escolher modo</button><button type="button" data-nh-go="perfil">Configurações</button></div></details></div><audio id="musica" preload="none"></audio>
+<body data-aba="inicio" data-interface="vidro"><div id="nh-clean-nav" hidden><button class="nh-clean-brand" data-nh-go="inicio" type="button" aria-label="Nossa História, início"><svg viewBox="0 0 74 42" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M35 35C22 28 3 19 5 9 7-1 23 0 28 11 35-2 49 2 49 12c0 9-10 18-14 23Z"/><path d="M45 38C34 31 24 24 25 16c2-11 15-12 21-1 6-11 22-10 22 1 0 9-13 18-23 22Z"/></svg><span>Nossa História</span></button><nav aria-label="Menu principal"><button type="button" data-nh-go="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3Z"/></svg><span>Início</span></button><button type="button" data-nh-go="memorias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 6-5 4 4 4-4 4 4"/></svg><span>Memórias</span></button><button type="button" data-nh-go="galeria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 6-5 4 4 4-4 4 4"/></svg><span>Galeria</span></button><button type="button" data-nh-go="mensagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span>Cartas</span></button><button type="button" data-nh-go="arvore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-9m0 5-6-4m6 2 6-5M12 8 9 5 12 2l3 3-3 3ZM6 14 2 10l4-4 4 4-4 4Zm12-3-4-4 4-4 4 4-4 4Z"/></svg><span>Árvore do amor</span></button><button type="button" data-nh-go="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>Perfil</span></button></nav><details id="nh-clean-more"><summary aria-label="Mais opções"><span id="nh-clean-avatar">♡</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></summary><div class="nh-clean-menu"><button type="button" data-nh-go="jogos">Jogos</button><button type="button" data-nh-go="pet">Nosso pet</button><button type="button" data-nh-go="cinema">Cineminha</button><button type="button" data-nh-go="chat">Chat do casal</button><button type="button" data-nh-go="musica">Playlist</button><button type="button" data-nh-go="conexao">Conexão</button><button type="button" data-nh-go="tema">Alternar tema</button><button type="button" data-nh-go="cenario">Mostrar / ocultar cenário</button><button type="button" data-nh-go="modo">Escolher modo</button><button type="button" data-nh-go="perfil">Configurações</button></div></details></div><audio id="musica" preload="none"></audio>
 <button id="botao-tema" type="button" aria-label="Ativar tema escuro" title="Alternar tema">🌙</button>
 <button id="botao-configuracoes" type="button" aria-label="Abrir configurações" title="Configurações">⚙️</button>
 <canvas id="nh-visualizador" width="160" height="160" aria-hidden="true"></canvas><button id="botao-musica" type="button" aria-label="Abrir nuvem de músicas" aria-expanded="false" aria-controls="janela-musicas">🎵</button>
@@ -1051,7 +1051,7 @@ body[data-interface="vidro"] section,body[data-interface="vidro"] .aba-btn{trans
 
 <div id="nh-work-chat" role="tabpanel" aria-labelledby="nh-work-tab-chat" hidden></div><section class="nh-contador-card"><h2 class="nh-contador-titulo">▣ Nosso Tempo Juntos ♡</h2><h2 id="titulo-historia" class="nh-sr-only">Nossa História</h2><div id="contador"><div class="tempo"><span class="numero" id="anos">00</span><span class="legenda">Anos</span></div><div class="tempo"><span class="numero" id="meses">00</span><span class="legenda">Meses</span></div><div class="tempo"><span class="numero" id="dias">00</span><span class="legenda">Dias</span></div><div class="tempo"><span class="numero" id="horas">00</span><span class="legenda">Horas</span></div><div class="tempo"><span class="numero" id="minutos">00</span><span class="legenda">Minutos</span></div><div class="tempo"><span class="numero" id="segundos">00</span><span class="legenda">Segundos</span></div></div><details id="nh-data-detalhes"><summary>Editar data do casal</summary><label for="data-inicio">Data e horário em que tudo começou</label><input id="data-inicio" type="datetime-local"><div class="actions"><button id="salvar-inicio" class="primary" type="button">Salvar data do casal</button></div><details id="nh-tempo-detalhes"><summary>Detalhes do nosso tempo</summary><div class="nh-tempo-destaque"><span aria-hidden="true">♡</span><div><span>Juntos há</span><strong><span id="nh-total-dias">--</span> dias</strong></div></div><p id="inicio-status">Aguardando a data de início ❤️</p></details></details></section>
 
-<div id="nh-atalhos-inicio" aria-label="Atalhos da tela inicial"><button type="button" data-ui-tab="galeria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 6-5 4 3 4-4 4 4"/></svg><strong>Galeria</strong><small>Nossas fotos</small><span class="nh-card-seta" aria-hidden="true">›</span></button><button type="button" data-ui-tab="mensagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><strong>Mensagens</strong><small>Cartinhas ♡</small><span class="nh-card-seta" aria-hidden="true">›</span></button><button type="button" data-ui-tab="jogos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a4 4 0 0 1 4 3l1 7a3 3 0 0 1-5 2l-3-3h-4l-3 3a3 3 0 0 1-5-2l1-7a4 4 0 0 1 4-3Z"/><path d="M7 10v5m-2-2h4m7-2h.01m3 3h.01"/></svg><strong>Jogos</strong><small>Diversão a dois</small><span class="nh-card-seta" aria-hidden="true">›</span></button><button type="button" data-ui-tab="conexao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 13 4-4m-6 6-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 3 2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0" transform="translate(1 0)"/></svg><strong>Conexão</strong><small>Links especiais</small><span class="nh-card-seta" aria-hidden="true">›</span></button><button type="button" id="nh-atalho-chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a9 9 0 0 1-9 9 10 10 0 0 1-4-.8L3 21l1.8-5A9 9 0 1 1 21 11Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg><strong>Nosso Chat</strong><small>Converse aqui</small><span class="nh-card-seta" aria-hidden="true">›</span></button><button type="button" id="nh-atalho-momentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/></svg><strong>Momentos</strong><small>Datas e lembranças</small><span class="nh-card-seta" aria-hidden="true">›</span></button></div><div id="nh-cassinos-inicio"><h2>♛ Cassinos Exclusivos ♡</h2><div class="nh-cassinos-grade"><button id="nh-jogar-amor" type="button" aria-controls="cassino-amor"><span class="nh-cassino-copy"><strong>Cassino<br>do Amor ♡</strong><span class="nh-jogar">Jogar <span class="nh-play-triangulo" aria-hidden="true"></span></span></span></button><button id="nh-jogar-girinnho" type="button" aria-controls="girininho-modal"><span class="nh-cassino-copy"><strong>Cassino<br>do Girinnho ♡</strong><span class="nh-jogar">Jogar <span class="nh-play-triangulo" aria-hidden="true"></span></span></span></button></div></div><div class="nh-introducao"><p>SEU ESPAÇO DE CARINHO</p><h2>Nosso cantinho</h2><span>Cada momento merece uma memória.</span></div><div class="nh-inicio-utilidades"><button id="nh-atalho-cinema" type="button">▷ Cineminha</button><button id="nh-ir-pet" type="button">🐰 Jogar com o Patch</button></div><section id="nh-love-tree" aria-labelledby="nh-tree-title" hidden><div class="nh-tree-head"><div><span class="nh-new-kicker">NOSSO JARDIM DE MEMÓRIAS</span><h2 id="nh-tree-title">Árvore do amor ♡</h2><p class="muted">Cada foto que vocês guardam faz florescer uma lembrança.</p></div><span id="nh-tree-count" class="nh-tree-count">0 flores</span></div><div id="nh-tree-scene"><svg viewBox="0 0 600 370" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="nh-tree-bg" x2="0" y2="1"><stop stop-color="#ffe4ef"/><stop offset="1" stop-color="#eee2ff"/></linearGradient><linearGradient id="nh-tree-trunk" x2="1" y2="0"><stop stop-color="#865275"/><stop offset=".5" stop-color="#bd8094"/><stop offset="1" stop-color="#764968"/></linearGradient><radialGradient id="nh-tree-crown"><stop stop-color="#ffc2de" stop-opacity=".88"/><stop offset="1" stop-color="#f6a8ce" stop-opacity="0"/></radialGradient></defs><rect width="600" height="370" rx="24" fill="url(#nh-tree-bg)"/><circle cx="484" cy="64" r="28" fill="#fff8d8"/><path d="M0 320 Q140 272 260 325T600 312V370H0Z" fill="#d6c4e7"/><ellipse cx="300" cy="334" rx="135" ry="19" fill="#a36b9c" opacity=".17"/><g id="nh-tree-canopy"><ellipse cx="300" cy="135" rx="212" ry="115" fill="url(#nh-tree-crown)"/><ellipse cx="155" cy="155" rx="84" ry="65" fill="url(#nh-tree-crown)"/><ellipse cx="445" cy="155" rx="84" ry="65" fill="url(#nh-tree-crown)"/></g><g fill="none" stroke="#9d637e" stroke-linecap="round"><path d="M300 290Q287 180 150 134M300 262Q322 153 450 126M294 230Q260 155 250 82M306 225Q356 152 367 70M289 247Q210 226 120 205M311 245Q396 225 490 192" stroke-width="12"/><path d="M221 176Q197 127 174 100M380 168Q409 107 438 91M250 187Q225 145 198 146M351 189Q383 135 408 141" stroke-width="6"/></g><path d="M268 335Q285 278 286 220Q285 176 300 143Q316 190 314 235Q311 289 335 335Q307 324 300 341Q292 326 268 335Z" fill="url(#nh-tree-trunk)"/><path d="M296 324Q306 265 298 220" stroke="#e7adbd" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#fff8f4" opacity=".8"><circle cx="75" cy="82" r="3"/><circle cx="523" cy="106" r="4"/><circle cx="94" cy="260" r="3"/><circle cx="500" cy="268" r="3"/></g></svg><div id="nh-tree-flowers"></div></div><p id="nh-tree-empty" class="muted">Adicione uma foto na galeria para plantar a primeira flor.</p><div class="nh-tree-pages" id="nh-tree-pages" hidden><button type="button" id="nh-tree-prev" class="secondary">← Anterior</button><span id="nh-tree-page"></span><button type="button" id="nh-tree-next" class="secondary">Próxima →</button></div><button type="button" id="nh-tree-gallery" class="primary">Adicionar lembranças ♡</button></section><section id="mascote-juntos" aria-labelledby="mascote-titulo"><div id="poupy-web"><div class="pou-top"><h2>💗 Meu Poupy: <span class="pou-name">Poupy</span></h2><button type="button" data-pou-action="rename">✏️ Nome</button></div><div class="pou-evolution"><span data-pou-level>Nível 1 · Bebê</span><span>🪙 <b data-pou-coins>—</b></span></div><details class="pou-progress-details"><summary class="pou-progress-trigger">🌱 Progresso do pet <span>⌄</span></summary><div class="pou-xp-track"><div data-pou-xp></div></div><dialog id="pou-age-dialog" aria-labelledby="pou-age-title"><div class="pou-age-header"><h2 id="pou-age-title">🌱 Fases do Poupy</h2><button type="button" id="pou-age-close" aria-label="Fechar prévia das idades">×</button></div><div class="pou-progress-panel"><p class="pou-progress-hint">Etapas de crescimento · apenas visualização</p><div class="pou-milestones"><div class="pou-milestone current"><span>👶 Bebê</span><span>Nível 1</span></div><div class="pou-milestone"><span>🧒 Criança</span><span>Nível 4</span></div><div class="pou-milestone"><span>🌱 Jovem</span><span>Nível 9</span></div><div class="pou-milestone"><span>💗 Adolescente</span><span>Nível 15</span></div><div class="pou-milestone"><span>✨ Adulto</span><span>Nível 23</span></div></div><div class="pou-stage-preview"><img class="pou-preview-image" width="320" height="210" alt="Imagem estática do pet na idade selecionada" decoding="async"><div class="pou-preview-caption">Selecione uma fase para visualizar o pet com o acessório</div></div><small data-pou-next>Cuide do pet para desbloquear as próximas fases.</small></div></dialog></details><div class="pou-stats"><div>🍖 Fome <b data-pou-value="hunger">85%</b><div class="pou-track"><div data-pou-bar="hunger"></div></div></div><div>🧼 Limpeza <b data-pou-value="clean">85%</b><div class="pou-track"><div data-pou-bar="clean"></div></div></div><div>💕 Felicidade <b data-pou-value="happy">85%</b><div class="pou-track"><div data-pou-bar="happy"></div></div></div></div><canvas data-pou-game width="960" height="540" aria-label="Área interativa do jogo Poupy" role="img"></canvas><div class="pou-controls"><button type="button" data-pou-action="feed">🍖 Alimentar · 3 🪙</button><button type="button" data-pou-action="bath">🧼 Dar banho</button><button type="button" data-pou-action="pet">💕 Carinho</button><button type="button" data-pou-toggle="accessories" aria-expanded="false">🎀 Acessórios</button><button type="button" data-pou-action="reward">🎁 +15 diárias</button></div><div class="pou-accessories-panel" hidden><div class="pou-accessories-options" role="group" aria-label="Escolher acessórios"></div><small>Os acessórios disponíveis mudam conforme a idade.</small></div><p class="pou-message" aria-live="polite">Toque no bichinho para fazer carinho.</p><small>Adaptado do projeto POUPY (MIT). Progresso e estrelas locais · moedas da conta compartilhadas com os cassinos.</small></div><div id="patch-game" aria-label="Nosso Patch — jogo de bichinho virtual" data-conectado="false">
+<div id="nh-atalhos-inicio" aria-label="Atalhos da tela inicial"><button type="button" data-ui-tab="galeria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 6-5 4 3 4-4 4 4"/></svg><strong>Galeria</strong><small>Nossas fotos</small><span class="nh-card-seta" aria-hidden="true">›</span></button><button type="button" data-ui-tab="mensagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><strong>Mensagens</strong><small>Cartinhas ♡</small><span class="nh-card-seta" aria-hidden="true">›</span></button><button type="button" data-ui-tab="jogos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a4 4 0 0 1 4 3l1 7a3 3 0 0 1-5 2l-3-3h-4l-3 3a3 3 0 0 1-5-2l1-7a4 4 0 0 1 4-3Z"/><path d="M7 10v5m-2-2h4m7-2h.01m3 3h.01"/></svg><strong>Jogos</strong><small>Diversão a dois</small><span class="nh-card-seta" aria-hidden="true">›</span></button><button type="button" data-ui-tab="conexao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 13 4-4m-6 6-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 3 2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0" transform="translate(1 0)"/></svg><strong>Conexão</strong><small>Links especiais</small><span class="nh-card-seta" aria-hidden="true">›</span></button><button type="button" id="nh-atalho-chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a9 9 0 0 1-9 9 10 10 0 0 1-4-.8L3 21l1.8-5A9 9 0 1 1 21 11Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg><strong>Nosso Chat</strong><small>Converse aqui</small><span class="nh-card-seta" aria-hidden="true">›</span></button><button type="button" id="nh-atalho-momentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/></svg><strong>Momentos</strong><small>Datas e lembranças</small><span class="nh-card-seta" aria-hidden="true">›</span></button></div><div id="nh-cassinos-inicio"><h2>♡ Jogos especiais</h2><div class="nh-cassinos-grade"><button id="nh-jogar-amor" type="button" aria-controls="cassino-amor"><span class="nh-cassino-copy"><strong>Cassino<br>do Amor ♡</strong><span class="nh-jogar">Jogar <span class="nh-play-triangulo" aria-hidden="true"></span></span></span></button></div></div><div class="nh-introducao"><p>SEU ESPAÇO DE CARINHO</p><h2>Nosso cantinho</h2><span>Cada momento merece uma memória.</span></div><div class="nh-inicio-utilidades"><button id="nh-atalho-cinema" type="button">▷ Cineminha</button><button id="nh-ir-pet" type="button">🐰 Jogar com o Patch</button></div><section id="nh-love-tree" aria-labelledby="nh-tree-title" hidden><div class="nh-tree-head"><div><span class="nh-new-kicker">NOSSO JARDIM DE MEMÓRIAS</span><h2 id="nh-tree-title">Árvore do amor ♡</h2><p class="muted">Cada foto que vocês guardam faz florescer uma lembrança.</p></div><span id="nh-tree-count" class="nh-tree-count">0 flores</span></div><div id="nh-tree-scene"><svg viewBox="0 0 600 370" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="nh-tree-bg" x2="0" y2="1"><stop stop-color="#ffe4ef"/><stop offset="1" stop-color="#eee2ff"/></linearGradient><linearGradient id="nh-tree-trunk" x2="1" y2="0"><stop stop-color="#865275"/><stop offset=".5" stop-color="#bd8094"/><stop offset="1" stop-color="#764968"/></linearGradient><radialGradient id="nh-tree-crown"><stop stop-color="#ffc2de" stop-opacity=".88"/><stop offset="1" stop-color="#f6a8ce" stop-opacity="0"/></radialGradient></defs><rect width="600" height="370" rx="24" fill="url(#nh-tree-bg)"/><circle cx="484" cy="64" r="28" fill="#fff8d8"/><path d="M0 320 Q140 272 260 325T600 312V370H0Z" fill="#d6c4e7"/><ellipse cx="300" cy="334" rx="135" ry="19" fill="#a36b9c" opacity=".17"/><g id="nh-tree-canopy"><ellipse cx="300" cy="135" rx="212" ry="115" fill="url(#nh-tree-crown)"/><ellipse cx="155" cy="155" rx="84" ry="65" fill="url(#nh-tree-crown)"/><ellipse cx="445" cy="155" rx="84" ry="65" fill="url(#nh-tree-crown)"/></g><g fill="none" stroke="#9d637e" stroke-linecap="round"><path d="M300 290Q287 180 150 134M300 262Q322 153 450 126M294 230Q260 155 250 82M306 225Q356 152 367 70M289 247Q210 226 120 205M311 245Q396 225 490 192" stroke-width="12"/><path d="M221 176Q197 127 174 100M380 168Q409 107 438 91M250 187Q225 145 198 146M351 189Q383 135 408 141" stroke-width="6"/></g><path d="M268 335Q285 278 286 220Q285 176 300 143Q316 190 314 235Q311 289 335 335Q307 324 300 341Q292 326 268 335Z" fill="url(#nh-tree-trunk)"/><path d="M296 324Q306 265 298 220" stroke="#e7adbd" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#fff8f4" opacity=".8"><circle cx="75" cy="82" r="3"/><circle cx="523" cy="106" r="4"/><circle cx="94" cy="260" r="3"/><circle cx="500" cy="268" r="3"/></g></svg><div id="nh-tree-flowers"></div></div><p id="nh-tree-empty" class="muted">Adicione uma foto na galeria para plantar a primeira flor.</p><div class="nh-tree-pages" id="nh-tree-pages" hidden><button type="button" id="nh-tree-prev" class="secondary">← Anterior</button><span id="nh-tree-page"></span><button type="button" id="nh-tree-next" class="secondary">Próxima →</button></div><button type="button" id="nh-tree-gallery" class="primary">Adicionar lembranças ♡</button></section><section id="mascote-juntos" aria-labelledby="mascote-titulo"><div id="poupy-web"><div class="pou-top"><h2>💗 Meu Poupy: <span class="pou-name">Poupy</span></h2><button type="button" data-pou-action="rename">✏️ Nome</button></div><div class="pou-evolution"><span data-pou-level>Nível 1 · Bebê</span><span>🪙 <b data-pou-coins>—</b></span></div><details class="pou-progress-details"><summary class="pou-progress-trigger">🌱 Progresso do pet <span>⌄</span></summary><div class="pou-xp-track"><div data-pou-xp></div></div><dialog id="pou-age-dialog" aria-labelledby="pou-age-title"><div class="pou-age-header"><h2 id="pou-age-title">🌱 Fases do Poupy</h2><button type="button" id="pou-age-close" aria-label="Fechar prévia das idades">×</button></div><div class="pou-progress-panel"><p class="pou-progress-hint">Etapas de crescimento · apenas visualização</p><div class="pou-milestones"><div class="pou-milestone current"><span>👶 Bebê</span><span>Nível 1</span></div><div class="pou-milestone"><span>🧒 Criança</span><span>Nível 4</span></div><div class="pou-milestone"><span>🌱 Jovem</span><span>Nível 9</span></div><div class="pou-milestone"><span>💗 Adolescente</span><span>Nível 15</span></div><div class="pou-milestone"><span>✨ Adulto</span><span>Nível 23</span></div></div><div class="pou-stage-preview"><img class="pou-preview-image" width="320" height="210" alt="Imagem estática do pet na idade selecionada" decoding="async"><div class="pou-preview-caption">Selecione uma fase para visualizar o pet com o acessório</div></div><small data-pou-next>Cuide do pet para desbloquear as próximas fases.</small></div></dialog></details><div class="pou-stats"><div>🍖 Fome <b data-pou-value="hunger">85%</b><div class="pou-track"><div data-pou-bar="hunger"></div></div></div><div>🧼 Limpeza <b data-pou-value="clean">85%</b><div class="pou-track"><div data-pou-bar="clean"></div></div></div><div>💕 Felicidade <b data-pou-value="happy">85%</b><div class="pou-track"><div data-pou-bar="happy"></div></div></div></div><canvas data-pou-game width="960" height="540" aria-label="Área interativa do jogo Poupy" role="img"></canvas><div class="pou-controls"><button type="button" data-pou-action="feed">🍖 Alimentar · 3 🪙</button><button type="button" data-pou-action="bath">🧼 Dar banho</button><button type="button" data-pou-action="pet">💕 Carinho</button><button type="button" data-pou-toggle="accessories" aria-expanded="false">🎀 Acessórios</button><button type="button" data-pou-action="reward">🎁 +15 diárias</button></div><div class="pou-accessories-panel" hidden><div class="pou-accessories-options" role="group" aria-label="Escolher acessórios"></div><small>Os acessórios disponíveis mudam conforme a idade.</small></div><p class="pou-message" aria-live="polite">Toque no bichinho para fazer carinho.</p><small>Adaptado do projeto POUPY (MIT). Progresso e estrelas locais · moedas da conta compartilhadas com os cassinos.</small></div><div id="patch-game" aria-label="Nosso Patch — jogo de bichinho virtual" data-conectado="false">
  <div class="patch-hud"><div><h3>Nosso Patch ♡</h3><button type="button" class="patch-progress-button" data-patch-menu="progresso">Progresso ⌄</button><small id="patch-nivel">Preparando seu cantinho…</small><div class="patch-xp" role="progressbar" aria-label="Experiência para o próximo nível" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="patch-xp"></span></div></div><div class="patch-wallet"><small>Moedas do Patch</small><strong id="patch-moedas">—</strong><button type="button" id="patch-som" aria-pressed="true" data-ativo="true">Som ligado ♫</button></div></div>
  <div class="patch-extra-tools"><button type="button" data-patch-menu="conquistas">🏆 Conquistas</button><button type="button" data-patch-menu="casa">🏠 Minha casa</button><button type="button" data-patch-menu="configuracoes">⚙ Configurações</button></div>
  <div class="patch-tools"><button type="button" data-patch-menu="comidas">🥕 Comidas</button><button type="button" data-patch-menu="tarefas">✓ Tarefas</button><button type="button" data-patch-menu="loja">♧ Loja</button><button type="button" data-patch-menu="inventario">♙ Inventário</button><button type="button" data-patch-menu="jogos">♧ Minijogos</button></div>
@@ -1630,70 +1630,7 @@ async function nhAtualizarColeta(){
  window.nhColetaIndividual=data||{};
 }
 </script>
-<!-- GIRININHO: modo secreto, mesma carteira e RPC do cassino original -->
-<style>
-#girininho-modal[hidden]{display:none!important}#girininho-modal{position:fixed;inset:0;z-index:2147483000;background:radial-gradient(circle at 50% 15%,#49220b,#120a16 72%);color:#fff;overflow:auto;overscroll-behavior:contain;font-family:system-ui,Arial,sans-serif}#girininho-modal *{box-sizing:border-box}#girininho-modal .gi-wrap{max-width:980px;margin:auto;padding:18px 12px 38px;text-align:center}#girininho-modal .gi-close{position:fixed;right:14px;top:10px;z-index:2;background:#27151a;color:white;border:2px solid #eec56a;border-radius:50%;font-size:28px;width:48px;height:48px;cursor:pointer}#girininho-modal h2{color:#ffe3a0;font-size:clamp(27px,6vw,54px);text-shadow:0 3px 12px #9e5e17;margin:12px 40px}#girininho-modal .gi-hero{width:min(40vw,230px);height:clamp(100px,25vw,220px);object-fit:contain;display:block;margin:4px auto}#girininho-modal .gi-board{border:5px solid #e6b54b;background:linear-gradient(160deg,#7e341d,#3d1720);padding:12px;border-radius:25px;box-shadow:0 0 32px #b67a3277}#girininho-modal .gi-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;background:#fff6e4;border-radius:15px;padding:7px;max-width:690px;margin:0 auto 16px}#girininho-modal .gi-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#fbe9b9;overflow:hidden}#girininho-modal .gi-cell img{width:95%;height:95%;object-fit:contain}#girininho-modal .gi-spinning img{animation:gi-bounce .16s infinite alternate}@keyframes gi-bounce{to{transform:translateY(12%) scale(.9);filter:blur(2px)}}#girininho-modal .gi-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}#girininho-modal button,#girininho-modal select{font:inherit;cursor:pointer;border-radius:14px;padding:12px;border:2px solid #e9bb55}#girininho-modal .gi-spin{background:linear-gradient(#ffe39a,#e8a630);color:#512b09;font-weight:900;font-size:22px}#girininho-modal .gi-spin:disabled{opacity:.5;cursor:wait}#girininho-modal .gi-label{color:#ffe9bc;font-weight:700}#girininho-modal .gi-msg{min-height:40px;font-size:19px;font-weight:700;margin:14px 0}#girininho-modal .gi-note{font-size:12px;color:#e5d3bd;margin-top:12px}
-</style>
-<section id="girininho-modal" hidden role="dialog" aria-modal="true" aria-labelledby="girininho-title">
-<button type="button" id="girininho-close" class="gi-close" aria-label="Fechar Girininho">×</button>
-<div class="gi-wrap"><div class="nh-girinnho-cabecalho" role="img" aria-label="Girinnho com olho cibernético"></div><h2 id="girininho-title">✨ GIRININHO 777 ✨</h2><span class="nh-reacao-personagem" id="girininho-personagem-status" aria-hidden="true">Pronto para jogar</span><img class="gi-hero" id="girininho-hero" src="cucoparado.gif" alt="Mascote Girininho"><div class="gi-board"><div class="nh-gi-roletas"><div id="girininho-grid" class="gi-grid" aria-label="Roletas 3 por 5"></div><div class="nh-gi-particulas" id="girininho-particulas" hidden><img id="girininho-particulas-imagem" src="efeito_moedas.gif" alt=""></div><div class="nh-premio-tematico" id="girininho-premio" hidden><strong id="girininho-premio-titulo"></strong><span id="girininho-premio-valor"></span></div></div><div class="gi-actions"><span id="girininho-balance" class="gi-label">🪙 Saldo: --</span><label class="gi-label">Aposta <select id="girininho-bet"><option value="1">1 moeda</option><option value="2">2 moedas</option><option value="3">3 moedas</option></select></label><button type="button" class="gi-spin" id="girininho-spin">🎰 GIRAR</button><button type="button" id="girininho-mute">🔊 Som</button></div><div id="girininho-message" class="gi-msg" role="status" aria-live="polite">Cassino secreto desbloqueado!</div><div id="girininho-limit" hidden></div></div><p class="gi-note">Somente moedas virtuais, sem valor real. Este cassino utiliza a mesma carteira, as mesmas probabilidades do Cassino do Amor, sem limite diário de giros.</p></div>
-</section>
-<script id="girininho-secret-script">
-(()=>{'use strict';
-const $=id=>document.getElementById(id), modal=$('girininho-modal'),grid=$('girininho-grid'),hero=$('girininho-hero'),message=$('girininho-message');
-const names=['cenoura','coracao','morango','coelho','moeda','estrela','trevo','coroa'];
-const imgDir='',sndDir='';
-const girininhoSymbols={cenoura:'botao_jogar.png',coracao:'bonus_liberado.png',morango:'super_win.png',coelho:'personagem_parado.png',moeda:'chuva_moedas.png',estrela:'brilho_vitoria.png',trevo:'tigre_sorte.png',coroa:'mega_win.png'};
-const sounds={open:'18_abrir_menu.wav',close:'19_fechar_menu.wav',spin:'03_roleta_girando.wav',start:'02_iniciar_rodada.wav',stop:'04_roleta_parando.wav',win:'06_vitoria_pequena.wav',big:'07_big_win.wav',lose:'05_sem_premio.wav',click:'01_clique_botao.wav'};
-let busy=false,sound=true,spinTimer=null,previousFocus=null,previousOverflow='',poseTimer=null,prizeTimer=null;
-const cells=Array.from({length:15},()=>{const el=document.createElement('div');el.className='gi-cell';const img=document.createElement('img');img.alt='Símbolo';el.append(img);grid.append(el);return img});
-function paint(arr){arr.forEach((name,i)=>{if(!cells[i])return;const n=names.includes(name)?name:'coracao';cells[i].src=imgDir+girininhoSymbols[n];cells[i].alt=n})}
-paint(Array.from({length:15},(_,i)=>names[i%8]));
-function play(which){if(!sound)return;const a=new Audio(sndDir+sounds[which]);a.volume=.4;a.play().catch(()=>{});}
-const cucoEstados={parado:'idle',girando:'girando',feliz:'vitoria',triste:'derrota',super:'grande_vitoria'};
-const cucoRotulos={parado:'Pronto para jogar',girando:'Torcendo por você…',feliz:'Você ganhou! ⚡',triste:'Não foi desta vez…',super:'Grande prêmio! ⚡'};
-function pose(estado){
- clearTimeout(poseTimer);
- const nome=Object.hasOwn(cucoEstados,estado)?estado:'parado';
- modal.dataset.estado=cucoEstados[nome];
- $('girininho-personagem-status').textContent=cucoRotulos[nome];
-}
-function resetPrize(){clearTimeout(prizeTimer);$('girininho-premio').hidden=true;$('girininho-particulas').hidden=true}
-function showPrize(big,value){
- if(modal.hidden)return;
- resetPrize();
- $('girininho-premio-titulo').textContent=big?'GRANDE PRÊMIO DO GIRINNHO':'VITÓRIA DO GIRINNHO';
- $('girininho-premio-valor').textContent='+'+Number(value).toLocaleString('pt-BR')+' moedas';
- $('girininho-particulas-imagem').src=big?'efeito_grande_vitoria.gif':'efeito_moedas.gif';
- $('girininho-premio').hidden=false;$('girininho-particulas').hidden=false;
- prizeTimer=setTimeout(resetPrize,3500);
-}
-function restPoseLater(){clearTimeout(poseTimer);poseTimer=setTimeout(()=>{if(!modal.hidden&&!busy)pose('parado')},5500)}
-function validStory(){return typeof historiaAtual!=='undefined'&&historiaAtual?.historia_id}
-function validDb(){return typeof db!=='undefined'&&db}
-function setBalance(value){$('girininho-balance').textContent='🪙 Saldo: '+value}
-async function refresh(){if(!validStory()||!validDb()){message.textContent='É preciso estar em uma história ativa para jogar.';return;}try{if(typeof nhAtualizarSaldo==='function')await nhAtualizarSaldo();const v=window.nhSaldoIndividual;setBalance(Number.isFinite(Number(v))&&v!==null?v:'--')}catch(e){message.textContent='Falha ao atualizar saldo: '+e.message}}
-function open(){if(!validStory()){message.textContent='Entre em uma história para jogar.';return;}previousFocus=document.activeElement;previousOverflow=document.body.style.overflow;modal.hidden=false;document.body.style.overflow='hidden';resetPrize();pose('parado');play('open');$('girininho-close').focus();refresh()}
-function close(){if(busy)return;play('close');resetPrize();pose('parado');modal.hidden=true;document.body.style.overflow=previousOverflow;if(previousFocus?.isConnected)previousFocus.focus()}
-async function spin(){if(busy||modal.hidden)return;if(!validStory()||!validDb()){message.textContent='Entre em uma história para jogar.';return;}const storyId=historiaAtual.historia_id,bet=Number($('girininho-bet').value);busy=true;$('girininho-spin').disabled=true;message.textContent='Girando...';resetPrize();pose('girando');play('start');grid.classList.add('gi-spinning');spinTimer=setInterval(()=>paint(Array.from({length:15},()=>names[Math.floor(Math.random()*8)])),110);try{
-// Mesma função segura do cassino principal: nunca calcular saldo ou prêmio no navegador.
-const result=await db.rpc('cassino_girar',{p_story_id:storyId,p_aposta:bet});if(result.error)throw result.error;
-await new Promise(resolve=>setTimeout(resolve,1300));if(!validStory()||historiaAtual.historia_id!==storyId){message.textContent='A história mudou. Atualize seu saldo.';return;}
-clearInterval(spinTimer);grid.classList.remove('gi-spinning');
-paint(result.data.simbolos);window.nhSaldoIndividual=Number(result.data.saldo);setBalance(result.data.saldo);play('stop');
-if(result.data.premio>0){const big=result.data.premio>=bet*7;pose(big?'super':'feliz');showPrize(big,result.data.premio);play(big?'big':'win');message.textContent='🎉 Você ganhou '+result.data.premio+' moedas!'}else{pose('triste');play('lose');message.textContent='Sem prêmio desta vez.'}
-restPoseLater();
-}catch(e){resetPrize();pose('parado');message.textContent='Não foi possível girar: '+e.message;}finally{clearInterval(spinTimer);grid.classList.remove('gi-spinning');busy=false;$('girininho-spin').disabled=false;}}
-$('girininho-close').addEventListener('click',close);$('girininho-spin').addEventListener('click',spin);$('girininho-mute').addEventListener('click',()=>{sound=!sound;$('girininho-mute').textContent=sound?'🔊 Som':'🔇 Mudo';$('girininho-mute').dataset.ativo=String(sound);window.dispatchEvent(new Event('nh-config-alterada'))});
-window.addEventListener('nh-preferencias-aplicar',e=>{sound=e.detail.girinnhoSom!==false;$('girininho-mute').dataset.ativo=String(sound);$('girininho-mute').textContent=sound?'🔊 Som':'🔇 Mudo'});
-document.addEventListener('keydown',e=>{if(!modal.hidden&&e.key==='Escape'){e.preventDefault();close()}});
-// Captura o comando ANTES do onsubmit existente, sem gravá-lo nem enviá-lo ao Supabase.
-// O chat normal continua funcionando para todas as outras mensagens.
-const chatForm=$('chat-rodape'),chatInput=$('chat-texto-enviar');
-if(chatForm&&chatInput){chatForm.addEventListener('submit',e=>{if(chatInput.value.trim().toLowerCase()!=='/girininho777')return;e.preventDefault();e.stopImmediatePropagation();chatInput.value='';open();},true)}
-window.abrirGirininhoSecreto=open;
-})();
-</script>
+
 
 
 
@@ -1817,7 +1754,7 @@ window.abrirGirininhoSecreto=open;
 #cassino-amor h2{color:#ffe2a5!important;text-shadow:0 0 16px #ff1779!important}
 #cassino-amor .cassino-conteudo>p{color:#f5c6d8!important}
 #cassino-amor .cassino-cena{max-width:700px!important;padding:0 12px 16px!important;border:2px solid #ff3b8c!important;border-radius:22px!important;background:linear-gradient(#6c1039,#250011)!important;box-shadow:0 0 22px #ff147966,inset 0 0 14px #ff147944!important;overflow:hidden}
-#cassino-amor .ft-cabecalho{width:calc(100% + 24px)!important;height:auto!important;aspect-ratio:640/286!important;margin:0 -12px 0!important;background:url('cassinos-referencia.jpg') 0 11.35%/200% auto no-repeat!important}
+#cassino-amor .ft-cabecalho{width:calc(100% + 24px)!important;height:auto!important;aspect-ratio:640/286!important;margin:0 -12px 0!important;background:url("cassinos-referencia.jpg") 0 11.35%/200% auto no-repeat!important}
 #cassino-amor .ft-cabecalho>*{display:none!important}
 #cassino-amor .ft-faixa,#cassino-amor .ft-enfeites{display:none!important}
 #cassino-amor .cassino-tela{width:100%!important;max-width:none!important;border:6px ridge #ffd77f!important;background:linear-gradient(135deg,#9e5d1c,#f1c25c,#68400e)!important;padding:5px!important;box-shadow:0 0 10px #ffdd7b66!important;border-radius:13px!important;overflow:hidden}
@@ -1834,29 +1771,29 @@ window.abrirGirininhoSecreto=open;
 #cassino-amor .cassino-controles button{background:#330419!important;color:#ffe4ef!important;border:1px solid #c25883!important;min-height:44px!important;padding:10px 12px!important}
 #cassino-amor .cassino-nota{color:#eec4d3!important;font-size:12px!important;line-height:1.7!important}
 #cassino-amor .cassino-fechar{background:#35051d!important;color:#ffe9f3!important;border-color:#ff77ac!important}
-#girininho-modal{background:radial-gradient(ellipse at top,#17370b,#010703 75%)!important;color:#edffe1!important}
-#girininho-modal .gi-wrap{position:relative;max-width:700px!important;margin:56px auto 20px!important;padding:0 12px 20px!important;border:2px solid #67ff21!important;border-radius:22px!important;background:linear-gradient(#18320b,#020c04)!important;box-shadow:0 0 22px #57ff2255,inset 0 0 14px #57ff2222!important;overflow:hidden}
-#girininho-modal .gi-wrap::before{content:'';display:block;width:calc(100% + 24px);aspect-ratio:640/286;margin:0 -12px;background:url('cassinos-referencia.jpg') 100% 11.35%/200% auto no-repeat}
-#girininho-modal h2{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;margin:0!important}
-#girininho-modal .gi-hero{position:absolute;right:14px;top:12px;width:58px!important;height:58px!important;border-radius:50%;border:1px solid #7fff55;box-shadow:0 0 12px #7fff5544;margin:0!important;background:#021005}
-#girininho-modal .gi-board{border:6px ridge #ffd77f!important;padding:5px!important;border-radius:13px!important;background:linear-gradient(135deg,#9e5d1c,#f1c25c,#68400e)!important;box-shadow:0 0 14px #53ff2266!important;overflow:hidden}
-#girininho-modal .gi-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:1px!important;padding:0!important;max-width:none!important;margin:0 0 18px!important;background:#b28b36!important;border:1px solid #d7b05b!important;border-radius:4px!important;overflow:hidden}
-#girininho-modal .gi-cell{position:relative;aspect-ratio:1!important;min-width:0!important;background:radial-gradient(ellipse,#19310b,#010702)!important;border:1px solid #ad863d!important;border-radius:0!important;overflow:hidden}
-#girininho-modal .gi-cell img{width:90%!important;height:90%!important;object-fit:contain!important}
-#girininho-modal .gi-actions{border:3px ridge #ffd77f!important;border-radius:14px!important;padding:12px 8px!important;gap:10px!important;background:linear-gradient(#123414,#010c05)!important;box-shadow:inset 0 0 12px #4bff1922!important}
-#girininho-modal .gi-label{color:#eaffd7!important;font-size:14px!important;margin:0!important}
-#girininho-modal .gi-label:first-child{flex-basis:100%;text-align:center;color:#ffe399!important}
-#girininho-modal select{background:#061c07!important;color:#f0ffe5!important;border-color:#80ca4d!important;font-size:15px!important;padding:10px!important;margin-top:5px!important}
-#girininho-modal .gi-spin{border:4px ridge #ffe5a1!important;border-radius:40px!important;background:linear-gradient(#d3ff7c,#6fda14 46%,#228c01 52%,#77dc18)!important;color:#fffbd9!important;text-shadow:0 2px 3px #183900!important;box-shadow:inset 0 0 0 2px #d1ff87,0 0 15px #70ff24!important;font-size:clamp(18px,4vw,30px)!important;min-height:55px!important;padding:8px 16px!important}
-#girininho-modal #girininho-mute{background:#061807!important;color:#e8ffdc!important;border:1px solid #7dba58!important;min-height:44px!important}
-#girininho-modal .gi-msg{color:#eaffda!important;font-size:16px!important;margin:14px 6px 8px!important}
-#girininho-modal .gi-note{color:#c0d4b5!important;font-size:12px!important;line-height:1.7!important}
-#girininho-modal .gi-close{background:#071508!important;border-color:#9bee6f!important;color:#eeffdf!important}
-#cassino-amor button:focus-visible,#girininho-modal button:focus-visible,#cassino-amor select:focus-visible,#girininho-modal select:focus-visible{outline:3px solid #ffe4a0!important;outline-offset:3px!important}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#cassino-amor button:focus-visible,#cassino-amor select:focus-visible{outline:3px solid #ffe4a0!important;outline-offset:3px!important}
 @keyframes nh-visual-giro{to{transform:translateY(3%);filter:blur(2px)}}
-#cassino-amor .cassino-grade.girando .cassino-celula,#girininho-modal .gi-spinning .gi-cell{animation:nh-visual-giro .13s linear infinite alternate}
-@media(max-width:600px){#cassino-amor .cassino-conteudo{padding-left:8px!important;padding-right:8px!important}#cassino-amor .cassino-cena{padding-left:7px!important;padding-right:7px!important;border-radius:16px!important}#cassino-amor .ft-cabecalho{width:calc(100% + 14px)!important;margin-left:-7px!important;margin-right:-7px!important}#cassino-amor .cassino-tela,#girininho-modal .gi-board{border-width:4px!important;padding:3px!important}#cassino-amor .cassino-painel{padding:9px 7px!important;gap:6px!important}#girininho-modal .gi-wrap{margin:56px 8px 16px!important;padding-left:7px!important;padding-right:7px!important}#girininho-modal .gi-wrap::before{width:calc(100% + 14px);margin-left:-7px;margin-right:-7px}#girininho-modal .gi-actions{gap:7px!important}#girininho-modal .gi-hero{width:44px!important;height:44px!important}#cassino-amor .cassino-resultado,#girininho-modal .gi-msg{font-size:14px!important}}
-@media(prefers-reduced-motion:reduce){#cassino-amor .cassino-grade.girando .cassino-celula,#girininho-modal .gi-spinning .gi-cell{animation:none}}
+#cassino-amor .cassino-grade.girando .cassino-celula{animation:nh-visual-giro .13s linear infinite alternate}
+@media(max-width:600px){#cassino-amor .cassino-conteudo{padding-left:8px!important;padding-right:8px!important}#cassino-amor .cassino-cena{padding-left:7px!important;padding-right:7px!important;border-radius:16px!important}#cassino-amor .ft-cabecalho{width:calc(100% + 14px)!important;margin-left:-7px!important;margin-right:-7px!important}#cassino-amor .cassino-tela{border-width:4px!important;padding:3px!important}#cassino-amor .cassino-painel{padding:9px 7px!important;gap:6px!important}#cassino-amor .cassino-resultado{font-size:14px!important}}
+@media(prefers-reduced-motion:reduce){#cassino-amor .cassino-grade.girando .cassino-celula{animation:none}}
 
 #cassino-amor .cassino-celula:has(img[src="orange.webp"]){background-image:url("cassinos-referencia.jpg")!important;background-repeat:no-repeat!important;background-size:1306.122449% 870.408163%!important;background-position:13.282572% 48.609272%!important;}
 #cassino-amor .cassino-celula:has(img[src="orange.webp"]) img{visibility:hidden!important}
@@ -1868,60 +1805,60 @@ window.abrirGirininhoSecreto=open;
 #cassino-amor .cassino-celula:has(img[src="ft_wild.png"]) img{visibility:hidden!important}
 #cassino-amor .cassino-celula:has(img[src="fichas.webp"]){background-image:url("cassinos-referencia.jpg")!important;background-repeat:no-repeat!important;background-size:1306.122449% 870.408163%!important;background-position:3.891709% 48.609272%!important;}
 #cassino-amor .cassino-celula:has(img[src="fichas.webp"]) img{visibility:hidden!important}
-#girininho-modal .gi-cell:has(img[src="botao_jogar.png"]){background-image:url("cassinos-referencia.jpg")!important;background-repeat:no-repeat!important;background-size:1306.122449% 870.408163%!important;background-position:67.258883% 48.609272%!important;}
-#girininho-modal .gi-cell:has(img[src="botao_jogar.png"]) img{visibility:hidden!important}
-#girininho-modal .gi-cell:has(img[src="bonus_liberado.png"]){background-image:url("cassinos-referencia.jpg")!important;background-repeat:no-repeat!important;background-size:1306.122449% 870.408163%!important;background-position:76.649746% 48.609272%!important;}
-#girininho-modal .gi-cell:has(img[src="bonus_liberado.png"]) img{visibility:hidden!important}
-#girininho-modal .gi-cell:has(img[src="super_win.png"]){background-image:url("cassinos-referencia.jpg")!important;background-repeat:no-repeat!important;background-size:1306.122449% 870.408163%!important;background-position:85.786802% 48.609272%!important;}
-#girininho-modal .gi-cell:has(img[src="super_win.png"]) img{visibility:hidden!important}
-#girininho-modal .gi-cell:has(img[src="personagem_parado.png"]){background-image:url("cassinos-referencia.jpg")!important;background-repeat:no-repeat!important;background-size:1306.122449% 870.408163%!important;background-position:58.121827% 48.609272%!important;}
-#girininho-modal .gi-cell:has(img[src="personagem_parado.png"]) img{visibility:hidden!important}
-#girininho-modal .gi-cell:has(img[src="chuva_moedas.png"]){background-image:url("cassinos-referencia.jpg")!important;background-repeat:no-repeat!important;background-size:1306.122449% 870.408163%!important;background-position:95.177665% 48.609272%!important;}
-#girininho-modal .gi-cell:has(img[src="chuva_moedas.png"]) img{visibility:hidden!important}
-#girininho-modal .gi-cell:has(img[src="brilho_vitoria.png"]){background-image:url("ft_ouro.png")!important;background-size:90% 90%!important;background-position:center!important;background-repeat:no-repeat!important;}
-#girininho-modal .gi-cell:has(img[src="brilho_vitoria.png"]) img{visibility:hidden!important}
-#girininho-modal .gi-cell:has(img[src="tigre_sorte.png"]){background-image:url("ft_fogos.png")!important;background-size:90% 90%!important;background-position:center!important;background-repeat:no-repeat!important;}
-#girininho-modal .gi-cell:has(img[src="tigre_sorte.png"]) img{visibility:hidden!important}
-#girininho-modal .gi-cell:has(img[src="mega_win.png"]){background-image:url("ft_cartas.png")!important;background-size:90% 90%!important;background-position:center!important;background-repeat:no-repeat!important;}
-#girininho-modal .gi-cell:has(img[src="mega_win.png"]) img{visibility:hidden!important}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </style>
 <style id="nh-cassinos-reacoes-arte-original">
 /* Anima as artes originais; nenhum personagem é substituído por outro desenho. */
 #cassino-amor .ft-cabecalho{position:relative;transform-origin:50% 70%;will-change:transform,filter}
-#girininho-modal .gi-wrap::before{transform-origin:65% 70%;will-change:transform,filter}
-#girininho-modal .gi-hero{display:none!important}
+
+
 #cassino-amor .ft-cabecalho .nh-reacao-personagem{display:block!important}
-#cassino-amor .nh-reacao-personagem,#girininho-modal .nh-reacao-personagem{position:absolute;right:12px;top:10px;padding:6px 10px;border-radius:999px;background:#280519df;border:1px solid #ff91bd;color:#ffe9aa;font-size:12px;font-weight:700;text-shadow:0 1px 2px #000;z-index:2;max-width:85%;pointer-events:none}
-#girininho-modal .nh-reacao-personagem{background:#041407e8;border-color:#90ec62;color:#e6ffc5;top:12px;right:14px}
-#cassino-amor[data-estado="derrota"] .nh-reacao-personagem,#girininho-modal[data-estado="derrota"] .nh-reacao-personagem{color:#f2d7df;border-color:#97727e;background:#1a131aeb}
-#cassino-amor[data-estado="grande_vitoria"] .nh-reacao-personagem,#girininho-modal[data-estado="grande_vitoria"] .nh-reacao-personagem{color:#fff5b9;border-color:#ffe99e;box-shadow:0 0 15px #ffc83977}
-#cassino-amor .nh-premio-tematico,#girininho-modal .nh-premio-tematico{position:absolute;inset:0;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:10px;pointer-events:none;z-index:5;text-align:center;background:radial-gradient(ellipse,#270012c7,transparent 75%);padding:12px}
-#cassino-amor .nh-premio-tematico[hidden],#girininho-modal .nh-premio-tematico[hidden]{display:none!important}
-#cassino-amor .nh-premio-tematico strong,#girininho-modal .nh-premio-tematico strong{display:block;font-size:clamp(19px,4.5vw,38px);font-weight:900;line-height:1.25;color:#fff0af;text-shadow:0 3px 4px #000,0 0 18px #f4b332;animation:nh-premio-respirar .8s ease-in-out infinite alternate}
-#cassino-amor .nh-premio-tematico span,#girininho-modal .nh-premio-tematico span{display:block;color:#fff8df;background:#32001ddd;border:2px solid #ffe5a1;padding:8px 18px;border-radius:999px;font-size:clamp(19px,4vw,30px);font-weight:900;box-shadow:0 0 18px #f4b33255}
+#cassino-amor .nh-reacao-personagem{position:absolute;right:12px;top:10px;padding:6px 10px;border-radius:999px;background:#280519df;border:1px solid #ff91bd;color:#ffe9aa;font-size:12px;font-weight:700;text-shadow:0 1px 2px #000;z-index:2;max-width:85%;pointer-events:none}
+
+#cassino-amor[data-estado="derrota"] .nh-reacao-personagem{color:#f2d7df;border-color:#97727e;background:#1a131aeb}
+#cassino-amor[data-estado="grande_vitoria"] .nh-reacao-personagem{color:#fff5b9;border-color:#ffe99e;box-shadow:0 0 15px #ffc83977}
+#cassino-amor .nh-premio-tematico{position:absolute;inset:0;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:10px;pointer-events:none;z-index:5;text-align:center;background:radial-gradient(ellipse,#270012c7,transparent 75%);padding:12px}
+#cassino-amor .nh-premio-tematico[hidden]{display:none!important}
+#cassino-amor .nh-premio-tematico strong{display:block;font-size:clamp(19px,4.5vw,38px);font-weight:900;line-height:1.25;color:#fff0af;text-shadow:0 3px 4px #000,0 0 18px #f4b332;animation:nh-premio-respirar .8s ease-in-out infinite alternate}
+#cassino-amor .nh-premio-tematico span{display:block;color:#fff8df;background:#32001ddd;border:2px solid #ffe5a1;padding:8px 18px;border-radius:999px;font-size:clamp(19px,4vw,30px);font-weight:900;box-shadow:0 0 18px #f4b33255}
 #cassino-amor .ft-efeitos img{width:100%;height:100%;object-fit:contain}
-#girininho-modal .nh-gi-roletas{position:relative}
-#girininho-modal .nh-gi-particulas{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
-#girininho-modal .nh-gi-particulas[hidden]{display:none!important}
-#girininho-modal .nh-gi-particulas img{width:100%;height:100%;object-fit:contain}
-#girininho-modal .nh-premio-tematico{background:radial-gradient(ellipse,#031805cc,transparent 75%)}
-#girininho-modal .nh-premio-tematico span{background:#052109ef;border-color:#c1ff89}
+
+
+
+
+
+
 @keyframes nh-premio-respirar{to{transform:scale(1.045)}}
-@media(max-width:420px){#cassino-amor .nh-reacao-personagem,#girininho-modal .nh-reacao-personagem{font-size:10px;padding:5px 8px;top:6px;right:8px}#cassino-amor .nh-premio-tematico,#girininho-modal .nh-premio-tematico{gap:7px}}
-@media(prefers-reduced-motion:reduce){#cassino-amor[data-estado] .ft-cabecalho,#girininho-modal[data-estado] .gi-wrap::before,#cassino-amor .nh-premio-tematico strong,#girininho-modal .nh-premio-tematico strong{animation:none!important;will-change:auto}#cassino-amor .ft-efeitos,#girininho-modal .nh-gi-particulas{visibility:hidden}}
+@media(max-width:420px){#cassino-amor .nh-reacao-personagem{font-size:10px;padding:5px 8px;top:6px;right:8px}#cassino-amor .nh-premio-tematico{gap:7px}}
+@media(prefers-reduced-motion:reduce){#cassino-amor[data-estado] .ft-cabecalho,#cassino-amor .nh-premio-tematico strong{animation:none!important;will-change:auto}#cassino-amor .ft-efeitos{visibility:hidden}}
 
 </style>
 <style id="nh-personagens-em-camadas">
 /* O banner e o cenário nunca se movem. Só os pixels da camada do rosto mudam. */
-#cassino-amor,#girininho-modal{transform:none!important}
-#cassino-amor[data-estado] .ft-cabecalho,#girininho-modal[data-estado] .gi-wrap::before{animation:none!important;transform:none!important;filter:none!important;will-change:auto!important}
-#girininho-modal .gi-wrap::before{display:none!important;content:none!important}
-#girininho-modal .nh-girinnho-cabecalho{display:block;position:relative;width:calc(100% + 24px);aspect-ratio:640/286;margin:0 -12px;background:url('cassinos-referencia.jpg') 100% 11.35%/200% auto no-repeat;overflow:hidden;isolation:isolate}
+#cassino-amor{transform:none!important}
+#cassino-amor[data-estado] .ft-cabecalho{animation:none!important;transform:none!important;filter:none!important;will-change:auto!important}
+
+
 #cassino-amor .ft-cabecalho{position:relative;isolation:isolate}
-#cassino-amor .ft-cabecalho .nh-reacao-personagem,#girininho-modal .nh-reacao-personagem{display:none!important}
-#cassino-amor .ft-cabecalho .nh-expression-layer,#girininho-modal .nh-expression-layer{display:block!important;position:absolute;inset:0;width:100%;height:100%;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;max-width:none!important;pointer-events:none;z-index:1;animation:none!important;transform:none!important;filter:none!important}
-#cassino-amor .ft-cabecalho .nh-expression-layer[hidden],#girininho-modal .nh-expression-layer[hidden]{display:none!important}
-@media(max-width:600px){#girininho-modal .nh-girinnho-cabecalho{width:calc(100% + 14px);margin-left:-7px;margin-right:-7px}}
+#cassino-amor .ft-cabecalho .nh-reacao-personagem{display:none!important}
+#cassino-amor .ft-cabecalho .nh-expression-layer{display:block!important;position:absolute;inset:0;width:100%;height:100%;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;max-width:none!important;pointer-events:none;z-index:1;animation:none!important;transform:none!important;filter:none!important}
+#cassino-amor .ft-cabecalho .nh-expression-layer[hidden]{display:none!important}
+@media(max-width:600px){}
 
 </style>
 <script id="nh-personagens-expressoes">
@@ -1932,7 +1869,6 @@ const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)}
 const groups={vitoria:[0,1,2,3],derrota:[4,5,6,7],grande_vitoria:[8,9,10,11]};
 const configs=[
  {root:'cassino-amor',header:'.ft-cabecalho',asset:'coelho-expressoes.webp',column:0,mask:[334,132,89,58],eyes:[[299,126,25,23],[365,131,24,23]],offsets:[[1,16],[2,16],[1,21],[2,18],[6,24],[7,8],[7,-5],[3,30],[1,14],[2,22],[0,42],[3,14]]},
- {root:'girininho-modal',header:'.nh-girinnho-cabecalho',asset:'girinnho-expressoes.webp',column:1,mask:[391,82,46,59],eyes:[[357,78,16,12]],offsets:[[-5,-6],[-2,-4],[-4,-6],[-2,-4],[-4,1],[-3,-10],[-6,-12],[-3,-3],[-4,1],[-3,-6],[-4,1],[-2,1]]}
 ];
 const create=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
 function timeline(elapsed,group){
@@ -2201,8 +2137,8 @@ body.tema-escuro #mascote-xp-trilho{background:#59394e}
 /* A arte é apenas o fundo; rótulos, navegação, contador e ações são HTML reais. */
 body[data-interface="vidro"]{background-image:radial-gradient(ellipse at 15% 40%,#d88eae99,transparent 65%),linear-gradient(145deg,#b97da4,#956088 65%,#b97e9c)!important;background-color:#a76d96!important}
 body[data-interface="vidro"].tema-escuro{background-image:radial-gradient(ellipse at 10% 35%,#a6639390,transparent 65%),linear-gradient(145deg,#553451,#412a43 65%,#71415f)!important}
-body[data-interface="vidro"]>header.nh-hero-referencia{display:block;width:100%;max-width:760px;height:clamp(205px,52.6vw,400px);padding:0!important;margin:0 auto!important;border:0;border-radius:0;background:linear-gradient(180deg,#34123120,transparent 65%),url('inicio-quarto-rosa.webp') center/cover no-repeat;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:hidden;position:relative}
-body[data-interface="vidro"].tema-escuro>header.nh-hero-referencia{background-image:linear-gradient(180deg,#26112b55,#26112b22),url('inicio-quarto-rosa.webp')}
+body[data-interface="vidro"]>header.nh-hero-referencia{display:block;width:100%;max-width:760px;height:clamp(205px,52.6vw,400px);padding:0!important;margin:0 auto!important;border:0;border-radius:0;background:linear-gradient(180deg,#34123120,transparent 65%),url("inicio-quarto-rosa.webp") center/cover no-repeat;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:hidden;position:relative}
+body[data-interface="vidro"].tema-escuro>header.nh-hero-referencia{background-image:linear-gradient(180deg,#26112b55,#26112b22),url("inicio-quarto-rosa.webp")}
 body[data-interface="vidro"] #personagem-com-recado{display:flex;position:absolute;top:12px;left:16px;align-items:center;gap:7px;padding:3px 12px 3px 3px;border:1px solid #ffdcf170;border-radius:30px;background:#9e6a9b66;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff5fc;box-shadow:inset 0 1px 0 #ffffff40}
 body[data-interface="vidro"] #animacao-cabecalho{width:32px!important;height:32px!important;margin:0;object-fit:contain;grid-column:auto;grid-row:auto}
 .nh-marca-texto{font-size:12px;font-weight:650;white-space:nowrap}
@@ -2230,7 +2166,7 @@ body[data-interface="vidro"] #contador .numero{font:600 clamp(17px,4vw,26px)/1.2
 body[data-interface="vidro"] #contador .legenda{font-size:clamp(7px,1.9vw,11px);line-height:1.5;color:#fce7f4!important}
 body[data-interface="vidro"] #nh-data-detalhes{margin:0;padding:0;border:0}
 body[data-interface="vidro"] #nh-data-detalhes>summary{position:absolute;top:7px;right:10px;display:grid;place-items:center;width:32px;min-height:32px;padding:0;font-size:0;list-style:none;color:#fff}
-#nh-data-detalhes>summary::-webkit-details-marker{display:none}#nh-data-detalhes>summary::after{content:'♡';font:34px/1 system-ui,sans-serif;color:#fff4fc;text-shadow:0 0 9px #ff96d4}
+#nh-data-detalhes>summary::-webkit-details-marker{display:none}#nh-data-detalhes>summary::after{content:"♡";font:34px/1 system-ui,sans-serif;color:#fff4fc;text-shadow:0 0 9px #ff96d4}
 #nh-data-detalhes[open]{padding-top:12px!important}#nh-data-detalhes label{margin-top:12px}
 body[data-interface="vidro"] #nh-atalhos-inicio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0}
 body[data-interface="vidro"] #nh-atalhos-inicio button{position:relative;display:flex;align-items:flex-start;justify-content:center;gap:0;min-height:68px!important;padding:8px 12px 7px!important;border:1px solid #ffd6eb80;border-radius:16px;background:linear-gradient(125deg,#f8cfdf33,#9672a546);box-shadow:inset 0 0 11px #ffcee562,0 3px 9px #67365b24;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);color:#fff4fc;text-align:left}
@@ -2241,11 +2177,11 @@ body[data-interface="vidro"] #nh-atalhos-inicio .nh-card-seta{position:absolute;
 #nh-cassinos-inicio{margin:10px 0 12px}#nh-cassinos-inicio>h2{text-align:left!important}body[data-interface="vidro"] #nh-cassinos-inicio>h2{font:500 13px/1.4 system-ui,sans-serif;margin:0 0 7px 6px;color:#fff5fc!important;letter-spacing:0}
 .nh-cassinos-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 body[data-interface="vidro"] .nh-cassinos-grade>button{position:relative;min-width:0;aspect-ratio:2.05;min-height:0;padding:0;border:1px solid #ffd9ec;border-radius:19px;background-size:cover;background-position:center;overflow:hidden;box-shadow:0 0 10px #f7aad170;transition:filter .2s}
-#nh-jogar-amor{background-image:url('inicio-cassino-amor.webp')!important}#nh-jogar-girinnho{background-image:url('inicio-cassino-girinnho.webp')!important;border-color:#d0e8c6!important}
+#nh-jogar-amor{background-image:url("inicio-cassino-amor.webp")!important}
 .nh-cassino-copy{position:absolute;top:12%;bottom:12%;right:4%;width:48%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 body[data-interface="vidro"] #conteudo-privado .nh-cassino-copy strong{font:italic 600 clamp(12px,3.8vw,26px)/1.03 Georgia,serif;color:#fff7fc!important;text-shadow:0 1px 5px #4d0b37}
 .nh-jogar{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #ffdcec80;background:linear-gradient(#ffc2e2,#f7a2cb);border-radius:24px;color:#662446;font-size:10px;line-height:1.4;padding:4px 12px;font-weight:700;box-shadow:0 0 8px #ffbdd480}
-#nh-jogar-girinnho .nh-jogar{background:linear-gradient(#c4f5ad,#9ce078);color:#173417;border-color:#c9f5b4;box-shadow:0 0 8px #96f46c80}
+
 body[data-interface="vidro"] #abas-nav,body[data-interface="vidro"] #abas-nav.fixa{width:min(736px,calc(100vw - 24px))!important;border-radius:29px!important;background:linear-gradient(120deg,#ca8bb585,#7e608d9c)!important;border-color:#ffdcf1a8!important;box-shadow:inset 0 0 12px #ffc5e575,0 6px 16px #67335533!important}
 body[data-interface="vidro"] #abas-nav .aba-btn{color:#fff0fb!important;min-height:45px!important;border-radius:24px!important}
 body[data-interface="vidro"] #abas-nav .aba-btn.ativa{background:linear-gradient(145deg,#ffb5d8,#eb83b9bb)!important;color:#fff!important;border:1px solid #ffdeed!important;box-shadow:inset 0 0 10px #fff5,0 0 12px #ffa3d295!important}
@@ -2270,7 +2206,7 @@ body[data-interface="vidro"] #abrir-chat{transform-origin:bottom left}
  get('nh-atalho-momentos').addEventListener('click',()=>{if(modoAtual!=='casal')return;get('nh-data-detalhes').open=true;get('nh-tempo-detalhes').open=true;get('nh-data-detalhes').scrollIntoView({block:'center'});get('data-inicio').focus()});
  get('nh-ir-pet').addEventListener('click',()=>get('mascote-juntos').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
  get('nh-jogar-amor').addEventListener('click',()=>{if(historiaAtual?.historia_id)get('cassino-abrir').click()});
- get('nh-jogar-girinnho').addEventListener('click',()=>{if(historiaAtual?.historia_id)window.abrirGirininhoSecreto?.()});
+
  function sync(){
   bell.hidden=!usuario;
   for(const mode of ['casal','solo']){const original=get('modo-btn-'+mode),button=get('nh-modo-'+mode);button.setAttribute('aria-pressed',String(original.classList.contains('ativo')));button.disabled=original.disabled;}
@@ -2324,17 +2260,17 @@ body[data-interface="vidro"] #conteudo-privado button#modo-abrir-opcoes{border:0
 })();
 </script><script id="nh-preferencias-conta">(()=>{
  const get=id=>document.getElementById(id),details=['nh-data-detalhes','nh-tempo-detalhes','nh-mascote-detalhes','mascote-progresso'];
- const defaults={tema:'dia',faixa:-1,volume:.35,musicaTocando:false,musicaTempo:0,sonsAvisos:true,patchSom:true,patchVolume:.35,volumeAvisos:.5,temaMemoria:'claro',fotoMemoria:'',aba:'inicio',historiaId:'',cassinoSom:true,cassinoMusica:false,girinnhoSom:true,apostaAmor:'1',apostaGirinnho:'1',detalhes:{},posicaoChamada:null};
+ const defaults={tema:'dia',faixa:-1,volume:.35,musicaTocando:false,musicaTempo:0,sonsAvisos:true,patchSom:true,patchVolume:.35,volumeAvisos:.5,temaMemoria:'claro',fotoMemoria:'',aba:'inicio',historiaId:'',cassinoSom:true,cassinoMusica:false,apostaAmor:'1',detalhes:{},posicaoChamada:null};
  let owner=null,state={...defaults},patch={},epoch=0,timer=null,loading=false,applying=false,writing=false,wanted=false,seek=null,ready=Promise.resolve();
  function sane(value){const v=value&&typeof value==='object'&&!Array.isArray(value)?value:{};const r={...defaults};
-  for(const k of ['musicaTocando','sonsAvisos','patchSom','cassinoSom','cassinoMusica','girinnhoSom'])if(typeof v[k]==='boolean')r[k]=v[k];
+  for(const k of ['musicaTocando','sonsAvisos','patchSom','cassinoSom','cassinoMusica'])if(typeof v[k]==='boolean')r[k]=v[k];
   if(['dia','noite'].includes(v.tema))r.tema=v.tema;if(['claro','escuro','melody','cinnamoroll'].includes(v.temaMemoria))r.temaMemoria=v.temaMemoria;
   if(['inicio','galeria','mensagem','jogos','conexao'].includes(v.aba))r.aba=v.aba;
   for(const k of ['volume','volumeAvisos','patchVolume'])if(Number.isFinite(v[k]))r[k]=Math.max(0,Math.min(1,v[k]));
   if(Number.isInteger(v.faixa)&&v.faixa>=-1&&v.faixa<faixasMusicais.length)r.faixa=v.faixa;
   if(Number.isFinite(v.musicaTempo))r.musicaTempo=Math.max(0,Math.min(86400,v.musicaTempo));
   for(const k of ['historiaId','fotoMemoria'])if(typeof v[k]==='string')r[k]=v[k].slice(0,300);
-  for(const k of ['apostaAmor','apostaGirinnho'])if(['1','2','3'].includes(String(v[k])))r[k]=String(v[k]);
+  for(const k of ['apostaAmor'])if(['1','2','3'].includes(String(v[k])))r[k]=String(v[k]);
   r.detalhes={};for(const id of details)if(typeof v.detalhes?.[id]==='boolean')r.detalhes[id]=v.detalhes[id];
   if(Number.isFinite(v.posicaoChamada?.x)&&Number.isFinite(v.posicaoChamada?.y))r.posicaoChamada={x:Math.max(0,Math.min(1,v.posicaoChamada.x)),y:Math.max(0,Math.min(1,v.posicaoChamada.y))};return r;
  }
@@ -2346,11 +2282,11 @@ body[data-interface="vidro"] #conteudo-privado button#modo-abrir-opcoes{border:0
   if(faixaAtual>=0){musica.src=encodeURI(faixasMusicais[faixaAtual].arquivo);seek={owner,faixa:faixaAtual,tempo:state.musicaTempo};get('musica-atual').textContent='♫ '+faixasMusicais[faixaAtual].nome+(wanted?' — toque em ▶ para retomar':'');}else{musica.removeAttribute('src');get('musica-atual').textContent='Escolha uma música para começar ♫';}
   get('nh-volume-musica').value=state.volume;get('nh-sons-avisos').checked=state.sonsAvisos;get('nh-volume-avisos').value=state.volumeAvisos;
   const radio=document.querySelector('input[name="memorias-tema"][value="'+state.temaMemoria+'"]');if(radio)radio.checked=true;
-  for(const [id,key] of [['cassino-aposta','apostaAmor'],['girininho-bet','apostaGirinnho']])get(id).value=state[key];
+  for(const [id,key] of [['cassino-aposta','apostaAmor']])get(id).value=state[key];
   for(const id of details)get(id).open=!!state.detalhes[id];
   window.dispatchEvent(new CustomEvent('nh-preferencias-aplicar',{detail:state}));window.nhPosicaoChamada?.(state.posicaoChamada);atualizarMusica();
  }finally{applying=false;}}
- function snapshot(){return sane({...state,tema:document.body.classList.contains('tema-escuro')?'noite':'dia',faixa:faixaAtual,volume:musica.volume,musicaTocando:wanted,musicaTempo:musica.currentTime||state.musicaTempo,patchSom:get('patch-som')?.dataset.ativo!=='false',patchVolume:window.NH_PATCH_GAME?.getVolume?.()??state.patchVolume,sonsAvisos:get('nh-sons-avisos').checked,volumeAvisos:Number(get('nh-volume-avisos').value),temaMemoria:document.querySelector('input[name="memorias-tema"]:checked')?.value,fotoMemoria:document.querySelector('#memorias-fotos button[aria-pressed="true"]')?.dataset.foto||state.fotoMemoria,aba:modoAtual==='solo'&&document.body.dataset.aba==='mensagem'?'inicio':document.body.dataset.aba,historiaId:historiaAtual?.historia_id||state.historiaId,cassinoSom:get('cassino-som').dataset.ativo!=='false',cassinoMusica:get('cassino-musica').dataset.ativo==='true',girinnhoSom:get('girininho-mute').dataset.ativo!=='false',apostaAmor:get('cassino-aposta').value,apostaGirinnho:get('girininho-bet').value,detalhes:Object.fromEntries(details.map(id=>[id,get(id).open]))});}
+ function snapshot(){return sane({...state,tema:document.body.classList.contains('tema-escuro')?'noite':'dia',faixa:faixaAtual,volume:musica.volume,musicaTocando:wanted,musicaTempo:musica.currentTime||state.musicaTempo,patchSom:get('patch-som')?.dataset.ativo!=='false',patchVolume:window.NH_PATCH_GAME?.getVolume?.()??state.patchVolume,sonsAvisos:get('nh-sons-avisos').checked,volumeAvisos:Number(get('nh-volume-avisos').value),temaMemoria:document.querySelector('input[name="memorias-tema"]:checked')?.value,fotoMemoria:document.querySelector('#memorias-fotos button[aria-pressed="true"]')?.dataset.foto||state.fotoMemoria,aba:modoAtual==='solo'&&document.body.dataset.aba==='mensagem'?'inicio':document.body.dataset.aba,historiaId:historiaAtual?.historia_id||state.historiaId,cassinoSom:get('cassino-som').dataset.ativo!=='false',cassinoMusica:get('cassino-musica').dataset.ativo==='true',apostaAmor:get('cassino-aposta').value,detalhes:Object.fromEntries(details.map(id=>[id,get(id).open]))});}
  function capturar(){if(!owner||owner!==usuario?.id||applying)return;const next=snapshot();let changed=false;for(const key of Object.keys(next))if(JSON.stringify(next[key])!==JSON.stringify(state[key])){patch[key]=next[key];changed=true;}state=next;if(!changed)return;local();status('Salvo neste aparelho. Sincronizando…');clearTimeout(timer);timer=setTimeout(salvar,650);}
  async function salvar(){clearTimeout(timer);if(!owner||owner!==usuario?.id||loading||writing||!Object.keys(patch).length)return;writing=true;const id=owner,versao=epoch,aplicado={...patch},config={...state};
   try{const {error}=await db.from('nh_preferencias_usuario').upsert({user_id:id,config,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;if(id===owner&&versao===epoch){for(const key of Object.keys(aplicado))if(JSON.stringify(patch[key])===JSON.stringify(aplicado[key]))delete patch[key];local();status(Object.keys(patch).length?'Sincronizando…':'Preferências salvas na sua conta.');}}
@@ -2370,9 +2306,9 @@ body[data-interface="vidro"] #conteudo-privado button#modo-abrir-opcoes{border:0
  document.addEventListener('click',e=>{const b=e.target.closest('button,summary');if(!b||!e.isTrusted||applying)return;if(b.matches('summary')){if(details.includes(b.parentElement.id))setTimeout(capturar,0);return;}
   if(b.id==='sair-conta'){capturar();salvar();return;}
   if(b.classList.contains('faixa-musica')||b.id==='proxima-musica'){wanted=true;seek=null;}else if(b.id==='alternar-musica')wanted=musica.paused;
-  if(b.closest('#janela-musicas,#memorias-fotos,#abas-nav')||['botao-tema','nh-config-tema','patch-som','cassino-som','cassino-musica','girininho-mute'].includes(b.id))setTimeout(capturar,0);
+  if(b.closest('#janela-musicas,#memorias-fotos,#abas-nav')||['botao-tema','nh-config-tema','patch-som','cassino-som','cassino-musica'].includes(b.id))setTimeout(capturar,0);
  },true);
- document.addEventListener('change',e=>{if(!e.isTrusted)return;if(e.target.id==='nh-volume-musica')musica.volume=Number(e.target.value);if(e.target.id==='nh-sons-avisos'&&!e.target.checked)vozTocar(null);if(e.target.matches('#nh-volume-musica,#nh-volume-avisos,#nh-sons-avisos,#cassino-aposta,#girininho-bet,input[name="memorias-tema"]'))capturar();});
+ document.addEventListener('change',e=>{if(!e.isTrusted)return;if(e.target.id==='nh-volume-musica')musica.volume=Number(e.target.value);if(e.target.id==='nh-sons-avisos'&&!e.target.checked)vozTocar(null);if(e.target.matches('#nh-volume-musica,#nh-volume-avisos,#nh-sons-avisos,#cassino-aposta,input[name="memorias-tema"]'))capturar();});
  window.addEventListener('nh-config-alterada',capturar);window.addEventListener('nh-ajuste-chamada',e=>{if(!owner)return;state.posicaoChamada=e.detail;patch.posicaoChamada=e.detail;local();clearTimeout(timer);timer=setTimeout(salvar,650)});
  window.addEventListener('online',salvar);window.addEventListener('pagehide',()=>{if(!loading)capturar();salvar()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&!loading){capturar();salvar()}});
  musica.addEventListener('loadedmetadata',()=>{if(seek&&seek.owner===owner&&seek.faixa===faixaAtual){try{musica.currentTime=Math.min(seek.tempo,Number.isFinite(musica.duration)?Math.max(0,musica.duration-.1):seek.tempo)}catch{}seek=null;}});
@@ -2516,9 +2452,9 @@ body[data-interface="vidro"]>header.nh-hero-referencia .nh-scene-photo,
 body[data-interface="vidro"]>header.nh-hero-referencia :is(.nh-theme-film,.nh-theme-reverse){transition:none!important}
 body[data-interface="vidro"]>header.nh-hero-referencia .nh-scene-day{opacity:1}
 body[data-interface="vidro"]>header.nh-hero-referencia .nh-scene-night{opacity:0}
-#cassino-amor .ft-cabecalho,#girininho-modal .nh-girinnho-cabecalho{aspect-ratio:640/286!important;overflow:hidden!important}
-#cassino-amor .ft-cabecalho .nh-expression-layer,#girininho-modal .nh-expression-layer{object-fit:contain!important;image-rendering:auto!important;opacity:1;pointer-events:none}
-@media(prefers-reduced-motion:reduce){#cassino-amor .nh-expression-layer,#girininho-modal .nh-expression-layer{display:none!important}}
+#cassino-amor .ft-cabecalho{aspect-ratio:640/286!important;overflow:hidden!important}
+#cassino-amor .ft-cabecalho .nh-expression-layer{object-fit:contain!important;image-rendering:auto!important;opacity:1;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#cassino-amor .nh-expression-layer{display:none!important}}
 </style><style id="nh-love-tree-legacy-2">
 #nh-love-tree[hidden]{display:none!important}body[data-interface="vidro"] #nh-love-tree{--ui-ink:#68365d;--ui-muted:#80536f;background:linear-gradient(145deg,#fff3f9ee,#f0e4ffee)!important;color:var(--ui-ink)!important;border:1px solid #fff8!important;grid-column:1/-1}
 body[data-interface="vidro"].tema-escuro #nh-love-tree{--ui-ink:#f9e1f2;--ui-muted:#e1c2dd;background:linear-gradient(145deg,#3e284b,#513650)!important}
@@ -2686,7 +2622,7 @@ queue();
 let owner=null,saldo=null,pending=null,version=0;
 function account(){return usuario?.id||null}
 function check(){const u=account();if(u!==owner){owner=u;saldo=null;pending=null;version++}return u}
-function publish(v){if(!Number.isInteger(v)||v<0)throw Error('Saldo inválido');saldo=v;window.nhSaldoIndividual=v;for(const id of ['cassino-saldo','girininho-balance']){const el=document.getElementById(id);if(el)el.textContent='🪙 Saldo: '+v}const el=document.getElementById('mascote-saldo');if(el)el.textContent='🪙 '+v;return v}
+function publish(v){if(!Number.isInteger(v)||v<0)throw Error('Saldo inválido');saldo=v;window.nhSaldoIndividual=v;for(const id of ['cassino-saldo']){const el=document.getElementById(id);if(el)el.textContent='🪙 Saldo: '+v}const el=document.getElementById('mascote-saldo');if(el)el.textContent='🪙 '+v;return v}
 async function refresh(){const u=check();if(!u)return null;if(pending)return pending;const seq=version;
  const task=(async()=>{const {data,error}=await db.rpc('nh_meu_saldo');if(error)throw error;if(account()!==u||version!==seq)return null;return publish(Number(data))})();pending=task;try{return await task}finally{if(pending===task)pending=null}}
 window.nhPoupyWallet={balance(){if(!check())return null;return saldo},async action(a){const u=check();if(!u)throw Error('Faça login para usar suas moedas.');if(!['feed','reward'].includes(a))throw Error('Ação inválida');version++;pending=null;const {data,error}=await db.rpc('nh_poupy_wallet_action',{p_action:a});if(account()!==u)throw Error('A conta mudou. Atualize o saldo.');if(error){refresh().catch(()=>{});throw error}version++;pending=null;publish(Number(data));refresh().catch(()=>{});return Number(data)}};
@@ -2694,32 +2630,32 @@ function tick(){check();const pet=document.querySelector('#poupy-web');if(!docum
 setInterval(tick,2500);document.addEventListener('visibilitychange',tick);window.addEventListener('focus',tick);new MutationObserver(tick).observe(document.body,{attributes:true,attributeFilter:['data-aba','data-nh-workspace']});tick();
 })();</script><style id="nh-casino-viewport-fit">
 /* Keep the entire game within ordinary desktop viewports; scroll only on very short screens. */
-#cassino-amor.cassino-modal,#girininho-modal{--casino-board:clamp(220px,calc((100dvh - 240px)*1.5),460px);--casino-art:clamp(210px,32vw,340px);box-sizing:border-box!important}
-#cassino-amor.cassino-modal[hidden],#girininho-modal[hidden]{display:none!important}
+#cassino-amor.cassino-modal{--casino-board:clamp(220px,calc((100dvh - 240px)*1.5),460px);--casino-art:clamp(210px,32vw,340px);box-sizing:border-box!important}
+#cassino-amor.cassino-modal[hidden]{display:none!important}
 #cassino-amor .cassino-conteudo{padding:12px 14px max(12px,env(safe-area-inset-bottom))!important;overflow-y:auto!important}
 #cassino-amor #cassino-titulo{font-size:clamp(19px,2.7vw,26px)!important;line-height:1.2!important;margin:4px 38px 4px!important}
 #cassino-amor .cassino-conteudo>p{font-size:12px!important;line-height:1.35!important;margin:4px auto 8px!important}
-#cassino-amor .cassino-conteudo>.cassino-nota,#girininho-modal .gi-note{font-size:11px!important;line-height:1.45!important;margin:9px auto 0!important;max-width:810px}
+#cassino-amor .cassino-conteudo>.cassino-nota{font-size:11px!important;line-height:1.45!important;margin:9px auto 0!important;max-width:810px}
 #cassino-amor .cassino-cena{display:grid!important;grid-template-columns:minmax(0,1fr);gap:8px!important;width:min(100%,var(--casino-mobile,380px))!important;max-width:none!important;margin:0 auto!important;padding:10px!important;align-items:center;min-height:0!important}
-#cassino-amor .ft-cabecalho,#girininho-modal .nh-girinnho-cabecalho{width:100%!important;height:auto!important;aspect-ratio:640/286!important;margin:0!important;min-width:0!important;border-radius:12px!important;overflow:hidden!important}
+#cassino-amor .ft-cabecalho{width:100%!important;height:auto!important;aspect-ratio:640/286!important;margin:0!important;min-width:0!important;border-radius:12px!important;overflow:hidden!important}
 #cassino-amor .cassino-area-efeito{width:100%!important;min-width:0!important;margin:0!important}
 #cassino-amor .cassino-tela{width:100%!important;max-width:100%!important;margin:0!important;padding:4px!important;border-width:4px!important}
-#cassino-amor .cassino-grade,#girininho-modal .gi-grid{width:100%!important;aspect-ratio:5/3!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;margin:0!important;gap:1px!important}
-#girininho-modal .gi-cell{width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;aspect-ratio:auto!important}
+#cassino-amor .cassino-grade{width:100%!important;aspect-ratio:5/3!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;margin:0!important;gap:1px!important}
+
 #cassino-amor .cassino-painel{grid-template-columns:auto minmax(56px,1fr) minmax(92px,1.5fr)!important;gap:6px!important;padding:7px!important;margin:0!important;min-width:0!important}
-#cassino-amor .cassino-painel select,#girininho-modal select{font-size:13px!important;padding:7px 5px!important;min-height:36px!important;margin:0!important}
-#cassino-amor .cassino-girar,#girininho-modal .gi-spin{font-size:18px!important;min-height:42px!important;padding:5px 8px!important;border-width:3px!important;white-space:nowrap}
-#cassino-amor .cassino-resultado,#girininho-modal .gi-msg{font-size:13px!important;line-height:1.35!important;min-height:20px!important;margin:3px 0!important}
+#cassino-amor .cassino-painel select{font-size:13px!important;padding:7px 5px!important;min-height:36px!important;margin:0!important}
+#cassino-amor .cassino-girar{font-size:18px!important;min-height:42px!important;padding:5px 8px!important;border-width:3px!important;white-space:nowrap}
+#cassino-amor .cassino-resultado{font-size:13px!important;line-height:1.35!important;min-height:20px!important;margin:3px 0!important}
 #cassino-amor .cassino-controles{gap:5px!important;align-items:center}
-#cassino-amor .cassino-controles button,#girininho-modal #girininho-mute{font-size:11px!important;padding:6px 8px!important;min-height:34px!important;line-height:1.2}
+#cassino-amor .cassino-controles button{font-size:11px!important;padding:6px 8px!important;min-height:34px!important;line-height:1.2}
 #cassino-amor .cassino-musica-restrita{margin:2px auto!important;font-size:10px!important;line-height:1.3}
-#cassino-amor .cassino-fechar,#girininho-modal .gi-close{position:fixed!important;top:max(6px,env(safe-area-inset-top))!important;right:max(8px,env(safe-area-inset-right))!important;z-index:20!important;width:36px!important;height:36px!important;min-height:0!important;padding:0!important;font-size:25px!important;line-height:1!important}
-#girininho-modal{overflow:auto!important;padding:0!important}
-#girininho-modal .gi-wrap{display:grid!important;grid-template-columns:minmax(0,1fr);align-items:center;gap:8px!important;width:min(calc(100% - 24px),var(--casino-mobile,380px))!important;max-width:none!important;margin:14px auto!important;padding:10px!important}
-#girininho-modal .gi-board{width:100%;min-width:0!important;padding:4px!important;border-width:4px!important}
-#girininho-modal .gi-actions{gap:6px!important;padding:7px!important;margin-top:7px!important}
-#girininho-modal .gi-label{font-size:12px!important}
-#girininho-modal .gi-note{margin:0!important}
+#cassino-amor .cassino-fechar{position:fixed!important;top:max(6px,env(safe-area-inset-top))!important;right:max(8px,env(safe-area-inset-right))!important;z-index:20!important;width:36px!important;height:36px!important;min-height:0!important;padding:0!important;font-size:25px!important;line-height:1!important}
+
+
+
+
+
+
 @media(min-width:760px){
  #cassino-amor .cassino-cena{width:min(100%,calc(var(--casino-art) + var(--casino-board) + 36px))!important;grid-template-columns:minmax(0,var(--casino-art)) minmax(0,var(--casino-board))!important;grid-template-areas:"art board" "panel board" "status status" "options options";gap:10px 14px!important;align-items:center}
  #cassino-amor .ft-cabecalho{grid-area:art;align-self:end}
@@ -2728,23 +2664,23 @@ setInterval(tick,2500);document.addEventListener('visibilitychange',tick);window
  #cassino-amor .cassino-resultado{grid-area:status}
  #cassino-amor .cassino-controles{grid-area:options}
  #cassino-amor .cassino-musica-restrita{width:auto!important;order:5}
- #girininho-modal .gi-wrap{width:min(calc(100% - 36px),calc(var(--casino-art) + var(--casino-board) + 36px))!important;grid-template-columns:minmax(0,var(--casino-art)) minmax(0,var(--casino-board))!important;grid-template-areas:"art board" "note note";gap:10px 14px!important}
- #girininho-modal .nh-girinnho-cabecalho{grid-area:art}
- #girininho-modal .gi-board{grid-area:board}
- #girininho-modal .gi-note{grid-area:note;text-align:center}
- #girininho-modal .gi-actions .gi-label:first-child{flex-basis:auto!important}
+ 
+ 
+ 
+ 
+ 
 }
 @media(max-width:759px){
- #cassino-amor.cassino-modal,#girininho-modal{--casino-mobile:clamp(230px,calc((100dvh - 235px)*.95),390px)}
+ #cassino-amor.cassino-modal{--casino-mobile:clamp(230px,calc((100dvh - 235px)*.95),390px)}
  #cassino-amor .cassino-conteudo{padding-top:9px!important}
- #girininho-modal .gi-wrap{margin-top:12px!important}
+ 
  #cassino-amor .cassino-controles{gap:4px!important}
  #cassino-amor .cassino-musica-restrita{font-size:10px!important}
 }
 @media(max-width:340px){
  #cassino-amor .cassino-painel{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important}
  #cassino-amor .cassino-painel label{grid-column:1/-1}
- #girininho-modal .gi-actions{flex-wrap:wrap}
+ 
 }
 </style><style id="nh-pou-age-viewer">
 #poupy-web #pou-age-dialog{box-sizing:border-box;width:min(calc(100vw - 24px),620px);max-width:620px;max-height:calc(100dvh - 20px);margin:auto;padding:clamp(9px,2vw,20px);border:1px solid #f1c4d9;border-radius:22px;background:#fff6fb;color:#633954;box-shadow:0 18px 70px #37142b66;overflow:auto;overscroll-behavior:contain;text-align:left}
@@ -2811,4 +2747,4 @@ for(const event of ['playing','seeked','canplay'])audio.addEventListener(event,(
 for(const event of ['pause','ended','waiting','seeking','emptied','loadstart','error','abort'])audio.addEventListener(event,()=>spin(false));
 audio.addEventListener('timeupdate',()=>spin(playable()));
 spin(playable());
-})();</script><link rel="stylesheet" href="nh-quality.css?v=20261230-3"><script src="nh-quality.js?v=20261231-ux-suite"></script><script src="nh-chat.js?v=20261231-ux-suite"></script><link rel="stylesheet" href="nh-home-preview.css?v=20261231-unified"><script src="nh-home-preview.js?v=20261231-p4"></script><link rel="stylesheet" href="nh-responsive-zoom.css?v=20261231-phone-fix2"><link rel="stylesheet" href="nh-mobile-ux.css?v=20261231-room-depth-fix"><link rel="stylesheet" href="poupy-v4/home.css?v=20261231-room-depth-fix"><script src="nh-mobile-ux.js?v=20261231-room-depth-fix"></script><script src="nh-push.js?v=20261231-android-push"></script><link rel="stylesheet" href="nh-ux.css?v=20261231-ux-suite"><script src="nh-ux.js?v=20261231-ux-suite"></script><link rel="stylesheet" href="nh-screen-share.css?v=20261231-screen-share"><script src="nh-screen-share.js?v=20261231-screen-share"></script><link rel="stylesheet" href="nh-polish.css?v=20261231-interaction-polish"><script src="nh-polish.js?v=20261231-interaction-polish"></script></body></html>
+})();</script><link rel="stylesheet" href="nh-quality.css?v=20261230-3"><script src="nh-quality.js?v=20261231-ux-suite"></script><script src="nh-chat.js?v=20261231-ux-suite"></script><link rel="stylesheet" href="nh-home-preview.css?v=20261231-unified"><script src="nh-home-preview.js?v=20261231-icons-layout"></script><link rel="stylesheet" href="nh-responsive-zoom.css?v=20261231-phone-fix2"><link rel="stylesheet" href="nh-mobile-ux.css?v=20261231-icons-layout"><link rel="stylesheet" href="poupy-v4/home.css?v=20261231-room-depth-fix"><script src="nh-mobile-ux.js?v=20261231-room-depth-fix"></script><script src="nh-push.js?v=20261231-android-push"></script><link rel="stylesheet" href="nh-ux.css?v=20261231-ux-suite"><script src="nh-ux.js?v=20261231-icons-layout"></script><link rel="stylesheet" href="nh-screen-share.css?v=20261231-screen-share"><script src="nh-screen-share.js?v=20261231-screen-share"></script><link rel="stylesheet" href="nh-polish.css?v=20261231-interaction-polish"><script src="nh-polish.js?v=20261231-interaction-polish"></script><link rel="stylesheet" href="nh-section-icons.css?v=20261231-icons-layout"></body></html>
