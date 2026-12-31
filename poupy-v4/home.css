@@ -102,8 +102,54 @@
 #poupy-web.p4-live .p4-zone{position:absolute;top:0;height:100%;background:#a7ce9e}
 #poupy-web.p4-live .p4-needle{position:absolute;top:-5px;height:60px;width:5px;border-radius:5px;background:#66465c}
 @keyframes p4-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025,.985)}}
-@media(min-width:780px){#poupy-web.p4-live .p4{grid-template-columns:minmax(0,1.6fr) minmax(205px,.8fr);align-items:start}#poupy-web.p4-live .p4-head,#poupy-web.p4-live .p4-xp,#poupy-web.p4-live .p4-status,#poupy-web.p4-live .p4-retry{grid-column:1/-1}#poupy-web.p4-live .p4-world{grid-column:1;grid-row:3/6}#poupy-web.p4-live .p4-needs,#poupy-web.p4-live .p4-actions,#poupy-web.p4-live .p4-menu{grid-column:2;grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:779px){#poupy-web.p4-live .p4-needs{grid-template-columns:repeat(2,minmax(0,1fr))}#poupy-web.p4-live .p4-stage{aspect-ratio:1.18;min-height:255px}#poupy-web.p4-live .p4-rooms{grid-template-columns:repeat(3,minmax(0,1fr))}#poupy-web.p4-live .p4-petwrap{width:40%;max-width:190px}#poupy-web.p4-live .p4-actions,#poupy-web.p4-live .p4-menu{grid-template-columns:repeat(2,minmax(0,1fr))}#poupy-web.p4-live .p4-xp{grid-template-columns:minmax(0,1fr) auto}#poupy-web.p4-live .p4-xp progress{grid-row:2;grid-column:1/-1}}
+/* Mobile-first. Respond to the PET's actual layout width, not the window's
+   media-query width: Android desktop-mode can have a 980px viewport but a
+   390px body enlarged via CSS zoom. Desktop columns are opt-in, not default. */
+#mascote-juntos #poupy-web.p4-live{container-type:inline-size;container-name:p4-space}
+#poupy-web.p4-live .p4{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;align-items:stretch;padding:10px;gap:10px}
+#poupy-web.p4-live .p4>:is(.p4-head,.p4-xp,.p4-world,.p4-needs,.p4-actions,.p4-menu,.p4-status,.p4-retry){grid-column:1/-1;grid-row:auto;min-width:0;width:100%;max-width:100%}
+#poupy-web.p4-live .p4-head{flex-wrap:nowrap;gap:8px}
+#poupy-web.p4-live .p4-head>div:first-child{flex:1;min-width:0}
+#poupy-web.p4-live .p4 h2{font-size:clamp(24px,8cqi,34px)}
+#poupy-web.p4-live .p4-wallet{min-width:96px;max-width:46%;padding:8px}
+#poupy-web.p4-live .p4-wallet strong{font-size:24px}
+#poupy-web.p4-live .p4-world{max-width:100%;width:100%;min-width:0;gap:8px;padding:7px}
+#poupy-web.p4-live .p4-rooms{grid-template-columns:repeat(auto-fit,minmax(min(100%,85px),1fr));gap:5px}
+#poupy-web.p4-live .p4-rooms button{font-size:14px;word-break:normal;overflow-wrap:normal;white-space:normal;min-height:44px;padding:6px 4px}
+#poupy-web.p4-live .p4-stage{aspect-ratio:1.18;min-height:215px;max-height:440px}
+#poupy-web.p4-live .p4-petwrap{width:clamp(99px,44%,190px);max-width:48%}
+#poupy-web.p4-live .p4 .p4-object{font-size:clamp(28px,12cqi,58px);width:clamp(48px,19%,100px)}
+#poupy-web.p4-live .p4-extra-outfit{font-size:clamp(18px,6cqi,31px)}
+#poupy-web.p4-live .p4-needs,#poupy-web.p4-live .p4-actions,#poupy-web.p4-live .p4-menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#poupy-web.p4-live .p4-need{padding:9px 7px;gap:5px;grid-template-columns:minmax(0,1fr) auto}
+#poupy-web.p4-live .p4-need-label{white-space:normal;word-break:normal;overflow-wrap:normal}
+#poupy-web.p4-live .p4-actions button,#poupy-web.p4-live .p4-menu button{min-width:0;white-space:normal;word-break:normal;overflow-wrap:normal}
+#poupy-web.p4-live .p4-mood{display:flex;flex-wrap:wrap;gap:3px 8px}
+#poupy-web.p4-live .p4-mood>span{min-width:0;flex:1 1 130px;overflow-wrap:break-word}
+#poupy-web.p4-live .p4-mood button{flex:0 0 auto}
+#poupy-web.p4-live .p4-xp{grid-template-columns:minmax(0,1fr) auto;gap:5px 8px}
+#poupy-web.p4-live .p4-xp progress{grid-row:2;grid-column:1/-1}
+@container p4-space (min-width:740px){
+ html:not(.nh-phone-device):not(.nh-phone-wide):not(.nh-mobile-ux) body:not(.nh-mobile-app) #poupy-web.p4-live .p4{grid-template-columns:minmax(0,1.6fr) minmax(205px,.8fr);align-items:start;padding:clamp(14px,2cqi,22px);gap:12px}
+ html:not(.nh-phone-device):not(.nh-phone-wide):not(.nh-mobile-ux) body:not(.nh-mobile-app) #poupy-web.p4-live .p4-head,html:not(.nh-phone-device):not(.nh-phone-wide):not(.nh-mobile-ux) body:not(.nh-mobile-app) #poupy-web.p4-live .p4-xp{grid-column:1/-1}
+ html:not(.nh-phone-device):not(.nh-phone-wide):not(.nh-mobile-ux) body:not(.nh-mobile-app) #poupy-web.p4-live .p4-world{grid-column:1;grid-row:3/6}
+ html:not(.nh-phone-device):not(.nh-phone-wide):not(.nh-mobile-ux) body:not(.nh-mobile-app) #poupy-web.p4-live :is(.p4-needs,.p4-actions,.p4-menu){grid-column:2}
+ html:not(.nh-phone-device):not(.nh-phone-wide):not(.nh-mobile-ux) body:not(.nh-mobile-app) #poupy-web.p4-live .p4-stage{aspect-ratio:16/10;min-height:240px}
+ html:not(.nh-phone-device):not(.nh-phone-wide):not(.nh-mobile-ux) body:not(.nh-mobile-app) #poupy-web.p4-live .p4-petwrap{width:clamp(115px,30%,230px);max-width:100%}
+ html:not(.nh-phone-device):not(.nh-phone-wide):not(.nh-mobile-ux) body:not(.nh-mobile-app) #poupy-web.p4-live .p4 h2{font-size:clamp(30px,4.5cqi,40px)}
+ html:not(.nh-phone-device):not(.nh-phone-wide):not(.nh-mobile-ux) body:not(.nh-mobile-app) #poupy-web.p4-live .p4-xp{grid-template-columns:auto minmax(45px,1fr) auto;gap:8px}
+ html:not(.nh-phone-device):not(.nh-phone-wide):not(.nh-mobile-ux) body:not(.nh-mobile-app) #poupy-web.p4-live .p4-xp progress{grid-row:auto;grid-column:auto}
+ html:not(.nh-phone-device):not(.nh-phone-wide):not(.nh-mobile-ux) body:not(.nh-mobile-app) #poupy-web.p4-live .p4 .p4-object{font-size:clamp(31px,6cqi,76px);width:clamp(55px,16%,110px)}
+}
+/* Explicit fallback for zoomed phones and WebViews, including modal sizing.
+   Do not alter the site's zoom or other tabs. */
+html:is(.nh-phone-device,.nh-phone-wide,.nh-mobile-ux) #mascote-juntos:has(#poupy-web.p4-live){padding:5px!important;min-width:0!important;max-width:100%!important;overflow:visible!important}
+html:is(.nh-phone-device,.nh-phone-wide,.nh-mobile-ux) #mascote-juntos #poupy-web.p4-live .p4{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:none!important;align-items:stretch!important}
+html:is(.nh-phone-device,.nh-phone-wide,.nh-mobile-ux) #mascote-juntos #poupy-web.p4-live .p4>:is(.p4-head,.p4-xp,.p4-world,.p4-needs,.p4-actions,.p4-menu,.p4-status,.p4-retry){grid-column:1/-1!important;grid-row:auto!important;max-width:100%!important}
+html:is(.nh-phone-device,.nh-phone-wide,.nh-mobile-ux) #poupy-web.p4-live .p4-status{padding-inline:4px 40px;text-align:left}
+html.nh-phone-wide #mascote-juntos #poupy-web.p4-live .p4-dialog{width:min(530px,calc(var(--nh-phone-width,390px) - 20px))!important;max-width:calc(var(--nh-phone-width,390px) - 20px)!important;max-height:calc(var(--nh-phone-height,720px) - 30px)!important;padding:12px!important}
+html.nh-phone-wide #poupy-web.p4-live .p4-minigrid .p4-game-cell{height:clamp(50px,16cqi,78px);font-size:clamp(23px,8cqi,36px)}
+html.nh-phone-wide #poupy-web.p4-live .p4-order{font-size:clamp(22px,8cqi,32px)}
 @media(prefers-reduced-motion:reduce){#poupy-web.p4-live .p4 *,#poupy-web.p4-live .p4 *::before,#poupy-web.p4-live .p4 *::after{animation:none!important;transition:none!important}}
 #poupy-web.p4-live .p4-modal-status{margin-top:10px!important;padding-top:8px;border-top:1px solid #edd6e1;font-size:12px;color:#89536f;overflow-wrap:anywhere}
 #poupy-web.p4-live .p4-stage.p4-editing,#poupy-web.p4-live .p4-stage.p4-editing .p4-object{touch-action:none}
@@ -122,3 +168,17 @@
 #mascote-juntos #poupy-web.p4-live .p4-pet.p4-art-fallback::before{content:"🐾";position:absolute;inset:22%;display:grid;place-items:center;background:#c9e9ac;border:2px solid #7fa46a;border-radius:48%;font-size:42px}
 #mascote-juntos #poupy-web.p4-live .p4-dialog header{position:sticky!important;top:-16px!important;background:#fff8fa!important;z-index:2!important;padding:8px 0!important}
 #mascote-juntos #poupy-web.p4-live .p4-modal-status{position:sticky;bottom:-16px;background:#fff8fa;padding-bottom:8px}
+
+/* Fill the last row rather than leaving a blank room button slot. */
+#poupy-web.p4-live .p4-rooms{grid-template-columns:repeat(2,minmax(0,1fr))}
+#poupy-web.p4-live .p4-rooms button:last-child{grid-column:1/-1}
+@container p4-space (min-width:310px){
+ #poupy-web.p4-live .p4-rooms{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #poupy-web.p4-live .p4-rooms button{grid-column:span 2}
+ #poupy-web.p4-live .p4-rooms button:nth-last-child(-n+2){grid-column:span 3}
+}
+@container p4-space (min-width:740px){
+ html:not(.nh-phone-device):not(.nh-phone-wide):not(.nh-mobile-ux) body:not(.nh-mobile-app) #poupy-web.p4-live .p4-rooms{grid-template-columns:repeat(5,minmax(0,1fr))}
+ html:not(.nh-phone-device):not(.nh-phone-wide):not(.nh-mobile-ux) body:not(.nh-mobile-app) #poupy-web.p4-live .p4-rooms button{grid-column:auto}
+}
+html:is(.nh-phone-device,.nh-phone-wide,.nh-mobile-ux) body[data-interface="vidro"].nh-clean-active #historia-painel #aba-inicio #mascote-juntos:has(#poupy-web.p4-live){padding:0!important;margin:0!important;width:100%!important;max-width:100%!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
