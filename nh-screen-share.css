@@ -1,0 +1,26 @@
+/* Screen sharing controls inside the existing voice/video call. */
+#voz-tela #voz-screen-state{font-size:11px;color:#bcebd1;display:block;margin-top:3px;overflow-wrap:anywhere}
+#voz-tela #voz-screen-state[hidden],#voz-tela #voz-screen-view[hidden],#voz-tela #voz-screen-app-note[hidden]{display:none!important}
+#voz-tela #voz-botoes{gap:clamp(6px,2vw,12px)!important;flex-wrap:nowrap}
+#voz-tela #voz-botoes>button{flex:0 1 54px;min-width:0;max-width:54px;height:clamp(42px,15vw,54px);min-height:42px}
+#voz-tela #voz-botoes>:is(#voz-atender,#voz-recusar){flex:0 1 72px;max-width:72px}
+#voz-tela #voz-botoes>#voz-compartilhar-tela{background:#454545;color:#fff}
+#voz-tela #voz-botoes>#voz-compartilhar-tela[aria-pressed=true]{background:#bcebd1;color:#104730}
+#voz-tela #voz-botoes>#voz-compartilhar-tela:disabled{opacity:.6;cursor:wait}
+#voz-screen-view{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;background:#080808}
+#voz-screen-video{display:block;width:100%;height:100%;object-fit:contain;background:#080808}
+#voz-screen-full{position:absolute;left:8px;bottom:8px;background:#171717cc!important;color:#fff!important;border:1px solid #fff4!important;border-radius:10px!important;font-size:12px!important;min-height:36px;padding:6px 9px!important;box-shadow:none!important}
+#voz-tela.nh-screen-receiving #voz-sem-video{display:none!important}
+#voz-tela.nh-screen-receiving #voz-video-remoto{position:absolute;top:8px;left:8px;width:23%;height:25%;border:1px solid #fff5;border-radius:8px;z-index:4;object-fit:cover;pointer-events:none}
+#voz-tela.nh-screen-receiving #voz-video-local{z-index:4;top:8px;right:8px;width:23%;height:25%;pointer-events:none}
+#voz-tela.nh-screen-receiving #voz-video-remoto:not([data-nh-camera=true]){display:none}
+#voz-screen-app-note{position:absolute;inset:auto 8px 8px;z-index:6;background:#262626f5;color:#fff;border-radius:14px;padding:12px;text-align:center;font-size:12px;line-height:1.35;box-shadow:0 4px 14px #0009}
+#voz-screen-app-note a{display:block;padding:12px;margin-top:8px;text-align:center;background:#bcebd1;color:#16452e!important;border-radius:10px;font-weight:700;text-decoration:none}
+#voz-tela.nh-screen-sending #voz-minimizar{color:#bcebd1}
+#voz-tela.nh-screen-sending #voz-altofalante,#voz-tela.nh-screen-receiving #voz-altofalante{z-index:7}
+#voz-tela[data-minimizada=true] #voz-screen-state{display:block}
+#voz-tela.nh-fullscreen #voz-screen-full,#voz-tela:fullscreen #voz-screen-full{display:none}
+@media(max-width:360px){#voz-tela #voz-botoes{padding-inline:7px!important;gap:6px!important}}
+#voz-tela #voz-compartilhar-tela:not([hidden]){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#voz-tela #voz-compartilhar-tela svg{width:22px;height:22px}
+#voz-tela .nh-screen-button-label{font-size:9px;font-weight:700;line-height:1}

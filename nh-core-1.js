@@ -574,6 +574,7 @@ function vozBotoes(estado){
 function vozParceiro(){const id=Object.keys(chatPerfis).find(id=>id!==usuario?.id);vozEl('voz-nome').textContent=id?chatNomeUsuario(id):'Meu amor ♡';vozEl('voz-avatar').src=encodeURI(id?chatAvatarUsuario(id):'Cinnamoroll.png');}
 function vozCronometro(){if(!vozInicio)return;const t=Math.floor((Date.now()-vozInicio)/1000);vozEl('voz-tempo').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
 function vozLimparMidia(){
+ window.dispatchEvent(new Event('nh-call-cleared'));vozEl('voz-video-remoto').removeAttribute('data-nh-camera');
  ++vozVersao;clearTimeout(vozLimite);vozLimite=null;vozTocar(null);window.nhOcultarLigacao?.();clearInterval(vozRelogio);vozRelogio=null;vozInicio=null;vozAceita=false;vozOfertaEnviada=false;
  if(vozPc){vozPc.onicecandidate=null;vozPc.ontrack=null;vozPc.onconnectionstatechange=null;vozPc.close();vozPc=null;}
  if(vozLocal){vozLocal.getTracks().forEach(t=>t.stop());vozLocal=null;}
@@ -600,7 +601,7 @@ async function vozCriarPeer(){
  peer.ontrack=e=>{
   if(vozPc!==peer)return;vozRemoto=e.streams[0]||vozRemoto||new MediaStream();if(!vozRemoto.getTracks().includes(e.track))vozRemoto.addTrack(e.track);
   const video=vozTipo==='video',media=vozEl(video?'voz-video-remoto':'voz-audio-remoto');media.srcObject=vozRemoto;
-  if(video&&e.track.kind==='video')vozEl('voz-sem-video').hidden=false;
+  if(video&&e.track.kind==='video'){vozEl('voz-sem-video').hidden=false;media.dataset.nhCamera='true';}
   media.onloadeddata=()=>{if(video&&media.videoWidth)vozEl('voz-sem-video').hidden=true;};
   media.play().catch(()=>vozAvisar('Toque em Ativar áudio para ouvir.'));
  };
