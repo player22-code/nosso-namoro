@@ -118,7 +118,13 @@ function boundedPosition(key,x,y){
  const fixture=['bed','bath','table'].includes(key);
  return {x:fixture?clamp(x,key==='table'?43:36,key==='table'?57:64):clamp(x,10,90),y:fixture?clamp(y,key==='table'?75:56,key==='table'?81:76):clamp(y,43,90)};
 }
-function placeAt(n,key){const pos=fixturePosition(key);n.style.left=pos.x+'%';n.style.top=pos.y+'%';return pos}
+/* Saved furniture coordinates stay unchanged. The bedroom and bathroom
+   reserve a foreground walking lane; only the drawing coordinates are offset. */
+const rearFurniture=key=>key==='bed'||key==='bath';
+function scenePosition(key,saved=fixturePosition(key)){return {x:saved.x,y:saved.y-(rearFurniture(key)?12:0)}}
+function savedPosition(key,x,y){return boundedPosition(key,x,y+(rearFurniture(key)?12:0))}
+function floorLane(which){const key=which==='bedroom'?'bed':which==='bathroom'?'bath':null;if(!key)return 55;return fixturePosition(key).x<=50?76:24}
+function placeAt(n,key){const pos=scenePosition(key);n.style.left=pos.x+'%';n.style.top=pos.y+'%';return pos}
 function effect(cls,txt,parent=$('.p4-scene-fx')){const n=e('span',cls,txt);n.setAttribute('aria-hidden','true');parent.append(n);return n}
 function burst(x,y,icons,cls='p4-particle',delay=0){
  for(let i=0;i<icons.length;i++){const n=effect(cls,icons[i]);n.style.left=x+'%';n.style.top=y+'%';n.style.setProperty('--dx',((i-(icons.length-1)/2)*18)+'px');n.style.setProperty('--dy',(-28-(i%3)*12)+'px');n.style.animationDelay=(delay+i*80)+'ms'}
@@ -141,7 +147,7 @@ function animate(kind,value,options,nextState){
 function setRoom(next){
  if(room===next)return;
  if(panel==='game')closePanel();
- placement='';clearActivity();room=next;petX=next==='kitchen'?50:55;lastMove=Date.now();renderRoom();render();drawPet();
+ placement='';clearActivity();room=next;petX=next==='kitchen'?50:floorLane(next);lastMove=Date.now();renderRoom();render();drawPet();
 }
 function renderFood(table){
  const available=Object.keys(food).filter(key=>(Number(state?.inventory?.[key])||0)>0&&(key!=='vitamin'||state?.sick));
@@ -210,12 +216,12 @@ function renderRoom(){
 }
 $('.p4-away button').onclick=()=>setRoom('bedroom');
 stage.addEventListener('click',ev=>{
- if(!placement||Date.now()<ignoreClick)return;const rect=stage.getBoundingClientRect();const x=Math.round((ev.clientX-rect.left)/rect.width*100),y=Math.round((ev.clientY-rect.top)/rect.height*100);if(x<10||x>90||y<43||y>90){say('Escolha uma posição no chão.');return}
- const item=placement;placement='';renderRoom();action('place',item,boundedPosition(item,x,y));
+ if(!placement||Date.now()<ignoreClick)return;const rect=stage.getBoundingClientRect();const x=Math.round((ev.clientX-rect.left)/rect.width*100),y=Math.round((ev.clientY-rect.top)/rect.height*100);if(x<10||x>90||y<(rearFurniture(placement)?32:43)||y>90){say('Escolha uma posição no chão.');return}
+ const item=placement;placement='';renderRoom();action('place',item,savedPosition(item,x,y));
 });
 stage.addEventListener('pointerdown',ev=>{const b=ev.target.closest('.p4-object');if(!placement||b?.dataset.item!==placement)return;dragging={id:ev.pointerId,element:b,sx:ev.clientX,sy:ev.clientY,moved:false}});
-stage.addEventListener('pointermove',ev=>{if(dragging?.id!==ev.pointerId)return;if(!dragging.moved&&Math.hypot(ev.clientX-dragging.sx,ev.clientY-dragging.sy)<7)return;if(!dragging.moved){dragging.moved=true;stage.setPointerCapture(ev.pointerId)}const q=point(ev),pos=boundedPosition(placement,q.x,q.y);dragging.element.style.left=pos.x+'%';dragging.element.style.top=pos.y+'%'});
-stage.addEventListener('pointerup',ev=>{if(dragging?.id!==ev.pointerId)return;const d=dragging;dragging=null;if(!d.moved)return;const item=placement;placement='';ignoreClick=Date.now()+350;action('place',item,boundedPosition(item,Math.round(parseFloat(d.element.style.left)),Math.round(parseFloat(d.element.style.top))));renderRoom()});
+stage.addEventListener('pointermove',ev=>{if(dragging?.id!==ev.pointerId)return;if(!dragging.moved&&Math.hypot(ev.clientX-dragging.sx,ev.clientY-dragging.sy)<7)return;if(!dragging.moved){dragging.moved=true;stage.setPointerCapture(ev.pointerId)}const q=point(ev),pos=scenePosition(placement,savedPosition(placement,q.x,q.y));dragging.element.style.left=pos.x+'%';dragging.element.style.top=pos.y+'%';const front=placement==='bed'?$('.p4-bed-cover'):placement==='bath'?$('.p4-bath-front'):null;if(front){front.style.left=pos.x+'%';front.style.top=pos.y+'%'}});
+stage.addEventListener('pointerup',ev=>{if(dragging?.id!==ev.pointerId)return;const d=dragging;dragging=null;if(!d.moved)return;const item=placement;placement='';ignoreClick=Date.now()+350;action('place',item,savedPosition(item,Math.round(parseFloat(d.element.style.left)),Math.round(parseFloat(d.element.style.top))));renderRoom()});
 stage.addEventListener('pointercancel',()=>{dragging=null;renderRoom()});
 pet.addEventListener('click',ev=>{if(placement||room!=='living'||state?.sleeping)return;ev.stopPropagation();action('pet')});
 for(const [k,v] of Object.entries(rooms)){const b=button(v[1]+' '+v[0],()=>setRoom(k));b.dataset.room=k;$('.p4-rooms').append(b)}
@@ -246,25 +252,30 @@ function render(){
 function drawPet(){
  if(!isVisible()||!state)return;
  const now=Date.now(),wrap=$('.p4-petwrap'),a=activityNow(),elapsed=a?now-a.start:0;
- if(activity&&!a){activity=null;stage.dataset.activity='';$('.p4-scene-fx').replaceChildren();paintKey=''}
+ if(activity&&!a){activity=null;stage.dataset.activity='';$('.p4-scene-fx').replaceChildren();paintKey='';if((room==='bedroom'||room==='bathroom')&&!state.sleeping){petX=floorLane(room);lastMove=now}}
  wrap.hidden=!!state.sleeping&&room!=='bedroom';
  let pose='idle',position='floor';
  const settling=a?.kind==='sleep'&&elapsed<550,waking=a?.kind==='wake'&&elapsed<440;
- if(room==='bedroom'&&((state.sleeping&&!settling)||waking)){position='bed';pose='sleep';petX=fixturePosition('bed').x-8}
- else if(a?.kind==='bath'&&elapsed>480){position='tub';pose=elapsed<2650?'scrub':'pet';petX=fixturePosition('bath').x}
+ if(room==='bedroom'&&((state.sleeping&&!settling)||waking)){position='bed';pose='sleep';petX=scenePosition('bed').x-13}
+ else if(a?.kind==='bath'&&elapsed>480){position='tub';pose=elapsed<2650?'scrub':'pet';petX=scenePosition('bath').x}
  else if(a){
-  if(a.kind==='sleep'||a.kind==='bath'){pose='walk';petX=fixturePosition(a.kind==='sleep'?'bed':'bath').x}
-  else if(a.kind==='wake'){pose='walk';petX=clamp(fixturePosition('bed').x+12,27,73)}
+  if(a.kind==='sleep'||a.kind==='bath'){pose='walk';petX=scenePosition(a.kind==='sleep'?'bed':'bath').x}
+  else if(a.kind==='wake'){pose='walk';petX=floorLane('bedroom')}
   else if(a.kind==='feed'||a.kind==='medicine'){pose=elapsed<350?'idle':elapsed<1950?'eat':'pet'}
   else pose=a.kind==='pet'||a.kind==='finish_game'?'pet':'walk';
  }else if(room==='kitchen'){petX=50;position='table';pose=state.sick?'sad':frame%40===0?'blink':'idle'}
+ else if(room==='bedroom'||room==='bathroom'){
+  const lane=floorLane(room);if(Math.abs(petX-lane)>5)petX=lane;
+  if(!state.sleeping&&!placement&&now-lastMove>7000){petX=lane+(Math.random()-.5)*6;lastMove=now;mood='walk'}
+  pose=state.sick?'sad':now-lastMove<1100&&mood==='walk'?'walk':frame%40===0?'blink':'idle';
+ }
  else{
   if(!state.sleeping&&!placement&&now-lastMove>7000){const target=room==='garden'?'plant':room==='living'&&state.happy<55?'sofa':null;petX=target?clamp(fixturePosition(target).x+8,27,73):30+Math.random()*40;lastMove=now;mood='walk'}
   pose=state.sick||state.hunger<30||state.clean<30?'sad':now-lastMove<1900&&mood==='walk'?'walk':frame%40===0?'blink':'idle';
  }
  if(room==='kitchen')position='table';
  if(position==='bed'||position==='tub'){
-  const pos=fixturePosition(position==='bed'?'bed':'bath');wrap.style.top=(pos.y+(position==='tub'?-9:-1))+'%';
+  const pos=scenePosition(position==='bed'?'bed':'bath');wrap.style.top=(pos.y+(position==='tub'?-9:0))+'%';
  }else wrap.style.removeProperty('top');
  wrap.style.left=petX+'%';wrap.dataset.pose=position;wrap.dataset.motion=pose;wrap.classList.toggle('p4-moving',pose==='walk');
  stage.dataset.relax=position==='bed'?'sleeping':position==='tub'?'bathing':'';

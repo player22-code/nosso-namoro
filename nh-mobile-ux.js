@@ -23,6 +23,11 @@ function visibleSize(){
  root.style.setProperty('--nh-chat-height',Math.max(180,Math.floor((vv?.height||innerHeight)/scale))+'px');
  root.style.setProperty('--nh-chat-top',Math.max(0,(vv?.offsetTop||0)/scale)+'px');
 }
+/* The sticky navigation's actual height changes with zoom, labels and viewport.
+   Give native focus/scroll targets room instead of letting them disappear behind it. */
+const mainNav=by('nh-clean-nav');
+function updateNavInset(){const height=active()&&mainNav&&!mainNav.hidden?Math.ceil(mainNav.offsetHeight):0;root.style.setProperty('--nh-sticky-nav-height',height+'px')}
+if(mainNav&&'ResizeObserver' in window)new ResizeObserver(updateNavInset).observe(mainNav);
 const groups=[];
 function wrap(id,selector,label){
  const node=selector?document.querySelector(selector):by(id);if(!node)return;
@@ -86,7 +91,7 @@ function viewAnimation(phone,key){
 function sync(){
  frame=0;const phone=active(),key=storyKey();
  if(phone!==oldPhone){if(oldPhone===true&&!phone)hideNow();oldPhone=phone;setClass(root,'nh-mobile-ux',phone);groupMode(phone);window.dispatchEvent(new Event('nh-mobile-ux-change'))}
- if(phone)visibleSize();
+ if(phone)visibleSize();updateNavInset();
  if(oldScope&&oldScope!==key){hideNow();setClass(body,'nh-mobile-mode-open',false)}
  oldScope=key;
  if(phone&&!key&&!chat.hidden)hideNow();
