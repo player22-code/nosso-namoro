@@ -1,0 +1,134 @@
+/* Liquid-glass surfaces, adapted from the supplied lighting reference.
+   No bitmap stretching or layout changes: every reflection follows its own box.
+   Media, game scenes, inputs, progress bars and selected action states stay intact. */
+body[data-interface="vidro"] {
+  --nh-glass-fill: rgba(255, 244, 250, .56);
+  --nh-glass-popup: rgba(255, 248, 252, .94);
+  --nh-glass-hover: rgba(255, 236, 246, .86);
+  --nh-glass-rim: rgba(255, 255, 255, .90);
+  --nh-glass-glint: rgba(255, 255, 255, .99);
+  --nh-glass-glow: rgba(255, 255, 255, .57);
+  --nh-glass-reflect: rgba(255, 214, 239, .58);
+  --nh-glass-cool: rgba(233, 222, 255, .64);
+  --nh-glass-inner: rgba(145, 74, 108, .13);
+  --nh-glass-depth: rgba(94, 42, 78, .16);
+  --nh-glass-outline: rgba(151, 88, 122, .20);
+}
+body[data-interface="vidro"].tema-escuro {
+  --nh-glass-fill: rgba(57, 36, 56, .78);
+  --nh-glass-popup: rgba(49, 31, 49, .96);
+  --nh-glass-hover: rgba(82, 49, 74, .88);
+  --nh-glass-rim: rgba(246, 209, 239, .51);
+  --nh-glass-glint: rgba(255, 242, 253, .84);
+  --nh-glass-glow: rgba(242, 178, 226, .16);
+  --nh-glass-reflect: rgba(213, 116, 178, .23);
+  --nh-glass-cool: rgba(170, 152, 237, .25);
+  --nh-glass-inner: rgba(10, 5, 20, .27);
+  --nh-glass-depth: rgba(10, 5, 20, .41);
+  --nh-glass-outline: rgba(212, 151, 200, .17);
+}
+/* The pet has its own light illustration palette in both site themes. */
+body[data-interface="vidro"] :is(#poupy-web.p4-live, #pou-age-dialog, #nh-tree-dialog, #modal-limite-fotos > div) {
+  --nh-glass-fill: rgba(255, 247, 250, .66);
+  --nh-glass-popup: rgba(255, 248, 252, .96);
+  --nh-glass-hover: rgba(255, 236, 246, .86);
+  --nh-glass-rim: rgba(255, 255, 255, .94);
+  --nh-glass-glint: #fff;
+  --nh-glass-glow: rgba(255, 255, 255, .58);
+  --nh-glass-reflect: rgba(255, 214, 239, .55);
+  --nh-glass-cool: rgba(233, 222, 255, .58);
+  --nh-glass-inner: rgba(145, 74, 108, .12);
+  --nh-glass-depth: rgba(94, 42, 78, .13);
+  --nh-glass-outline: rgba(151, 88, 122, .18);
+}
+
+/* Surface treatments: section panels, home cards, timeline, gallery, planner,
+   lists, account, letters, games' menus, and dialog surfaces. */
+html body[data-interface="vidro"] :is(
+  #login-painel, #modo-seletor, #secao-historias, #conteudo-configuracoes,
+  #mascote-premios-caixa, #janela-musicas, #janela-chat, #nh-clean-modal,
+  #modal-limite-fotos > div, #pou-age-dialog, #nh-tree-dialog, .nh-clean-card, .nh-clean-memory,
+  .nh-quality-dialog, .nh-ux-dialog, .nh-ux-plan-card, .nh-ux-invite-card,
+  .nh-plan-item, .nh-quality-plan-shortcut, .cartao-plano, .item-foto,
+  .quiz-item, .quiz-pergunta, .mascote-medidor, .pou-progress-panel,
+  .pou-accessories-panel, .nh-clean-extra button, .nh-clean-totals>div,
+  #mascote-moedas, #memorias-legenda, .aviso-moedas-jogo,
+  #nh-atalhos-inicio button, #nh-clean-more .nh-clean-menu,
+  #nh-home-preview .nh-hp-card, .nh-ux-search-dialog .nh-ux-result,
+  #conteudo-configuracoes section, #planos-casal .cartao-plano,
+  #conteudo-privado .item, #contador .tempo, .nh-memory-date-form, #janela-musicas .faixa-musica:not(.ativa)
+),
+html body[data-interface="vidro"] #conteudo-privado #historia-painel>.aba-painel>section,
+html body[data-interface="vidro"] #aba-jogos :is(#quiz-amor,#compat-casal),
+html body[data-interface="vidro"].nh-clean-active #nh-home-preview .nh-hp-card,
+html body[data-interface="vidro"].nh-clean-active #nh-clean-more .nh-clean-menu,
+html body[data-interface="vidro"] #mascote-juntos #poupy-web.p4-live :is(.p4,.p4-world,.p4-wallet,.p4-need,.p4-row,.p4-dialog),
+html body[data-interface="vidro"] #mascote-juntos #poupy-web.p4-live :is(.p4-actions,.p4-menu) > button:not(.p4-primary):not([aria-pressed=true]) {
+  /* Two bright specular points plus soft reflected color, reproduced as
+     scalable radial gradients; edge highlights sit under the actual content. */
+  background-color: var(--nh-liquid-fill, var(--nh-glass-fill)) !important;
+  background-image:
+    radial-gradient(ellipse 45% 9% at 25% 0%, var(--nh-glass-glint), transparent 100%),
+    radial-gradient(ellipse 31% 8% at 74% 100%, var(--nh-glass-cool), transparent 100%),
+    radial-gradient(ellipse 7% 54% at 100% 24%, var(--nh-glass-glow), transparent 100%),
+    radial-gradient(ellipse 14% 64% at 0% 68%, var(--nh-glass-reflect), transparent 100%),
+    linear-gradient(152deg, var(--nh-glass-glow) 0%, transparent 28%, transparent 70%, var(--nh-glass-reflect) 100%) !important;
+  background-clip: padding-box !important;
+  border-color: var(--nh-glass-rim) !important;
+  box-shadow:
+    inset 0 1.5px 2px var(--nh-glass-glint),
+    inset 1px 0 4px var(--nh-glass-glow),
+    inset -1px -1.5px 4px var(--nh-glass-cool),
+    inset 0 0 13px var(--nh-glass-inner),
+    0 0 0 1px var(--nh-glass-outline),
+    0 5px 15px var(--nh-glass-depth) !important;
+}
+/* Important shorthands from the existing small-screen and dark theme rules. */
+html.nh-mobile-ux body[data-interface="vidro"].nh-clean-active #nh-clean-more .nh-clean-menu,
+html.nh-mobile-ux body[data-interface="vidro"].nh-clean-active #nh-home-preview .nh-hp-card,
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #nh-home-preview .nh-hp-card {
+  background-color: var(--nh-liquid-fill, var(--nh-glass-fill)) !important;
+  background-image:
+    radial-gradient(ellipse 45% 9% at 25% 0%, var(--nh-glass-glint), transparent 100%),
+    radial-gradient(ellipse 31% 8% at 74% 100%, var(--nh-glass-cool), transparent 100%),
+    radial-gradient(ellipse 7% 54% at 100% 24%, var(--nh-glass-glow), transparent 100%),
+    radial-gradient(ellipse 14% 64% at 0% 68%, var(--nh-glass-reflect), transparent 100%),
+    linear-gradient(152deg, var(--nh-glass-glow), transparent 28% 70%, var(--nh-glass-reflect)) !important;
+  border-color: var(--nh-glass-rim) !important;
+  box-shadow: inset 0 1.5px 2px var(--nh-glass-glint), inset 1px 0 4px var(--nh-glass-glow),
+    inset -1px -1.5px 4px var(--nh-glass-cool), inset 0 0 13px var(--nh-glass-inner),
+    0 0 0 1px var(--nh-glass-outline), 0 5px 15px var(--nh-glass-depth) !important;
+}
+/* Higher opacity keeps text readable above a busy background in open dialogs. */
+html body[data-interface="vidro"] :is(
+  #login-painel, #conteudo-configuracoes, #mascote-premios-caixa,
+  #janela-musicas, #janela-chat, #nh-clean-modal, #modal-limite-fotos > div, #nh-tree-dialog,
+  #pou-age-dialog, .nh-quality-dialog, .nh-ux-dialog, .nh-clean-menu,
+  .p4-dialog
+) { --nh-liquid-fill: var(--nh-glass-popup); }
+html body[data-interface="vidro"] .nh-ux-dialog .nh-ux-result,
+html body[data-interface="vidro"] :is(.nh-plan-item,.nh-ux-plan-card,.nh-ux-invite-card,.p4-row) {
+  --nh-liquid-fill: var(--nh-glass-fill);
+}
+html body[data-interface="vidro"] .nh-ux-result:is(:hover,:focus-visible),
+html body[data-interface="vidro"] #nh-home-preview .nh-hp-card:hover { --nh-liquid-fill: var(--nh-glass-hover); }
+/* Refraction on standalone home cards only. Existing dialog and game stacking
+   contexts are preserved; no extra pseudo-elements intercept touch or clicks. */
+html body[data-interface="vidro"].nh-clean-active #nh-home-preview .nh-hp-card,
+html body[data-interface="vidro"].nh-clean-active .nh-clean-card:not(.nh-clean-timeline) {
+  -webkit-backdrop-filter: blur(7px) saturate(115%);
+  backdrop-filter: blur(7px) saturate(115%);
+}
+/* Photo and game scene frames receive the reflective rim without tinting art. */
+html body[data-interface="vidro"] :is(.nh-clean-feature,#mascote-cenario,#nh-tree-scene,#poupy-web.p4-live .p4-stage,.nh-hp-cinema-screen,.nh-cassinos-grade>button) {
+  border-color: var(--nh-glass-rim) !important;
+  box-shadow: inset 0 1px 3px var(--nh-glass-glint),
+    inset 0 -1px 3px var(--nh-glass-cool), 0 0 0 1px var(--nh-glass-outline),
+    0 5px 15px var(--nh-glass-depth) !important;
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  body[data-interface="vidro"] { --nh-glass-fill: #fff7fb; --nh-glass-popup: #fff7fb; --nh-glass-hover: #f9e6f0; }
+  body[data-interface="vidro"].tema-escuro { --nh-glass-fill: #3a293d; --nh-glass-popup: #3a293d; --nh-glass-hover: #52354b; }
+  html body[data-interface="vidro"] #nh-home-preview .nh-hp-card,
+  html body[data-interface="vidro"] .nh-clean-card { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
