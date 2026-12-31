@@ -163,3 +163,90 @@
  #chat-texto-enviar,#chat-mensagens{font-size:18px!important}
  #nh-clean-modal p,.nh-quality-dialog p{font-size:18px}
 }
+
+/* Step 3: a calmer phone dashboard with exactly two information columns,
+   larger cards and less wasted screen space. Large views stay full width. */
+@media(max-width:600px){
+ body{font-size:21px;line-height:1.55}
+ body[data-interface="vidro"].nh-clean-active:has(#historia-painel:not([hidden])):has(#login-painel[hidden]) #conteudo-privado{
+  width:100%!important;max-width:100%!important;margin:0 auto!important;padding:15px max(5px,env(safe-area-inset-right,0px)) calc(42px + env(safe-area-inset-bottom,0px)) max(5px,env(safe-area-inset-left,0px))!important
+ }
+ #nh-clean-nav nav button{font-size:20px!important;min-height:58px;padding:12px 16px!important}
+ #nh-clean-nav nav button svg{width:26px;height:26px}
+ #nh-clean-nav .nh-clean-menu button{font-size:20px!important;min-height:56px}
+ body[data-interface="vidro"].nh-clean-active #nh-work-tabs button{font-size:20px!important;min-height:59px;padding:13px 19px!important}
+ #nh-clean-dashboard,.nh-clean-hero{gap:22px}
+ .nh-clean-hero{grid-template-columns:minmax(0,1fr)}
+ .nh-clean-welcome{padding:21px 13px}
+ .nh-clean-welcome>span{font-size:15px}
+ .nh-clean-welcome h1{font-size:clamp(50px,13.8vw,65px)!important}
+ .nh-clean-welcome p{font-size:21px;line-height:1.55}
+ .nh-clean-welcome small{font-size:18px}
+ #nh-clean-dashboard h2{font-size:clamp(26px,7vw,33px)!important}
+ .nh-clean-time,.nh-clean-timeline{padding:23px 19px}
+ .nh-clean-feature{aspect-ratio:1;min-height:310px}
+ .nh-clean-feature-open strong{font-size:30px}
+ .nh-clean-feature-open span{font-size:19px}
+ #nh-clean-duration{font-size:clamp(32px,8.2vw,42px)}
+ #nh-clean-since{font-size:19px}
+ .nh-clean-totals{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .nh-clean-totals>div{padding:17px 8px}
+ .nh-clean-totals b{font-size:26px}
+ .nh-clean-totals small{font-size:17px}
+ .nh-clean-textbtn{min-height:56px;font-size:19px!important}
+ .nh-clean-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .nh-clean-shortcut{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;min-width:0;min-height:230px;padding:16px 12px;gap:12px}
+ .nh-clean-shortcut .nh-clean-art{width:100%;max-width:120px;align-self:center}
+ .nh-clean-shortcut>div:last-child{min-width:0;width:100%}
+ #nh-clean-dashboard .nh-clean-shortcut h2{font-size:clamp(20px,5.3vw,24px)!important;overflow-wrap:anywhere;line-height:1.15}
+ .nh-clean-shortcut h2 svg{display:none}
+ .nh-clean-shortcut p{font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+ .nh-clean-shortcut .nh-clean-pill{width:100%;font-size:16px!important;min-height:54px;padding:10px 8px!important;overflow-wrap:anywhere}
+ .nh-clean-timeline p{font-size:19px}
+ .nh-clean-timeline .nh-clean-pill{font-size:18px!important;min-height:56px}
+ .nh-clean-memory strong{font-size:24px}
+ .nh-clean-memory span,.nh-clean-memory small{font-size:18px}
+ .nh-quality-plan-shortcut,.nh-clean-extra button{min-height:60px;font-size:20px!important}
+ #nh-home-preview .nh-hp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #nh-home-preview .nh-hp-card{min-width:0!important;min-height:235px!important;padding:16px 11px!important;gap:13px!important}
+ #nh-home-preview :is(.nh-hp-photo,.nh-hp-plan,.nh-hp-game,.nh-hp-tree){grid-column:auto;min-height:235px!important}
+ #nh-home-preview .nh-hp-cardhead{gap:5px;align-items:flex-start}
+ #nh-home-preview .nh-hp-icon{width:30px;height:30px;font-size:20px}
+ #nh-home-preview .nh-hp-label{font-size:clamp(17px,4.7vw,20px)!important;line-height:1.18;overflow-wrap:anywhere}
+ #nh-home-preview .nh-hp-arrow{font-size:20px!important}
+ #nh-home-preview .nh-hp-card strong{font-size:18px!important;line-height:1.25}
+ #nh-home-preview .nh-hp-card small,#nh-home-preview .nh-hp-game-chip{font-size:15px!important}
+ #nh-home-preview .nh-hp-meter{grid-template-columns:minmax(0,1fr);gap:4px}
+ #nh-home-preview .nh-hp-track{height:10px}
+ #nh-home-preview .nh-hp-bubble{padding:12px 9px}
+ #nh-home-preview .nh-hp-plan-body{grid-template-columns:minmax(0,1fr);gap:9px}
+ #nh-home-preview .nh-hp-date{width:65px;min-height:66px}
+ #nh-home-preview .nh-hp-date strong{font-size:30px!important}
+ #nh-home-preview .nh-hp-date small{font-size:12px!important}
+ #nh-home-preview .nh-hp-cinema-screen strong{font-size:16px!important}
+ #nh-home-preview .nh-hp-letter-body strong{font-size:18px!important}
+ #nh-home-preview .nh-hp-photo-caption strong{font-size:18px!important}
+ #nh-home-preview .nh-hp-photos{gap:4px}
+ #nh-home-preview .nh-hp-heading p{font-size:19px!important}
+ body[data-interface="vidro"] :is(#conteudo-privado,#janela-configuracoes,#janela-chat,#janela-musicas,.nh-quality-dialog) :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,select){font-size:20px!important}
+ body[data-interface="vidro"] :is(#conteudo-privado,#janela-configuracoes,.nh-quality-dialog) :is(.primary,.secondary,.nh-plan-form button){font-size:20px!important;min-height:58px;white-space:normal}
+ body[data-interface="vidro"] :is(#conteudo-privado,#janela-configuracoes) :is(label,.muted,.mensagem){font-size:20px;line-height:1.5}
+ body[data-interface="vidro"].nh-clean-active #poupy-web>.pou-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ body[data-interface="vidro"].nh-clean-active #poupy-web>.pou-stats>div{font-size:16px;padding:11px 7px}
+ body[data-interface="vidro"].nh-clean-active #poupy-web>.pou-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ body[data-interface="vidro"].nh-clean-active #poupy-web>.pou-controls button{font-size:16px!important;min-height:50px;padding:10px 7px!important}
+ body[data-interface="vidro"].nh-clean-active #poupy-web>.pou-top h2{font-size:23px!important}
+ body[data-interface="vidro"].nh-clean-active #poupy-web>.pou-message{font-size:16px}
+ .nh-chat-tools button,.nh-chat-actions button{min-height:52px!important;font-size:18px!important}
+ #chat-texto-enviar,#chat-mensagens{font-size:20px!important}
+ #nh-clean-modal p,.nh-quality-dialog p{font-size:20px}
+}
+@media(max-width:350px){
+ #nh-clean-dashboard .nh-clean-shortcut h2{font-size:19px!important}
+ .nh-clean-shortcut p{font-size:15px}
+ .nh-clean-shortcut{padding:14px 9px}
+ #nh-home-preview .nh-hp-card{padding:14px 9px!important}
+ #nh-home-preview .nh-hp-icon{width:24px;height:24px;font-size:17px}
+ #nh-home-preview .nh-hp-label{font-size:16px!important}
+ #nh-home-preview .nh-hp-card small{font-size:14px!important}
+}
