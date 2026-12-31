@@ -1,0 +1,44 @@
+name: Compilar APK Nossa História
+on:
+  push:
+    paths:
+      - "android/**"
+      - ".github/workflows/android-apk.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Preparar SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Compilar APK
+        working-directory: android
+        run: gradle --no-daemon :app:assembleDebug
+      - name: Verificar assinatura e gerar comprovante
+        shell: bash
+        run: |
+          mkdir -p apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk apk/Nossa-Historia.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs apk/Nossa-Historia.apk | tee apk/assinatura.txt
+          FINGERPRINT=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' apk/assinatura.txt | head -1 | tr '[:lower:]' '[:upper:]' | sed 's/../&:/g;s/:$//')
+          test -n "$FINGERPRINT"
+          printf '[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"com.player22code.nossahistoria","sha256_cert_fingerprints":["%s"]}}]\n' "$FINGERPRINT" > apk/assetlinks.json
+          echo "### APK assinado" >> "$GITHUB_STEP_SUMMARY"
+          echo "`$FINGERPRINT`" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nossa-Historia-Android
+          path: apk/
+          retention-days: 90
+          if-no-files-found: error

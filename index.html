@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="nh-release" content="20261231-mobile-polish"><script id="nh-phone-viewport">/* Detect physical phones even when an embedded browser requests the desktop viewport. */
+<meta name="nh-release" content="20261231-android-push"><script id="nh-phone-viewport">/* Detect physical phones even when an embedded browser requests the desktop viewport. */
 (()=>{'use strict';
  const root=document.documentElement,meta=document.querySelector('meta[name="viewport"]');
  if(!meta)return;
@@ -1203,7 +1203,7 @@ body[data-interface="vidro"] section,body[data-interface="vidro"] .aba-btn{trans
  <button id="voz-altofalante" type="button">Ativar áudio</button><audio id="voz-audio-remoto" autoplay playsinline></audio>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="nh-core-1.js?v=20261231-mobile-polish"></script>
+<script src="nh-core-1.js?v=20261231-android-push"></script>
 <!-- BLOQUEIO DE JOGOS EM ANDAMENTO -->
 <script>
 (function () {
@@ -2811,4 +2811,4 @@ for(const event of ['playing','seeked','canplay'])audio.addEventListener(event,(
 for(const event of ['pause','ended','waiting','seeking','emptied','loadstart','error','abort'])audio.addEventListener(event,()=>spin(false));
 audio.addEventListener('timeupdate',()=>spin(playable()));
 spin(playable());
-})();</script><link rel="stylesheet" href="nh-quality.css?v=20261230-3"><script src="nh-quality.js?v=20261230"></script><script src="nh-chat.js?v=20261230-2"></script><link rel="stylesheet" href="nh-home-preview.css?v=20261231-unified"><script src="nh-home-preview.js?v=20261231-unified"></script><link rel="stylesheet" href="nh-responsive-zoom.css?v=20261231-phone-fix2"><link rel="stylesheet" href="nh-mobile-ux.css?v=20261231-mobile-polish"><script src="nh-mobile-ux.js?v=20261231-mobile-polish"></script></body></html>
+})();</script><link rel="stylesheet" href="nh-quality.css?v=20261230-3"><script src="nh-quality.js?v=20261230"></script><script src="nh-chat.js?v=20261230-2"></script><link rel="stylesheet" href="nh-home-preview.css?v=20261231-unified"><script src="nh-home-preview.js?v=20261231-unified"></script><link rel="stylesheet" href="nh-responsive-zoom.css?v=20261231-phone-fix2"><link rel="stylesheet" href="nh-mobile-ux.css?v=20261231-mobile-polish"><script src="nh-mobile-ux.js?v=20261231-mobile-polish"></script><script src="nh-push.js?v=20261231-android-push"></script></body></html>

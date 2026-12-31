@@ -1,0 +1,7 @@
+<resources>
+ <string name="app_name">Nossa História</string>
+ <string name="provider_authority">com.player22code.nossahistoria.fileprovider</string>
+ <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://player22-code.github.io\"}}]</string>
+ <color name="app_pink">#a93e75</color>
+ <color name="app_background">#fff9fc</color>
+</resources>
