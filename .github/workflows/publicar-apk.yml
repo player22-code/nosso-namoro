@@ -1,0 +1,33 @@
+name: Publicar APK assinado
+on:
+  push:
+    paths:
+      - ".github/workflows/publicar-apk.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nossa-Historia-Android
+          run-id: 52976437623
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          path: apk
+      - name: Publicar arquivo APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          test -s apk/Nossa-Historia.apk
+          test -s apk/assetlinks.json
+          if gh release view android-v1.0.0 --repo "$GH_REPO" >/dev/null 2>&1; then
+            gh release upload android-v1.0.0 apk/Nossa-Historia.apk apk/assetlinks.json apk/assinatura.txt --clobber --repo "$GH_REPO"
+          else
+            gh release create android-v1.0.0 apk/Nossa-Historia.apk apk/assetlinks.json apk/assinatura.txt --target "08b5100cdb1d49c95bebf04f660672e2dfb53098" --title "Nossa História Android 1.0.0" --notes "Versão inicial Android (APK de teste assinado). Usa o mesmo site e as contas existentes; notificações Web Push mediante permissão. Requer Chrome atualizado." --repo "$GH_REPO"
+          fi
