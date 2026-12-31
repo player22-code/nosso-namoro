@@ -250,3 +250,278 @@
  #nh-home-preview .nh-hp-label{font-size:16px!important}
  #nh-home-preview .nh-hp-card small{font-size:14px!important}
 }
+
+/* Keep preview labels readable and the account card within mobile width. */
+@media(max-width:600px){
+ body[data-interface="vidro"].nh-clean-active #nh-clean-dashboard #nh-home-preview:not([hidden]){background:transparent!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;margin:0!important;padding:0!important}
+ body[data-interface="vidro"].nh-clean-active #nh-home-preview .nh-hp-heading h2{color:var(--clean-ink)!important}
+ body[data-interface="vidro"].nh-clean-active #nh-home-preview .nh-hp-heading p{color:var(--clean-muted)!important}
+ body[data-interface="vidro"] #modo-seletor{width:100%!important;max-width:100%!important}
+}
+
+/* Fallback when an Android in-app/desktop-mode browser ignores its viewport
+   meta tag: body is laid out at phone width and enlarged to the real viewport.
+   The original desktop implementation is not changed on non-phone devices. */
+html.nh-phone-wide body{zoom:var(--nh-phone-scale,1);width:var(--nh-phone-width)!important;max-width:var(--nh-phone-width)!important;margin:0!important;min-height:var(--nh-phone-height);overflow-x:clip;box-sizing:border-box}
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #nh-clean-nav{display:flex!important;flex-wrap:wrap;gap:6px!important;position:sticky!important;top:0!important;width:100%;max-width:100%;min-width:0}
+html.nh-phone-wide #nh-clean-nav .nh-clean-brand{border-right:0!important;max-width:calc(var(--nh-phone-width) - 100px)}
+html.nh-phone-wide #nh-clean-nav nav{order:3;width:100%;flex:1 1 100%;min-width:0;justify-content:flex-start;overflow-x:auto;overflow-y:hidden}
+html.nh-phone-wide #nh-clean-nav nav button{flex:0 0 auto}
+html.nh-phone-wide #nh-clean-more{margin-left:auto}
+html.nh-phone-wide #nh-clean-nav .nh-clean-menu{max-width:calc(var(--nh-phone-width) - 20px)}
+html.nh-phone-wide #nh-clean-dashboard{grid-template-columns:minmax(0,1fr)}
+html.nh-phone-wide .nh-clean-hero{grid-template-columns:minmax(0,1fr)}
+html.nh-phone-wide .nh-clean-welcome{grid-column:auto}
+html.nh-phone-wide .nh-clean-welcome h1 br{display:none}
+html.nh-phone-wide .nh-clean-welcome h1 i{position:static}
+html.nh-phone-wide .nh-clean-welcome p{max-width:none}
+html.nh-phone-wide .nh-clean-timeline-head{align-items:flex-start;flex-direction:column}
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #nh-work-tabs{width:100%;max-width:100%;min-width:0}
+html.nh-phone-wide body[data-interface="vidro"]:not(.nh-clean-active):has(#historia-painel:not([hidden])):has(#login-painel[hidden]) #conteudo-privado{width:100%!important;max-width:100%!important;margin:0 auto!important;padding:14px 6px 100px!important}
+html.nh-phone-wide body[data-interface="vidro"]:not(.nh-clean-active) #abas-nav,html.nh-phone-wide body[data-interface="vidro"]:not(.nh-clean-active) #abas-nav.fixa{position:fixed!important;inset:auto 6px 8px 6px!important;width:auto!important;height:auto!important;max-height:none!important;transform:none!important;flex-direction:row!important;justify-content:space-around!important;align-items:stretch!important;gap:3px!important;padding:6px!important;border-radius:22px!important}
+html.nh-phone-wide body[data-interface="vidro"]:not(.nh-clean-active) #abas-nav .aba-btn{min-width:0;flex:1 1 0!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;padding:6px 3px!important;gap:4px!important}
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #mascote-juntos #poupy-web{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"title" "level" "progress" "stats" "game" "controls" "accessories" "message" "credit"!important;max-width:100%!important}
+html.nh-phone-wide body[data-interface="vidro"] #login-painel{width:calc(var(--nh-phone-width) - 30px)!important;max-width:100%!important}
+html.nh-phone-wide #conteudo-configuracoes{max-height:calc(var(--nh-phone-height) - 28px);max-width:100%}
+html.nh-phone-wide #nh-clean-modal,html.nh-phone-wide .nh-quality-dialog{width:calc(var(--nh-phone-width) - 24px)!important;max-height:calc(var(--nh-phone-height) - 30px)!important}
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #janela-musicas:not([hidden]){width:calc(var(--nh-phone-width) - 16px)!important;right:8px!important;bottom:8px!important;max-height:calc(var(--nh-phone-height) - 40px)!important}
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #nh-work-chat #janela-chat:not([hidden]){width:100%!important;min-width:0!important}
+
+/* Replicate small-screen responsive rules in wide-layout fallback. */
+html.nh-phone-wide{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html.nh-phone-wide body{font-size:17px;line-height:1.5;overscroll-behavior-y:auto}
+html.nh-phone-wide body[data-interface="vidro"] #conteudo-privado{width:100%!important;max-width:100%!important;margin-inline:auto!important;padding-inline:max(8px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-right,0px))!important}
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #conteudo-privado{padding-top:12px!important;padding-bottom:calc(38px + env(safe-area-inset-bottom,0px))!important}
+html.nh-phone-wide body[data-interface="vidro"] #historia-painel,html.nh-phone-wide body[data-interface="vidro"] #historia-painel>.aba-painel{min-width:0;max-width:100%}
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #nh-clean-nav{padding:9px max(10px,env(safe-area-inset-right,0px)) 7px max(10px,env(safe-area-inset-left,0px))!important;gap:6px!important}
+html.nh-phone-wide #nh-clean-nav .nh-clean-brand{font-size:clamp(23px,calc(var(--nh-phone-width) * 0.055999999999999994),28px)!important;gap:7px;padding-inline-end:4px!important;min-width:0}
+html.nh-phone-wide #nh-clean-nav .nh-clean-brand svg{width:45px;height:41px}
+html.nh-phone-wide #nh-clean-nav nav{gap:6px;padding:2px 0;scrollbar-width:thin;scrollbar-color:var(--clean-accent) transparent}
+html.nh-phone-wide #nh-clean-nav nav button{font-size:16px!important;min-height:48px;padding:9px 12px!important;gap:7px}
+html.nh-phone-wide #nh-clean-nav nav button svg{width:23px;height:23px;flex:none}
+html.nh-phone-wide #nh-clean-more summary{min-height:48px;gap:4px}
+html.nh-phone-wide #nh-clean-more summary>svg{width:24px;height:24px}
+html.nh-phone-wide #nh-clean-avatar{width:44px;height:44px}
+html.nh-phone-wide .nh-clean-menu{width:min(290px,calc(calc(var(--nh-phone-width) * 1) - 22px));top:calc(100% + 6px);max-height:calc(var(--nh-phone-height) * 0.65);z-index:5}
+html.nh-phone-wide #nh-clean-nav .nh-clean-menu button{font-size:16px!important;min-height:46px;padding:12px 10px}
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #nh-work-tabs{margin:0 0 12px!important;padding:5px 4px 0!important;gap:4px;scrollbar-width:thin;scrollbar-color:var(--clean-accent) transparent}
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #nh-work-tabs button{font-size:16px!important;min-height:48px;padding:10px 15px!important}
+html.nh-phone-wide #nh-work-tabs button>span:first-child{font-size:22px}
+html.nh-phone-wide #nh-clean-dashboard{gap:16px}
+html.nh-phone-wide .nh-clean-hero{gap:14px}
+html.nh-phone-wide .nh-clean-welcome{padding:10px 8px 12px}
+html.nh-phone-wide .nh-clean-welcome>span{font-size:13px}
+html.nh-phone-wide .nh-clean-welcome h1{font-size:clamp(43px,calc(var(--nh-phone-width) * 0.1),58px)!important;line-height:1.05;letter-spacing:-1.5px}
+html.nh-phone-wide .nh-clean-welcome h1 i{font-size:50px}
+html.nh-phone-wide .nh-clean-welcome p{font-size:17px;line-height:1.6}
+html.nh-phone-wide .nh-clean-welcome small{font-size:15px}
+html.nh-phone-wide #nh-clean-dashboard h2{font-size:clamp(22px,calc(var(--nh-phone-width) * 0.054000000000000006),28px)!important}
+html.nh-phone-wide .nh-clean-card,html.nh-phone-wide .nh-clean-time{padding:18px 14px}
+html.nh-phone-wide .nh-clean-feature{min-height:250px;border-radius:24px}
+html.nh-phone-wide .nh-clean-feature-badge{font-size:13px}
+html.nh-phone-wide #nh-clean-favorite{min-width:46px;min-height:46px}
+html.nh-phone-wide .nh-clean-feature-open{padding:10px 8px!important}
+html.nh-phone-wide .nh-clean-feature-open strong{font-size:clamp(24px,calc(var(--nh-phone-width) * 0.057),30px)}
+html.nh-phone-wide .nh-clean-feature-open span{font-size:15px}
+html.nh-phone-wide #nh-clean-duration{font-size:clamp(26px,calc(var(--nh-phone-width) * 0.067),35px)}
+html.nh-phone-wide #nh-clean-since{font-size:15px}
+html.nh-phone-wide .nh-clean-totals>div{padding:10px 3px}
+html.nh-phone-wide .nh-clean-totals b{font-size:18px}
+html.nh-phone-wide .nh-clean-totals small{font-size:12px}
+html.nh-phone-wide .nh-clean-textbtn{min-height:44px;font-size:15px!important}
+html.nh-phone-wide .nh-clean-shortcut p,html.nh-phone-wide .nh-clean-timeline p{font-size:16px;line-height:1.45}
+html.nh-phone-wide .nh-clean-shortcut{padding:15px;gap:14px}
+html.nh-phone-wide .nh-clean-pill{font-size:15px!important;min-height:46px;padding:11px 15px!important}
+html.nh-phone-wide .nh-clean-timeline-body{grid-template-columns:36px minmax(0,1fr) 36px;gap:6px}
+html.nh-phone-wide .nh-clean-timeline-body>button{width:36px;height:46px;min-height:46px}
+html.nh-phone-wide .nh-clean-memory strong{font-size:19px}
+html.nh-phone-wide .nh-clean-memory span,html.nh-phone-wide .nh-clean-memory small{font-size:14px}
+html.nh-phone-wide .nh-clean-extra button,html.nh-phone-wide .nh-quality-plan-shortcut{min-height:50px;font-size:16px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-heading h2{font-size:27px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-heading p{font-size:16px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-card{min-height:180px!important;padding:14px 12px!important}
+html.nh-phone-wide #nh-home-preview :is(.nh-hp-photo,.nh-hp-plan){min-height:0!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-label,html.nh-phone-wide #nh-home-preview .nh-hp-card strong{font-size:17px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-card small{font-size:14px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-meter{grid-template-columns:50px minmax(0,1fr)}
+html.nh-phone-wide #nh-home-preview .nh-hp-date small{font-size:11px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-date strong{font-size:30px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-cinema-screen strong{font-size:15px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-game-chip{font-size:13px}
+html.nh-phone-wide body[data-interface="vidro"] #historia-painel>.aba-painel>section{padding:19px 13px}
+html.nh-phone-wide body[data-interface="vidro"] #historia-painel h2{font-size:clamp(23px,calc(var(--nh-phone-width) * 0.055),30px)}
+html.nh-phone-wide body[data-interface="vidro"] :is(#conteudo-privado,#janela-configuracoes,#janela-chat,#janela-musicas,.nh-quality-dialog) :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,select){font-size:16px!important;max-width:100%;min-width:0}
+html.nh-phone-wide body[data-interface="vidro"] :is(#conteudo-privado,#janela-configuracoes,.nh-quality-dialog) :is(.primary,.secondary,.nh-plan-form button){font-size:16px!important;min-height:46px}
+html.nh-phone-wide body[data-interface="vidro"] :is(#conteudo-privado,#janela-configuracoes) :is(label,.muted,.mensagem){font-size:16px;line-height:1.5}
+html.nh-phone-wide body[data-interface="vidro"]:not(.nh-clean-active) #abas-nav .aba-rotulo{font-size:13px!important;letter-spacing:0}
+html.nh-phone-wide body[data-interface="vidro"]:not(.nh-clean-active) #abas-nav .aba-btn{min-height:56px!important}
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #nh-work-chat #janela-chat:not([hidden]){height:max(460px,calc(calc(var(--nh-phone-height) * 1) - var(--nh-work-nav-height,112px) - 90px))!important;max-height:initial!important}
+html.nh-phone-wide .nh-chat-tools button,html.nh-phone-wide .nh-chat-actions button{min-height:44px!important;font-size:14px!important}
+html.nh-phone-wide #chat-texto-enviar{font-size:17px!important}
+html.nh-phone-wide #chat-mensagens{font-size:16px}
+html.nh-phone-wide #nh-clean-modal{padding:18px;max-height:calc(var(--nh-phone-height) * 0.88)}
+html.nh-phone-wide #nh-clean-modal p,html.nh-phone-wide .nh-quality-dialog p{font-size:16px}
+html.nh-phone-wide #nh-clean-modal button,html.nh-phone-wide .nh-quality-dialog button{min-height:44px}
+html.nh-phone-wide #login-painel h2{font-size:clamp(35px,calc(var(--nh-phone-width) * 0.09),42px)!important}
+html.nh-phone-wide #login-painel .subtitulo{font-size:18px!important}
+html.nh-phone-wide #login-painel #login-google{min-height:58px;font-size:18px!important}
+html.nh-phone-wide.nh-phone-compact .nh-clean-hero{grid-template-columns:minmax(0,1fr)}
+html.nh-phone-wide.nh-phone-compact .nh-clean-feature{aspect-ratio:1.3;min-height:240px}
+html.nh-phone-wide.nh-phone-compact .nh-clean-shortcuts{grid-template-columns:minmax(0,1fr);gap:12px}
+html.nh-phone-wide.nh-phone-compact .nh-clean-shortcut{grid-template-columns:88px minmax(0,1fr)}
+html.nh-phone-wide.nh-phone-compact .nh-clean-time-top{grid-template-columns:82px minmax(0,1fr)}
+html.nh-phone-wide.nh-phone-compact #nh-clean-memory-list{grid-auto-columns:minmax(145px,83%)}
+html.nh-phone-wide.nh-phone-compact body[data-interface="vidro"].nh-clean-active #janela-musicas:not([hidden]){width:calc(100% - 16px)!important;max-width:410px!important;right:8px!important;bottom:8px!important}
+html.nh-phone-wide.nh-phone-tiny #nh-clean-nav .nh-clean-brand{font-size:21px!important}
+html.nh-phone-wide.nh-phone-tiny #nh-clean-nav .nh-clean-brand svg{width:33px}
+html.nh-phone-wide.nh-phone-tiny #nh-clean-avatar{width:37px;height:37px}
+html.nh-phone-wide.nh-phone-tiny .nh-clean-shortcut{grid-template-columns:65px minmax(0,1fr)}
+html.nh-phone-wide.nh-phone-tiny .nh-clean-totals{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.nh-phone-wide.nh-phone-tiny #nh-home-preview .nh-hp-grid{grid-template-columns:minmax(0,1fr)}
+html.nh-phone-wide body{font-size:19px;line-height:1.55}
+html.nh-phone-wide body[data-interface="vidro"] #conteudo-privado{padding-inline:max(6px,env(safe-area-inset-left,0px)) max(6px,env(safe-area-inset-right,0px))!important}
+html.nh-phone-wide #nh-clean-nav nav button{font-size:18px!important;min-height:52px;padding:11px 14px!important}
+html.nh-phone-wide #nh-clean-nav nav button svg{width:24px;height:24px}
+html.nh-phone-wide #nh-clean-nav .nh-clean-menu button{font-size:18px!important;min-height:52px}
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #nh-work-tabs button{font-size:18px!important;min-height:53px;padding:12px 17px!important}
+html.nh-phone-wide #nh-work-tabs button>span:first-child{font-size:24px}
+html.nh-phone-wide #nh-clean-dashboard,html.nh-phone-wide .nh-clean-hero{gap:19px}
+html.nh-phone-wide .nh-clean-welcome{padding:16px 10px}
+html.nh-phone-wide .nh-clean-welcome>span{font-size:14px}
+html.nh-phone-wide .nh-clean-welcome h1{font-size:clamp(46px,calc(var(--nh-phone-width) * 0.125),62px)!important}
+html.nh-phone-wide .nh-clean-welcome p{font-size:19px;line-height:1.55}
+html.nh-phone-wide .nh-clean-welcome small{font-size:17px}
+html.nh-phone-wide #nh-clean-dashboard h2{font-size:clamp(25px,calc(var(--nh-phone-width) * 0.062),31px)!important}
+html.nh-phone-wide .nh-clean-card,html.nh-phone-wide .nh-clean-time{padding:21px 17px}
+html.nh-phone-wide .nh-clean-feature{aspect-ratio:1.15;min-height:280px}
+html.nh-phone-wide .nh-clean-feature-badge{font-size:15px}
+html.nh-phone-wide .nh-clean-feature-open strong{font-size:28px}
+html.nh-phone-wide .nh-clean-feature-open span{font-size:17px}
+html.nh-phone-wide #nh-clean-duration{font-size:clamp(30px,calc(var(--nh-phone-width) * 0.078),39px)}
+html.nh-phone-wide #nh-clean-since{font-size:17px}
+html.nh-phone-wide .nh-clean-totals{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+html.nh-phone-wide .nh-clean-totals>div{padding:13px 7px}
+html.nh-phone-wide .nh-clean-totals b{font-size:23px}
+html.nh-phone-wide .nh-clean-totals small{font-size:15px}
+html.nh-phone-wide .nh-clean-totals span{font-size:26px}
+html.nh-phone-wide .nh-clean-textbtn{min-height:50px;font-size:17px!important}
+html.nh-phone-wide .nh-clean-shortcuts{grid-template-columns:minmax(0,1fr);gap:15px}
+html.nh-phone-wide .nh-clean-shortcut{padding:18px 14px;gap:12px}
+html.nh-phone-wide .nh-clean-shortcut p,html.nh-phone-wide .nh-clean-timeline p{font-size:18px;line-height:1.5}
+html.nh-phone-wide .nh-clean-pill{font-size:17px!important;min-height:52px;padding:13px 15px!important}
+html.nh-phone-wide #nh-clean-memory-list{grid-auto-columns:minmax(0,100%)}
+html.nh-phone-wide .nh-clean-memory strong{font-size:22px}
+html.nh-phone-wide .nh-clean-memory span,html.nh-phone-wide .nh-clean-memory small{font-size:16px}
+html.nh-phone-wide .nh-clean-timeline-body>button{height:52px;min-height:52px}
+html.nh-phone-wide .nh-quality-plan-shortcut,html.nh-phone-wide .nh-clean-extra button{min-height:56px;font-size:18px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+html.nh-phone-wide #nh-home-preview .nh-hp-card{min-height:190px!important;padding:19px 17px!important;gap:13px!important}
+html.nh-phone-wide #nh-home-preview :is(.nh-hp-photo,.nh-hp-plan){grid-column:auto;min-height:0!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-label{font-size:21px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-icon{width:36px;height:36px;font-size:23px}
+html.nh-phone-wide #nh-home-preview .nh-hp-card strong{font-size:20px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-card small,html.nh-phone-wide #nh-home-preview .nh-hp-game-chip{font-size:16px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-meter{grid-template-columns:65px minmax(0,1fr)}
+html.nh-phone-wide #nh-home-preview .nh-hp-track{height:10px}
+html.nh-phone-wide #nh-home-preview .nh-hp-bubble{padding:13px 14px}
+html.nh-phone-wide #nh-home-preview .nh-hp-date strong{font-size:32px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-date small{font-size:12px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-cinema-screen strong{font-size:18px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-letter-body strong{font-size:19px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-photo-caption strong{font-size:20px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-photo-layout{grid-template-columns:minmax(0,1fr);gap:9px}
+html.nh-phone-wide #nh-home-preview .nh-hp-heading p{font-size:18px!important}
+html.nh-phone-wide body[data-interface="vidro"] #historia-painel>.aba-painel>section{padding:21px 14px}
+html.nh-phone-wide body[data-interface="vidro"] :is(#conteudo-privado,#janela-configuracoes,#janela-chat,#janela-musicas,.nh-quality-dialog) :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,select){font-size:18px!important}
+html.nh-phone-wide body[data-interface="vidro"] :is(#conteudo-privado,#janela-configuracoes,.nh-quality-dialog) :is(.primary,.secondary,.nh-plan-form button){font-size:18px!important;min-height:52px}
+html.nh-phone-wide body[data-interface="vidro"] :is(#conteudo-privado,#janela-configuracoes) :is(label,.muted,.mensagem){font-size:18px}
+html.nh-phone-wide #aba-jogos:not([hidden]){grid-template-columns:minmax(0,1fr)}
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #aba-jogos .nh-cassinos-grade{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+html.nh-phone-wide body[data-interface="vidro"] #galeria{grid-template-columns:minmax(0,1fr)}
+html.nh-phone-wide .nh-chat-tools button,html.nh-phone-wide .nh-chat-actions button{min-height:48px!important;font-size:16px!important}
+html.nh-phone-wide #chat-texto-enviar,html.nh-phone-wide #chat-mensagens{font-size:18px!important}
+html.nh-phone-wide #nh-clean-modal p,html.nh-phone-wide .nh-quality-dialog p{font-size:18px}
+html.nh-phone-wide body{font-size:21px;line-height:1.55}
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active:has(#historia-painel:not([hidden])):has(#login-painel[hidden]) #conteudo-privado{
+  width:100%!important;max-width:100%!important;margin:0 auto!important;padding:15px max(5px,env(safe-area-inset-right,0px)) calc(42px + env(safe-area-inset-bottom,0px)) max(5px,env(safe-area-inset-left,0px))!important
+ }
+html.nh-phone-wide #nh-clean-nav nav button{font-size:20px!important;min-height:58px;padding:12px 16px!important}
+html.nh-phone-wide #nh-clean-nav nav button svg{width:26px;height:26px}
+html.nh-phone-wide #nh-clean-nav .nh-clean-menu button{font-size:20px!important;min-height:56px}
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #nh-work-tabs button{font-size:20px!important;min-height:59px;padding:13px 19px!important}
+html.nh-phone-wide #nh-clean-dashboard,html.nh-phone-wide .nh-clean-hero{gap:22px}
+html.nh-phone-wide .nh-clean-hero{grid-template-columns:minmax(0,1fr)}
+html.nh-phone-wide .nh-clean-welcome{padding:21px 13px}
+html.nh-phone-wide .nh-clean-welcome>span{font-size:15px}
+html.nh-phone-wide .nh-clean-welcome h1{font-size:clamp(50px,calc(var(--nh-phone-width) * 0.138),65px)!important}
+html.nh-phone-wide .nh-clean-welcome p{font-size:21px;line-height:1.55}
+html.nh-phone-wide .nh-clean-welcome small{font-size:18px}
+html.nh-phone-wide #nh-clean-dashboard h2{font-size:clamp(26px,calc(var(--nh-phone-width) * 0.07),33px)!important}
+html.nh-phone-wide .nh-clean-time,html.nh-phone-wide .nh-clean-timeline{padding:23px 19px}
+html.nh-phone-wide .nh-clean-feature{aspect-ratio:1;min-height:310px}
+html.nh-phone-wide .nh-clean-feature-open strong{font-size:30px}
+html.nh-phone-wide .nh-clean-feature-open span{font-size:19px}
+html.nh-phone-wide #nh-clean-duration{font-size:clamp(32px,calc(var(--nh-phone-width) * 0.08199999999999999),42px)}
+html.nh-phone-wide #nh-clean-since{font-size:19px}
+html.nh-phone-wide .nh-clean-totals{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+html.nh-phone-wide .nh-clean-totals>div{padding:17px 8px}
+html.nh-phone-wide .nh-clean-totals b{font-size:26px}
+html.nh-phone-wide .nh-clean-totals small{font-size:17px}
+html.nh-phone-wide .nh-clean-textbtn{min-height:56px;font-size:19px!important}
+html.nh-phone-wide .nh-clean-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+html.nh-phone-wide .nh-clean-shortcut{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;min-width:0;min-height:230px;padding:16px 12px;gap:12px}
+html.nh-phone-wide .nh-clean-shortcut .nh-clean-art{width:100%;max-width:120px;align-self:center}
+html.nh-phone-wide .nh-clean-shortcut>div:last-child{min-width:0;width:100%}
+html.nh-phone-wide #nh-clean-dashboard .nh-clean-shortcut h2{font-size:clamp(20px,calc(var(--nh-phone-width) * 0.053),24px)!important;overflow-wrap:anywhere;line-height:1.15}
+html.nh-phone-wide .nh-clean-shortcut h2 svg{display:none}
+html.nh-phone-wide .nh-clean-shortcut p{font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+html.nh-phone-wide .nh-clean-shortcut .nh-clean-pill{width:100%;font-size:16px!important;min-height:54px;padding:10px 8px!important;overflow-wrap:anywhere}
+html.nh-phone-wide .nh-clean-timeline p{font-size:19px}
+html.nh-phone-wide .nh-clean-timeline .nh-clean-pill{font-size:18px!important;min-height:56px}
+html.nh-phone-wide .nh-clean-memory strong{font-size:24px}
+html.nh-phone-wide .nh-clean-memory span,html.nh-phone-wide .nh-clean-memory small{font-size:18px}
+html.nh-phone-wide .nh-quality-plan-shortcut,html.nh-phone-wide .nh-clean-extra button{min-height:60px;font-size:20px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+html.nh-phone-wide #nh-home-preview .nh-hp-card{min-width:0!important;min-height:235px!important;padding:16px 11px!important;gap:13px!important}
+html.nh-phone-wide #nh-home-preview :is(.nh-hp-photo,.nh-hp-plan,.nh-hp-game,.nh-hp-tree){grid-column:auto;min-height:235px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-cardhead{gap:5px;align-items:flex-start}
+html.nh-phone-wide #nh-home-preview .nh-hp-icon{width:30px;height:30px;font-size:20px}
+html.nh-phone-wide #nh-home-preview .nh-hp-label{font-size:clamp(17px,calc(var(--nh-phone-width) * 0.047),20px)!important;line-height:1.18;overflow-wrap:anywhere}
+html.nh-phone-wide #nh-home-preview .nh-hp-arrow{font-size:20px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-card strong{font-size:18px!important;line-height:1.25}
+html.nh-phone-wide #nh-home-preview .nh-hp-card small,html.nh-phone-wide #nh-home-preview .nh-hp-game-chip{font-size:15px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-meter{grid-template-columns:minmax(0,1fr);gap:4px}
+html.nh-phone-wide #nh-home-preview .nh-hp-track{height:10px}
+html.nh-phone-wide #nh-home-preview .nh-hp-bubble{padding:12px 9px}
+html.nh-phone-wide #nh-home-preview .nh-hp-plan-body{grid-template-columns:minmax(0,1fr);gap:9px}
+html.nh-phone-wide #nh-home-preview .nh-hp-date{width:65px;min-height:66px}
+html.nh-phone-wide #nh-home-preview .nh-hp-date strong{font-size:30px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-date small{font-size:12px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-cinema-screen strong{font-size:16px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-letter-body strong{font-size:18px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-photo-caption strong{font-size:18px!important}
+html.nh-phone-wide #nh-home-preview .nh-hp-photos{gap:4px}
+html.nh-phone-wide #nh-home-preview .nh-hp-heading p{font-size:19px!important}
+html.nh-phone-wide body[data-interface="vidro"] :is(#conteudo-privado,#janela-configuracoes,#janela-chat,#janela-musicas,.nh-quality-dialog) :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,select){font-size:20px!important}
+html.nh-phone-wide body[data-interface="vidro"] :is(#conteudo-privado,#janela-configuracoes,.nh-quality-dialog) :is(.primary,.secondary,.nh-plan-form button){font-size:20px!important;min-height:58px;white-space:normal}
+html.nh-phone-wide body[data-interface="vidro"] :is(#conteudo-privado,#janela-configuracoes) :is(label,.muted,.mensagem){font-size:20px;line-height:1.5}
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #poupy-web>.pou-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #poupy-web>.pou-stats>div{font-size:16px;padding:11px 7px}
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #poupy-web>.pou-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #poupy-web>.pou-controls button{font-size:16px!important;min-height:50px;padding:10px 7px!important}
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #poupy-web>.pou-top h2{font-size:23px!important}
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #poupy-web>.pou-message{font-size:16px}
+html.nh-phone-wide .nh-chat-tools button,html.nh-phone-wide .nh-chat-actions button{min-height:52px!important;font-size:18px!important}
+html.nh-phone-wide #chat-texto-enviar,html.nh-phone-wide #chat-mensagens{font-size:20px!important}
+html.nh-phone-wide #nh-clean-modal p,html.nh-phone-wide .nh-quality-dialog p{font-size:20px}
+html.nh-phone-wide.nh-phone-tiny #nh-clean-dashboard .nh-clean-shortcut h2{font-size:19px!important}
+html.nh-phone-wide.nh-phone-tiny .nh-clean-shortcut p{font-size:15px}
+html.nh-phone-wide.nh-phone-tiny .nh-clean-shortcut{padding:14px 9px}
+html.nh-phone-wide.nh-phone-tiny #nh-home-preview .nh-hp-card{padding:14px 9px!important}
+html.nh-phone-wide.nh-phone-tiny #nh-home-preview .nh-hp-icon{width:24px;height:24px;font-size:17px}
+html.nh-phone-wide.nh-phone-tiny #nh-home-preview .nh-hp-label{font-size:16px!important}
+html.nh-phone-wide.nh-phone-tiny #nh-home-preview .nh-hp-card small{font-size:14px!important}
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #nh-clean-dashboard #nh-home-preview:not([hidden]){background:transparent!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;margin:0!important;padding:0!important}
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #nh-home-preview .nh-hp-heading h2{color:var(--clean-ink)!important}
+html.nh-phone-wide body[data-interface="vidro"].nh-clean-active #nh-home-preview .nh-hp-heading p{color:var(--clean-muted)!important}
+html.nh-phone-wide body[data-interface="vidro"] #modo-seletor{width:100%!important;max-width:100%!important}

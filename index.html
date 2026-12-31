@@ -5,7 +5,60 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="nh-release" content="20261231-zoom3">
+<meta name="nh-release" content="20261231-phone-fix"><script id="nh-phone-viewport">/* Detect physical phones even when an embedded browser requests the desktop viewport. */
+(()=>{'use strict';
+ const root=document.documentElement,meta=document.querySelector('meta[name="viewport"]');
+ if(!meta)return;
+ const pref=new URLSearchParams(location.search).get('mobile');
+ const normal='width=device-width, initial-scale=1.0, viewport-fit=cover';
+ const coarse=()=>matchMedia('(pointer:coarse)').matches;
+ const isPhone=()=>{
+  if(pref==='0')return false;if(pref==='1')return true;
+  const ua=navigator.userAgent||'',hint=navigator.userAgentData;
+  if(hint?.mobile===true||/Android|iPhone|iPod|Windows Phone/i.test(ua)||hint?.platform==='Android')return true;
+  const w=Number(screen.width)||0,h=Number(screen.height)||0,min=Math.min(w,h),touch=navigator.maxTouchPoints>0||coarse();
+  const fineHover=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  return touch&&!fineHover&&(min>0&&min<=800||coarse()&&(min<=1100&&devicePixelRatio>1.2||w<=1200&&h>w));
+ };
+ const phoneWidth=()=>{
+  const w=Math.round(screen.width||0),h=Math.round(screen.height||0),out=Math.round(window.outerWidth||0);
+  if(w>=280&&w<=600)return w;
+  if(out>=280&&out<=600)return out;
+  if(w>h&&h>=280&&h<=600)return Math.min(w,600);
+  return 390;
+ };
+ let frame=0;
+ function update(){
+  frame=0;
+  if(!isPhone()){
+   if(root.classList.contains('nh-phone-device')&&meta.content!==normal)meta.content=normal;
+   root.classList.remove('nh-phone-device','nh-phone-wide','nh-phone-compact','nh-phone-tiny');
+   for(const k of ['--nh-phone-width','--nh-phone-height','--nh-phone-scale'])root.style.removeProperty(k);
+   return;
+  }
+  const target=phoneWidth(),widthBefore=root.clientWidth||window.innerWidth||target;
+  root.classList.add('nh-phone-device');
+  if(widthBefore>target*1.22){
+   const explicit='width='+target+', initial-scale=1.0, viewport-fit=cover';
+   if(meta.content!==explicit)meta.content=explicit;
+  }else if(meta.content!==normal&&Math.abs(widthBefore-target)>50)meta.content=normal;
+  const width=root.clientWidth||window.innerWidth||target;
+  const wide=width>target*1.22&&width>600;
+  const scale=wide?width/target:1;
+  root.classList.toggle('nh-phone-wide',wide);
+  root.classList.toggle('nh-phone-compact',target<=520);
+  root.classList.toggle('nh-phone-tiny',target<=350);
+  root.style.setProperty('--nh-phone-width',target+'px');
+  root.style.setProperty('--nh-phone-height',Math.max(200,Math.round((window.innerHeight||screen.height||800)/scale))+'px');
+  root.style.setProperty('--nh-phone-scale',String(scale));
+ }
+ const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};
+ update();schedule();
+ window.addEventListener('resize',schedule,{passive:true});
+ window.addEventListener('orientationchange',()=>{meta.content=normal;schedule()},{passive:true});
+ window.addEventListener('pageshow',schedule,{passive:true});
+ document.addEventListener('DOMContentLoaded',schedule,{once:true});
+})();</script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#b37a9f"><title>Nossa História ❤️</title>
 <style>
 *{box-sizing:border-box}
@@ -2569,7 +2622,7 @@ body[data-interface="vidro"].nh-clean-active #nh-work-chat #chat-fechar{display:
 body[data-interface="vidro"].nh-clean-active[data-nh-workspace]:not([data-nh-workspace="inicio"]):not([data-nh-workspace="externo"]) #secao-historias{display:none!important}
 @media(max-width:850px){body[data-interface="vidro"].nh-clean-active #nh-work-tabs{margin:0 0 14px;padding:5px 5px 0;gap:2px}body[data-interface="vidro"].nh-clean-active #nh-work-tabs button{padding:9px 12px!important;font-size:12px!important;min-height:41px}}
 @media(prefers-reduced-motion:reduce){#nh-work-tabs button{transition:none!important}}
-</style><script src="nh-core-2.js?v=20261230-2"></script><style id="nh-compact-games-pet">
+</style><script src="nh-core-2.js?v=20261231-phone-fix"></script><style id="nh-compact-games-pet">
 /* Compact game cards and a viewport-aware Poupy workspace. */
 body[data-interface="vidro"].nh-clean-active #aba-jogos #nh-cassinos-inicio{width:100%!important;max-width:760px!important;justify-self:center;margin:0 auto 12px!important}
 body[data-interface="vidro"].nh-clean-active #aba-jogos .nh-cassinos-grade{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;max-width:760px;margin-inline:auto}
@@ -2757,4 +2810,4 @@ for(const event of ['playing','seeked','canplay'])audio.addEventListener(event,(
 for(const event of ['pause','ended','waiting','seeking','emptied','loadstart','error','abort'])audio.addEventListener(event,()=>spin(false));
 audio.addEventListener('timeupdate',()=>spin(playable()));
 spin(playable());
-})();</script><link rel="stylesheet" href="nh-quality.css?v=20261230-3"><script src="nh-quality.js?v=20261230"></script><script src="nh-chat.js?v=20261230-2"></script><link rel="stylesheet" href="nh-home-preview.css?v=20261231-unified"><script src="nh-home-preview.js?v=20261231-unified"></script><link rel="stylesheet" href="nh-responsive-zoom.css?v=20261231-zoom3"></body></html>
+})();</script><link rel="stylesheet" href="nh-quality.css?v=20261230-3"><script src="nh-quality.js?v=20261230"></script><script src="nh-chat.js?v=20261230-2"></script><link rel="stylesheet" href="nh-home-preview.css?v=20261231-unified"><script src="nh-home-preview.js?v=20261231-unified"></script><link rel="stylesheet" href="nh-responsive-zoom.css?v=20261231-phone-fix"></body></html>
