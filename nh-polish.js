@@ -28,7 +28,7 @@ let onlineTimer;
 function connection(){clearTimeout(onlineTimer);if(!navigator.onLine){network.textContent='Sem internet. Seus rascunhos continuam nesta aba.';network.hidden=false;network.classList.remove('nh-online')}else if(!network.hidden){network.textContent='Conexão de internet restabelecida';network.classList.add('nh-online');onlineTimer=setTimeout(()=>network.hidden=true,3500)}}
 window.addEventListener('online',connection);window.addEventListener('offline',connection);connection();
 /* Existing busy state now has an accessible, real label. */
-const busyLabels={'salvar-nome':'Salvando nome…','enviar-pedido':'Enviando solicitação…','salvar-inicio':'Salvando data…','login-google':'Conectando…','chat-salvar-perfil':'Salvando perfil…','cinema-carregar':'Carregando vídeo…','memorias-gerar':'Gerando imagem…','quiz-enviar':'Salvando respostas…','compat-enviar':'Salvando respostas…'};
+const busyLabels={'salvar-nome':'Salvando nome…','enviar-pedido':'Enviando solicitação…','salvar-inicio':'Salvando data…','login-google':'Conectando…','cinema-carregar':'Carregando vídeo…','memorias-gerar':'Gerando imagem…','quiz-enviar':'Salvando respostas…','compat-enviar':'Salvando respostas…'};
 for(const [id,label] of Object.entries(busyLabels)){
  const b=by(id);if(!b)continue;let previous=null;
  const update=()=>{const busy=b.getAttribute('aria-busy')==='true'||b.disabled;
@@ -89,7 +89,7 @@ if(gallery){
  new MutationObserver(watch).observe(gallery,{childList:true});watch();
 }
 /* Immediate validation after the first meaningful input, without marking untouched fields. */
-for(const id of ['nome-usuario','codigo-outra-pessoa','cinema-link','data-inicio','chat-apelido']){
+for(const id of ['nome-usuario','codigo-outra-pessoa','cinema-link','data-inicio']){
  const f=by(id);if(!f)continue;
  f.addEventListener('input',()=>{const v=f.value.trim();if(id==='codigo-outra-pessoa'&&v.length>128)f.setCustomValidity('Código muito longo.');else f.setCustomValidity('');});
  if(id==='codigo-outra-pessoa'){f.maxLength=128;f.autocapitalize='none';f.spellcheck=false;f.autocomplete='off'}

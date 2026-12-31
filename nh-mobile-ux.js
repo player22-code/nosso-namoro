@@ -34,7 +34,6 @@ function wrap(id,selector,label){
  const anchor=document.createComment('original '+label),details=document.createElement('details'),summary=document.createElement('summary');
  node.before(anchor);details.className='nh-mobile-chat-fold';summary.textContent=label;details.append(summary);groups.push({node,anchor,details});
 }
-wrap('chat-config',null,'Perfil no chat');
 wrap(null,'#janela-chat .nh-chat-tools','Buscar e opções');
 function groupMode(phone){
  for(const g of groups){
