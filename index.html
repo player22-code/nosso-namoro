@@ -5,19 +5,8 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="nh-release" content="20261230-home-preview">
-<script id="nh-phone-viewport">
-(()=>{'use strict';
- const preference=new URLSearchParams(location.search).get('mobile');
- const physicalPhone=()=>navigator.userAgentData?.mobile===true||/Android.*Mobile|iPhone|iPod|Windows Phone/i.test(navigator.userAgent)||(navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<=700);
- const responsive=()=>matchMedia('(max-width:760px), (max-width:950px) and (max-height:600px) and (hover:none) and (pointer:coarse)').matches;
- window.nhMobileLayout=()=>preference==='1'||(preference!=='0'&&(physicalPhone()||responsive()));
- const viewport=document.querySelector('meta[name="viewport"]');
- const setViewport=()=>{if(!viewport||!window.nhMobileLayout())return;const w=Math.round(screen.width);if(w>=280&&w<=760&&window.innerWidth>w*1.35){const value='width='+w+', initial-scale=1, viewport-fit=cover';if(viewport.content!==value)viewport.content=value;}};
- setViewport();
- window.addEventListener('orientationchange',()=>{if(viewport){viewport.content='width=device-width, initial-scale=1.0, viewport-fit=cover';requestAnimationFrame(setViewport)}},{passive:true});
-})();
-</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#b37a9f"><title>Nossa História ❤️</title>
+<meta name="nh-release" content="20261231-unified">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#b37a9f"><title>Nossa História ❤️</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#fff5f7;color:#51343d;text-align:center}
@@ -2768,4 +2757,4 @@ for(const event of ['playing','seeked','canplay'])audio.addEventListener(event,(
 for(const event of ['pause','ended','waiting','seeking','emptied','loadstart','error','abort'])audio.addEventListener(event,()=>spin(false));
 audio.addEventListener('timeupdate',()=>spin(playable()));
 spin(playable());
-})();</script><link rel="stylesheet" href="nh-mobile-app.css?v=20261229-3"><link rel="stylesheet" href="nh-mobile-reference.css?v=20261229-4"><script src="nh-mobile-drawer.js?v=20261230-quality"></script><link rel="stylesheet" href="nh-quality.css?v=20261230-3"><script src="nh-quality.js?v=20261230"></script><script src="nh-chat.js?v=20261230-2"></script><link rel="stylesheet" href="nh-home-preview.css?v=20261230"><script src="nh-home-preview.js?v=20261230"></script></body></html>
+})();</script><link rel="stylesheet" href="nh-quality.css?v=20261230-3"><script src="nh-quality.js?v=20261230"></script><script src="nh-chat.js?v=20261230-2"></script><link rel="stylesheet" href="nh-home-preview.css?v=20261231-unified"><script src="nh-home-preview.js?v=20261231-unified"></script><link rel="stylesheet" href="nh-responsive-zoom.css?v=20261231-unified"></body></html>

@@ -1,4 +1,4 @@
-/* Home-only mobile previews for an authenticated story. Navigation stays in the existing drawer. */
+/* Shared home previews: same authenticated dashboard and navigation on every device. */
 (()=>{
 'use strict';
 const body=document.body, by=id=>document.getElementById(id), dashboard=by('nh-clean-dashboard');
@@ -8,46 +8,47 @@ panel.id='nh-home-preview';panel.hidden=true;panel.setAttribute('aria-labelledby
 panel.innerHTML=`
  <header class="nh-hp-heading"><div><h2 id="nh-home-preview-title">Nosso cantinho</h2><p>Um pouco de tudo que vocês estão construindo.</p></div><span class="nh-hp-heading-heart" aria-hidden="true">♡</span></header>
  <div class="nh-hp-grid">
-  <button class="nh-hp-card nh-hp-photo" type="button" data-mobile-action="galeria">
+  <button class="nh-hp-card nh-hp-photo" type="button" data-nh-go="galeria">
    <span class="nh-hp-cardhead"><span class="nh-hp-icon" aria-hidden="true">▧</span><span class="nh-hp-label">Memórias</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
    <span class="nh-hp-photo-layout"><span class="nh-hp-photos" id="nh-hp-photos"><span>♡</span><span>♡</span><span>♡</span></span><span class="nh-hp-photo-caption"><strong id="nh-hp-photo-count">Nossas lembranças</strong><small id="nh-hp-photo-detail">Adicione a primeira foto</small></span></span>
   </button>
-  <button class="nh-hp-card nh-hp-chat" type="button" data-mobile-action="chat">
+  <button class="nh-hp-card nh-hp-chat" type="button" data-nh-go="chat">
    <span class="nh-hp-cardhead"><span class="nh-hp-icon" aria-hidden="true">♡</span><span class="nh-hp-label">Chat</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
    <span class="nh-hp-bubble"><small id="nh-hp-chat-author">Nossa conversa</small><strong id="nh-hp-chat-text">Diga algo especial</strong></span><small class="nh-hp-footer" id="nh-hp-chat-time">Abrir conversa</small>
   </button>
-  <button class="nh-hp-card nh-hp-pet" type="button" data-mobile-action="pet">
+  <button class="nh-hp-card nh-hp-pet" type="button" data-nh-go="pet">
    <span class="nh-hp-cardhead"><span class="nh-hp-icon" aria-hidden="true">♧</span><span class="nh-hp-label">Nosso pet</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
    <span class="nh-hp-pet-title"><strong id="nh-hp-pet-name">Seu companheiro</strong><small id="nh-hp-pet-level">Cuide e evolua</small></span>
    <span class="nh-hp-meter"><small>Fome</small><span class="nh-hp-track"><span id="nh-hp-hunger"></span></span></span>
    <span class="nh-hp-meter"><small>Carinho</small><span class="nh-hp-track"><span id="nh-hp-happy"></span></span></span>
    <small class="nh-hp-footer" id="nh-hp-pet-status">Visitar o pet</small>
   </button>
-  <button class="nh-hp-card nh-hp-plan" type="button" data-mobile-action="planner">
+  <button class="nh-hp-card nh-hp-plan" type="button" data-nh-go="planner">
    <span class="nh-hp-cardhead"><span class="nh-hp-icon" aria-hidden="true">▣</span><span class="nh-hp-label">Nossos planos</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
    <span class="nh-hp-plan-body"><span class="nh-hp-date" id="nh-hp-date"><strong>♡</strong><small>A DOIS</small></span><span><small id="nh-hp-plan-label">Próximo encontro</small><strong id="nh-hp-plan-title">Planejem algo juntos</strong><small id="nh-hp-goal-count">Calendário, metas e diário</small></span></span>
   </button>
-  <button class="nh-hp-card nh-hp-letter" type="button" data-mobile-action="mensagem">
+  <button class="nh-hp-card nh-hp-letter" type="button" data-nh-go="mensagem">
    <span class="nh-hp-cardhead"><span class="nh-hp-icon" aria-hidden="true">✉</span><span class="nh-hp-label">Cartas</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
    <span class="nh-hp-letter-body"><span aria-hidden="true">“</span><strong id="nh-hp-letter-text">Uma mensagem especial espera por vocês.</strong></span>
    <small class="nh-hp-footer">Mensagem do dia</small>
   </button>
-  <button class="nh-hp-card nh-hp-cinema" type="button" data-mobile-action="cinema">
+  <button class="nh-hp-card nh-hp-cinema" type="button" data-nh-go="cinema">
    <span class="nh-hp-cardhead"><span class="nh-hp-icon" aria-hidden="true">▷</span><span class="nh-hp-label">Cineminha</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
    <span class="nh-hp-cinema-screen"><span aria-hidden="true">▶</span><strong id="nh-hp-cinema-text">Escolham um filme</strong></span>
    <small class="nh-hp-footer" id="nh-hp-cinema-status">Sessão a dois</small>
   </button>
-  <button class="nh-hp-card nh-hp-game" type="button" data-mobile-action="jogos">
+  <button class="nh-hp-card nh-hp-game" type="button" data-nh-go="jogos">
    <span class="nh-hp-cardhead"><span class="nh-hp-icon" aria-hidden="true">♧</span><span class="nh-hp-label">Jogos a dois</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
    <span class="nh-hp-game-body"><span class="nh-hp-game-chip">Quiz do amor</span><span class="nh-hp-game-chip">Compatibilidade</span><small>Descubram mais um sobre o outro.</small></span>
   </button>
-  <button class="nh-hp-card nh-hp-tree" type="button" data-mobile-action="arvore">
+  <button class="nh-hp-card nh-hp-tree" type="button" data-nh-go="arvore">
    <span class="nh-hp-cardhead"><span class="nh-hp-icon" aria-hidden="true">♧</span><span class="nh-hp-label">Árvore do amor</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
    <span class="nh-hp-game-body"><strong id="nh-hp-tree-count">Cada lembrança faz crescer</strong><small>Revisitem os momentos de vocês.</small></span>
   </button>
  </div>`;
 dashboard.append(panel);
-const gallery=by('galeria'), ctx=()=>window.nhQuality?.context()||{}, home=()=>body.classList.contains('nh-mobile-couple')&&['romantic','night'].includes(body.dataset.nhMobileScreen)&&by('login-painel')?.hidden&&by('historia-painel')?.hidden===false;
+panel.querySelector('[data-nh-go="planner"]').addEventListener('click',()=>window.nhQuality?.openPlanner());
+const gallery=by('galeria'), ctx=()=>window.nhQuality?.context()||{}, home=()=>body.classList.contains('nh-clean-active')&&body.dataset.aba==='inicio'&&body.dataset.nhWorkspace==='inicio'&&!dashboard.hidden&&!dashboard.classList.contains('nh-workspace-hidden')&&by('login-painel')?.hidden&&by('historia-painel')?.hidden===false;
 const set=(id,t)=>{const n=by(id);if(n&&n.textContent!==String(t))n.textContent=String(t)};
 const clipped=(s,n)=>{s=String(s||'').trim().replace(/\s+/g,' ');return s.length>n?s.slice(0,n-1)+'…':s};
 let scope='',generation=0,lastFetch=0,inflight=null,frame=0,lastPhotoSignature='',currentPet=null,lastVisible=false;
@@ -106,7 +107,7 @@ function sync(){
  const entered=!lastVisible;lastVisible=true;if(entered||!lastFetch||Date.now()-lastFetch>=45000)refresh(entered);
 }
 function queue(){if(!frame)frame=requestAnimationFrame(sync)}
-new MutationObserver(queue).observe(body,{attributes:true,attributeFilter:['class','data-aba','data-nh-workspace','data-nh-mobile-screen']});
+new MutationObserver(queue).observe(body,{attributes:true,attributeFilter:['class','data-aba','data-nh-workspace']});
 if(gallery)new MutationObserver(queue).observe(gallery,{childList:true,subtree:true,attributes:true,attributeFilter:['src','data-tree-story']});
 const msg=by('mensagem-romantica-dia');if(msg)new MutationObserver(queue).observe(msg,{childList:true,subtree:true,characterData:true});
 for(const id of ['login-painel','historia-painel']){const x=by(id);if(x)new MutationObserver(queue).observe(x,{attributes:true,attributeFilter:['hidden']})}

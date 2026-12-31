@@ -1,0 +1,97 @@
+/* One interface, all screen sizes. Only scale and flow change on small screens. */
+@media(max-width:850px){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ body{font-size:17px;line-height:1.5;overscroll-behavior-y:auto}
+ body[data-interface="vidro"] #conteudo-privado{width:100%!important;max-width:100%!important;margin-inline:auto!important;padding-inline:max(8px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-right,0px))!important}
+ body[data-interface="vidro"].nh-clean-active #conteudo-privado{padding-top:12px!important;padding-bottom:calc(38px + env(safe-area-inset-bottom,0px))!important}
+ body[data-interface="vidro"] #historia-painel,body[data-interface="vidro"] #historia-painel>.aba-painel{min-width:0;max-width:100%}
+ body[data-interface="vidro"].nh-clean-active #nh-clean-nav{padding:9px max(10px,env(safe-area-inset-right,0px)) 7px max(10px,env(safe-area-inset-left,0px))!important;gap:6px!important}
+ #nh-clean-nav .nh-clean-brand{font-size:clamp(23px,5.6vw,28px)!important;gap:7px;padding-inline-end:4px!important;min-width:0}
+ #nh-clean-nav .nh-clean-brand svg{width:45px;height:41px}
+ #nh-clean-nav nav{gap:6px;padding:2px 0;scrollbar-width:thin;scrollbar-color:var(--clean-accent) transparent}
+ #nh-clean-nav nav button{font-size:16px!important;min-height:48px;padding:9px 12px!important;gap:7px}
+ #nh-clean-nav nav button svg{width:23px;height:23px;flex:none}
+ #nh-clean-more summary{min-height:48px;gap:4px}
+ #nh-clean-more summary>svg{width:24px;height:24px}
+ #nh-clean-avatar{width:44px;height:44px}
+ .nh-clean-menu{width:min(290px,calc(100vw - 22px));top:calc(100% + 6px);max-height:65dvh;z-index:5}
+ #nh-clean-nav .nh-clean-menu button{font-size:16px!important;min-height:46px;padding:12px 10px}
+ body[data-interface="vidro"].nh-clean-active #nh-work-tabs{margin:0 0 12px!important;padding:5px 4px 0!important;gap:4px;scrollbar-width:thin;scrollbar-color:var(--clean-accent) transparent}
+ body[data-interface="vidro"].nh-clean-active #nh-work-tabs button{font-size:16px!important;min-height:48px;padding:10px 15px!important}
+ #nh-work-tabs button>span:first-child{font-size:22px}
+ #nh-clean-dashboard{gap:16px}
+ .nh-clean-hero{gap:14px}
+ .nh-clean-welcome{padding:10px 8px 12px}
+ .nh-clean-welcome>span{font-size:13px}
+ .nh-clean-welcome h1{font-size:clamp(43px,10vw,58px)!important;line-height:1.05;letter-spacing:-1.5px}
+ .nh-clean-welcome h1 i{font-size:50px}
+ .nh-clean-welcome p{font-size:17px;line-height:1.6}
+ .nh-clean-welcome small{font-size:15px}
+ #nh-clean-dashboard h2{font-size:clamp(22px,5.4vw,28px)!important}
+ .nh-clean-card,.nh-clean-time{padding:18px 14px}
+ .nh-clean-feature{min-height:250px;border-radius:24px}
+ .nh-clean-feature-badge{font-size:13px}
+ #nh-clean-favorite{min-width:46px;min-height:46px}
+ .nh-clean-feature-open{padding:10px 8px!important}
+ .nh-clean-feature-open strong{font-size:clamp(24px,5.7vw,30px)}
+ .nh-clean-feature-open span{font-size:15px}
+ #nh-clean-duration{font-size:clamp(26px,6.7vw,35px)}
+ #nh-clean-since{font-size:15px}
+ .nh-clean-totals>div{padding:10px 3px}
+ .nh-clean-totals b{font-size:18px}
+ .nh-clean-totals small{font-size:12px}
+ .nh-clean-textbtn{min-height:44px;font-size:15px!important}
+ .nh-clean-shortcut p,.nh-clean-timeline p{font-size:16px;line-height:1.45}
+ .nh-clean-shortcut{padding:15px;gap:14px}
+ .nh-clean-pill{font-size:15px!important;min-height:46px;padding:11px 15px!important}
+ .nh-clean-timeline-body{grid-template-columns:36px minmax(0,1fr) 36px;gap:6px}
+ .nh-clean-timeline-body>button{width:36px;height:46px;min-height:46px}
+ .nh-clean-memory strong{font-size:19px}
+ .nh-clean-memory span,.nh-clean-memory small{font-size:14px}
+ .nh-clean-extra button,.nh-quality-plan-shortcut{min-height:50px;font-size:16px!important}
+ #nh-home-preview .nh-hp-heading h2{font-size:27px!important}
+ #nh-home-preview .nh-hp-heading p{font-size:16px!important}
+ #nh-home-preview .nh-hp-card{min-height:180px!important;padding:14px 12px!important}
+ #nh-home-preview :is(.nh-hp-photo,.nh-hp-plan){min-height:0!important}
+ #nh-home-preview .nh-hp-label,#nh-home-preview .nh-hp-card strong{font-size:17px!important}
+ #nh-home-preview .nh-hp-card small{font-size:14px!important}
+ #nh-home-preview .nh-hp-meter{grid-template-columns:50px minmax(0,1fr)}
+ #nh-home-preview .nh-hp-date small{font-size:11px!important}
+ #nh-home-preview .nh-hp-date strong{font-size:30px!important}
+ #nh-home-preview .nh-hp-cinema-screen strong{font-size:15px!important}
+ #nh-home-preview .nh-hp-game-chip{font-size:13px}
+ body[data-interface="vidro"] #historia-painel>.aba-painel>section{padding:19px 13px}
+ body[data-interface="vidro"] #historia-painel h2{font-size:clamp(23px,5.5vw,30px)}
+ body[data-interface="vidro"] :is(#conteudo-privado,#janela-configuracoes,#janela-chat,#janela-musicas,.nh-quality-dialog) :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,select){font-size:16px!important;max-width:100%;min-width:0}
+ body[data-interface="vidro"] :is(#conteudo-privado,#janela-configuracoes,.nh-quality-dialog) :is(.primary,.secondary,.nh-plan-form button){font-size:16px!important;min-height:46px}
+ body[data-interface="vidro"] :is(#conteudo-privado,#janela-configuracoes) :is(label,.muted,.mensagem){font-size:16px;line-height:1.5}
+ body[data-interface="vidro"]:not(.nh-clean-active) #abas-nav .aba-rotulo{font-size:13px!important;letter-spacing:0}
+ body[data-interface="vidro"]:not(.nh-clean-active) #abas-nav .aba-btn{min-height:56px!important}
+ body[data-interface="vidro"].nh-clean-active #nh-work-chat #janela-chat:not([hidden]){height:max(460px,calc(100dvh - var(--nh-work-nav-height,112px) - 90px))!important;max-height:initial!important}
+ .nh-chat-tools button,.nh-chat-actions button{min-height:44px!important;font-size:14px!important}
+ #chat-texto-enviar{font-size:17px!important}
+ #chat-mensagens{font-size:16px}
+ #nh-clean-modal{padding:18px;max-height:88dvh}
+ #nh-clean-modal p,.nh-quality-dialog p{font-size:16px}
+ #nh-clean-modal button,.nh-quality-dialog button{min-height:44px}
+ #login-painel h2{font-size:clamp(35px,9vw,42px)!important}
+ #login-painel .subtitulo{font-size:18px!important}
+ #login-painel #login-google{min-height:58px;font-size:18px!important}
+}
+@media(max-width:520px){
+ .nh-clean-hero{grid-template-columns:minmax(0,1fr)}
+ .nh-clean-feature{aspect-ratio:1.3;min-height:240px}
+ .nh-clean-shortcuts{grid-template-columns:minmax(0,1fr);gap:12px}
+ .nh-clean-shortcut{grid-template-columns:88px minmax(0,1fr)}
+ .nh-clean-time-top{grid-template-columns:82px minmax(0,1fr)}
+ #nh-clean-memory-list{grid-auto-columns:minmax(145px,83%)}
+ body[data-interface="vidro"].nh-clean-active #janela-musicas:not([hidden]){width:calc(100% - 16px)!important;max-width:410px!important;right:8px!important;bottom:8px!important}
+}
+@media(max-width:345px){
+ #nh-clean-nav .nh-clean-brand{font-size:21px!important}
+ #nh-clean-nav .nh-clean-brand svg{width:33px}
+ #nh-clean-avatar{width:37px;height:37px}
+ .nh-clean-shortcut{grid-template-columns:65px minmax(0,1fr)}
+ .nh-clean-totals{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #nh-home-preview .nh-hp-grid{grid-template-columns:minmax(0,1fr)}
+}
