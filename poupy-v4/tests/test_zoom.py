@@ -32,12 +32,13 @@ with sync_playwright() as p:
                 tabs.every(b=>b.scrollWidth<=b.offsetWidth+1) &&
                 document.documentElement.scrollWidth<=innerWidth;
         }"""), f"Squeezed game at virtual size {width}px and device {phone}px"
-        page.get_by_role("button",name="Alimentar",exact=False).click()
+        page.get_by_role("button",name="Cozinha",exact=False).click()
+        page.get_by_role("button",name="Comprar comida",exact=False).click()
         box=page.locator(".p4-dialog").bounding_box()
         assert box["x"]>=-1 and box["x"]+box["width"]<=width+1 and box["y"]>=-1 and box["y"]+box["height"]<=height+1, box
-        page.get_by_role("button",name="Servir",exact=True).first.click()
-        page.wait_for_function("document.querySelector('[data-need=hunger] b').textContent==='78%'")
         page.get_by_role("button",name="Fechar",exact=True).click()
+        page.locator("[data-food=apple]").click()
+        page.wait_for_function("document.querySelector('[data-need=hunger] b').textContent==='78%'")
         assert not errors, errors
         print(f"OK virtual {width}px, phone {phone}px: full-width world, usable tabs, modal, feeding")
         page.close()
