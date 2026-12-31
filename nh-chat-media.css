@@ -1,0 +1,45 @@
+/* Chat-specific media controls; no changes to the desktop/mobile navigation. */
+#janela-chat{--nh-media-ink:var(--ui-ink,#4d283b);--nh-media-paper:var(--ui-popup,#fff8fb);--nh-media-accent:var(--ui-accent,#ab507b);--nh-media-border:rgba(169,108,139,.25)}
+#janela-chat #chat-rodape{display:flex;align-items:center;gap:6px!important;min-width:0}
+#janela-chat #chat-rodape #chat-texto-enviar{flex:1 1 0!important;width:0!important;min-width:0!important;min-height:44px}
+#janela-chat #chat-rodape #chat-enviar{flex:0 0 44px!important;min-width:44px!important;padding:0!important;min-height:44px!important}
+#janela-chat #chat-rodape.nh-media-drafting{display:none!important}
+.nh-media-icon{display:inline-grid!important;place-items:center!important;flex:0 0 auto;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:10px!important;border-radius:50%!important;border:1px solid var(--nh-media-border,rgba(169,108,139,.25))!important;color:var(--nh-media-ink,var(--ui-ink,#4d283b))!important;background:var(--ui-control,#fff2f7)!important;box-shadow:none!important;cursor:pointer;line-height:1!important;transition:transform .16s ease,background .16s ease}
+.nh-media-icon svg{width:23px;height:23px;display:block;pointer-events:none}
+.nh-media-icon:active,.nh-media-send:active{transform:scale(.94)}
+.nh-media-primary{background:linear-gradient(135deg,#d18eac,#aa507a)!important;color:#fff!important;border:1px solid rgba(255,255,255,.38)!important;box-shadow:0 4px 12px #93466e30!important}
+.nh-media-icon:focus-visible,.nh-media-dialog button:focus-visible,.nh-media-draft button:focus-visible{outline:2px solid #ba5986;outline-offset:3px}
+.nh-media-icon:disabled,.nh-media-draft button:disabled,.nh-media-message button:disabled{opacity:.55;cursor:default}
+#janela-chat .nh-media-draft[hidden],#janela-chat .nh-media-note[hidden]{display:none!important}
+#janela-chat .nh-media-draft{flex:0 0 auto;min-width:0;max-height:49dvh;overflow:auto;display:grid;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));color:var(--nh-media-ink);background:var(--nh-media-paper);border-top:1px solid var(--nh-media-border);animation:nh-media-in .2s ease-out}
+#janela-chat .nh-media-note{font-size:13px!important;line-height:1.35;padding:5px 12px;margin:0;color:var(--nh-media-ink);flex:none}
+.nh-media-rec-info{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:650}
+.nh-media-rec-label{display:flex;align-items:center;gap:7px}
+.nh-media-rec-label:before{content:"";width:8px;height:8px;border-radius:100%;background:#d85276;box-shadow:0 0 0 4px #d8527622}
+.nh-media-clock{font-variant-numeric:tabular-nums}
+.nh-media-wave{position:relative;height:54px;isolation:isolate;border-radius:17px;background:linear-gradient(120deg,#eeb5d132,#bb75bc22);display:flex;align-items:center;justify-content:center;gap:3px;padding:6px 12px;overflow:hidden}
+.nh-media-wave:before{content:"";position:absolute;inset:4px 9%;z-index:-1;background:radial-gradient(ellipse,#c35f9bba 0%,#df8eae70 34%,transparent 74%);filter:blur(12px);opacity:calc(.18 + .8 * var(--nh-level,0));transform:scaleY(calc(.5 + var(--nh-level,0)));transition:opacity .08s linear}
+.nh-media-wave i{flex:1 1 0;max-width:5px;min-width:2px;height:calc(5px + 34px * var(--h,.04));border-radius:9px;background:linear-gradient(#e4aacd,#af4b81);transition:height .08s linear}
+.nh-media-controls{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.nh-media-send,.nh-media-choice,.nh-media-modes button,.nh-media-message button{font:inherit!important;border:1px solid var(--nh-media-border,#c38caa55)!important;border-radius:14px!important;padding:10px 14px!important;min-height:44px!important;color:var(--nh-media-ink,var(--ui-ink,#4d283b));background:var(--ui-control,#fff2f7);cursor:pointer;white-space:normal;overflow-wrap:break-word;line-height:1.3!important;text-shadow:none!important}
+.nh-media-send{min-width:110px}
+.nh-media-draft audio,.nh-media-message audio{display:block;width:100%;min-width:0;max-width:100%;height:44px}
+.nh-media-draft>img{display:block;max-width:100%;margin:auto;max-height:clamp(86px,17dvh,176px);object-fit:contain;border-radius:12px}
+.nh-media-draft small,.nh-media-message small{font-size:11px!important;line-height:1.35;opacity:.8}
+.nh-media-modes{display:grid;grid-template-columns:1fr 1fr;gap:7px;min-width:0}
+.nh-media-modes button{padding:8px!important;font-size:13px!important;min-width:0}
+.nh-media-modes [aria-pressed=true]{background:#d795b55c!important;border-color:#b65b8a!important;font-weight:700}
+.nh-media-message{display:grid;gap:5px;min-width:0;max-width:100%;margin:5px 0 6px;width:min(238px,100%)}
+.nh-media-message button{font-size:14px!important;width:100%;max-width:100%;padding:9px!important}
+.nh-media-message img{display:block;width:100%;height:auto;max-height:160px;object-fit:contain;border-radius:8px}
+.nh-media-message .nh-media-once{border-style:dashed!important}
+.nh-media-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(420px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:90dvh;overflow:auto;padding:18px;border:1px solid #d095b55b;border-radius:24px;background:var(--ui-popup,#fff8fb);color:var(--ui-ink,#4d283b);box-shadow:0 16px 66px #41213c44;z-index:2147483646}
+.nh-media-dialog[open]{display:grid;gap:12px;animation:nh-media-in .18s ease-out}
+.nh-media-dialog::backdrop{background:#30132988;backdrop-filter:blur(4px)}
+.nh-media-head{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0}
+.nh-media-head h2{margin:0!important;font-size:20px!important;line-height:1.25!important;color:inherit!important}
+.nh-media-dialog p{margin:0;font-size:14px!important;line-height:1.5}
+.nh-media-viewer img{display:block;width:100%;max-height:70dvh;object-fit:contain;border-radius:12px}
+@keyframes nh-media-in{from{opacity:.2;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:420px){#janela-chat #chat-rodape{gap:4px!important;padding-inline:6px!important}#janela-chat .nh-media-icon{width:44px!important;height:44px!important;padding:9px!important}#janela-chat .nh-media-draft{padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.nh-media-icon,.nh-media-wave i,.nh-media-wave:before{transition:none!important}.nh-media-draft,.nh-media-dialog{animation:none!important}}
