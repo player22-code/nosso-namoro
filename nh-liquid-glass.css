@@ -57,8 +57,11 @@ html body[data-interface="vidro"] :is(
   #conteudo-configuracoes section, #planos-casal .cartao-plano,
   #conteudo-privado .item, #contador .tempo, .nh-memory-date-form, #janela-musicas .faixa-musica:not(.ativa)
 ),
+html body[data-interface="vidro"]:has(#login-painel:not([hidden])) #login-painel,
 html body[data-interface="vidro"] #conteudo-privado #historia-painel>.aba-painel>section,
 html body[data-interface="vidro"] #aba-jogos :is(#quiz-amor,#compat-casal),
+html body[data-interface="vidro"] #conteudo-configuracoes section,
+html body[data-interface="vidro"] #planos-casal .cartao-plano,
 html body[data-interface="vidro"].nh-clean-active #nh-home-preview .nh-hp-card,
 html body[data-interface="vidro"].nh-clean-active #nh-clean-more .nh-clean-menu,
 html.nh-mobile-ux body[data-interface="vidro"].nh-clean-active #nh-clean-more .nh-clean-menu,
@@ -94,6 +97,7 @@ html body[data-interface="vidro"] :is(
   .nh-ux-dialog,#modo-seletor,#secao-historias,.p4-dialog,
   .nh-clean-timeline
 ),
+html body[data-interface="vidro"]:has(#login-painel:not([hidden])) #login-painel,
 html body[data-interface="vidro"] #conteudo-privado #historia-painel>.aba-painel>section,
 html body[data-interface="vidro"] #mascote-juntos #poupy-web.p4-live :is(.p4,.p4-world) {
   --nh-glass-fallback: url("nh-glass-panel.webp");
