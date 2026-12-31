@@ -40,7 +40,7 @@ root.innerHTML=`<div class="p4">
 <div class="p4-menu"><button type="button" data-p4-panel="shop">🛍️ Loja</button><button type="button" data-p4-panel="games">🎮 Jogos</button><button type="button" data-p4-panel="missions">🏆 Missões</button><button type="button" data-p4-panel="history">💌 Atividade</button></div>
 <p class="p4-status" role="status" aria-live="polite" id="p4-status">Entre na sua conta para cuidar do Poupy.</p>
 <button type="button" class="p4-retry" hidden>Sincronizar agora</button>
-<dialog class="p4-dialog" aria-labelledby="p4-panel-title"><header><h3 id="p4-panel-title"></h3><button type="button" class="p4-close" aria-label="Fechar">×</button></header><div class="p4-content"></div><p class="p4-modal-status" role="status" aria-live="polite"></p></dialog>
+<dialog class="p4-dialog" aria-labelledby="p4-panel-title"><header><h3 id="p4-panel-title"></h3><span class="p4-bag" hidden aria-label="Itens no inventário">🛍 <b>0</b></span><button type="button" class="p4-close" aria-label="Fechar">×</button></header><div class="p4-content"></div><p class="p4-modal-status" role="status" aria-live="polite"></p></dialog>
 </div>`;
 const dlg=$('.p4-dialog'),content=$('.p4-content'),stage=$('.p4-stage'),pet=$('.p4-pet'),petImg=pet.querySelector('img');
 pet.classList.add('p4-art-fallback');petImg.addEventListener('load',()=>pet.classList.remove('p4-art-fallback'));petImg.addEventListener('error',()=>pet.classList.add('p4-art-fallback'));
@@ -85,7 +85,7 @@ async function action(kind,value='',extra={},options={}){
  try{
   const row=await rpc(kind,value,extra,op.nonce,ctx);if(ek!==epoch)return null;
   if(room===actionRoom)animate(kind,value,options,row.state);accept(row,ek);say(row.message||'Progresso salvo');if(sound&&navigator.vibrate)navigator.vibrate(22);playEffect();
-  if(panel&&panel!=='game')renderPanel();return row;
+  if(panel&&panel!=='game')renderPanel();if(kind==='buy'&&options.purchase&&panel==='shop')window.nhUX?.flyTo(options.purchase.from,$('.p4-bag'),options.purchase.icon,dlg);return row;
  }catch(err){if(ek===epoch){if(offlineError(err)){ready=false;if(canQueue)enqueue(op);else say('Partida sem conexão. Tente novamente.')}else say(err.message||'Não foi possível concluir.');if(panel&&panel!=='game')renderPanel()}return null}
  finally{if(ek===epoch){busy=false;render()}}
 }
@@ -286,13 +286,14 @@ function title(text){$('#p4-panel-title').textContent=text}
 function renderPanel(){
  if(!state||!panel||panel==='game')return;
  content.replaceChildren();
+ const bag=$('.p4-bag');if(bag){bag.hidden=panel!=='shop';bag.querySelector('b').textContent=Object.values(state.inventory||{}).reduce((n,v)=>n+(Number(v)||0),0)+(state.owned||[]).length}
  const section=(name)=>content.append(e('h4','p4-subtitle',name));
  const note=t=>content.append(e('p','p4-note',t));
- const shop=(k,d)=>{let owned=state.owned?.includes(k),b=button(owned?'Comprado':d[2]+' ✦',()=>action('buy',k));b.disabled=!!owned||state.coins<d[2];content.append(line(d[1]+' '+d[0],owned?'Disponível na personalização':'Comprar uma vez',b))};
+ const shop=(k,d)=>{let owned=state.owned?.includes(k),b=button(owned?'Comprado':d[2]+' ✦',ev=>action('buy',k,{}, {purchase:{from:ev.currentTarget.getBoundingClientRect(),icon:d[1]}}));b.disabled=!!owned||state.coins<d[2];content.append(line(d[1]+' '+d[0],owned?'Disponível na personalização':'Comprar uma vez',b))};
  switch(panel){
  case 'shop':
   title('Loja do Poupy');note('Saldo: '+state.coins+' moedas exclusivas do pet. Não usa as moedas de outros jogos.');
-  section('Alimentos e saúde');for(const [k,d] of Object.entries(food)){let b=button(d[2]+' ✦',()=>action('buy',k));b.disabled=state.coins<d[2];content.append(line(d[1]+' '+d[0],(state.inventory?.[k]||0)+' no inventário',b))}
+  section('Alimentos e saúde');for(const [k,d] of Object.entries(food)){let b=button(d[2]+' ✦',ev=>action('buy',k,{}, {purchase:{from:ev.currentTarget.getBoundingClientRect(),icon:d[1]}}));b.disabled=state.coins<d[2];content.append(line(d[1]+' '+d[0],(state.inventory?.[k]||0)+' no inventário',b))}
   section('Acessórios');for(const [k,d] of Object.entries(clothes))if(d[2])shop(k,d);
   section('Decoração');for(const [k,d] of Object.entries(decor))if(d[2])shop(k,d);break;
  case 'decor':
