@@ -6,7 +6,7 @@ on:
       - ".github/workflows/android-apk.yml"
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -34,6 +34,8 @@ jobs:
           mkdir -p apk
           cp android/app/build/outputs/apk/debug/app-debug.apk apk/Nossa-Historia.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs apk/Nossa-Historia.apk | tee apk/assinatura.txt
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging apk/Nossa-Historia.apk | tee apk/manifesto.txt
+          grep -q "launchable-activity: name='com.player22code.nossahistoria.MainActivity'" apk/manifesto.txt
           FINGERPRINT=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' apk/assinatura.txt | head -1 | tr '[:lower:]' '[:upper:]' | sed 's/../&:/g;s/:$//')
           test -n "$FINGERPRINT"
           printf '[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"com.player22code.nossahistoria","sha256_cert_fingerprints":["%s"]}}]\n' "$FINGERPRINT" > apk/assetlinks.json
@@ -45,3 +47,57 @@ jobs:
           path: apk/
           retention-days: 90
           if-no-files-found: error
+      - name: Publicar APK 1.0.1
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view android-v1.0.1 --repo "$GH_REPO" >/dev/null 2>&1; then
+            gh release upload android-v1.0.1 apk/Nossa-Historia.apk apk/assetlinks.json apk/assinatura.txt --clobber --repo "$GH_REPO"
+          else
+            gh release create android-v1.0.1 apk/Nossa-Historia.apk apk/assetlinks.json apk/assinatura.txt --target "$GITHUB_SHA" --title "Nossa História Android 1.0.1" --notes "Corrige o travamento na abertura: inicialização nativa segura, sem transferência de arquivo de splash, e recuperação via navegador compatível. Versão de teste assinada; desinstale a versão anterior se houver conflito de assinatura." --repo "$GH_REPO"
+          fi
+  smoke-test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    permissions:
+      contents: read
+    steps:
+      - name: Verificar disponibilidade de virtualização
+        id: kvm
+        shell: bash
+        run: |
+          if test -c /dev/kvm; then
+            sudo chmod 666 /dev/kvm
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "Emulador indisponível neste runner (sem KVM)." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.kvm.outputs.available == 'true'
+        with:
+          name: Nossa-Historia-Android
+          path: apk
+      - uses: android-actions/setup-android@v4
+        if: steps.kvm.outputs.available == 'true'
+        with:
+          packages: ''
+      - uses: reactivecircus/android-emulator-runner@v2
+        if: steps.kvm.outputs.available == 'true'
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: |
+            adb install -r apk/Nossa-Historia.apk
+            adb logcat -c
+            adb shell am start -W -n com.player22code.nossahistoria/.MainActivity
+            sleep 8
+            adb logcat -d -s AndroidRuntime > /tmp/nh-crash.log
+            cat /tmp/nh-crash.log
+            if grep -q 'Process: com.player22code.nossahistoria' /tmp/nh-crash.log; then exit 1; fi
+            echo "Inicialização sem erro fatal no emulador." >> "$GITHUB_STEP_SUMMARY"
