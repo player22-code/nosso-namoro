@@ -1,0 +1,38 @@
+from playwright.sync_api import sync_playwright
+import os
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),args=['--no-sandbox','--disable-dev-shm-usage'])
+    for w,h in [(360,780),(390,844),(768,1000),(1366,920)]:
+        page=browser.new_page(viewport={'width':w,'height':h})
+        errors=[]; page.on('pageerror',lambda e:errors.append(str(e)))
+        page.goto('http://127.0.0.1:8765/poupy-v4/tests/test.html')
+        page.wait_for_function("document.querySelector('#p4-coins').textContent==='120'")
+        page.wait_for_timeout(300)
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),f'overflow {w}'
+        page.screenshot(path=f'/tmp/poupy4-screen-{w}.png',full_page=True)
+        page.get_by_role('button',name='Alimentar',exact=False).click()
+        page.get_by_role('button',name='Servir',exact=True).first.click()
+        page.wait_for_function("document.querySelector('[data-need=hunger] b').textContent==='78%'")
+        page.get_by_role('button',name='Fechar',exact=True).click()
+        page.get_by_role('button',name='Loja',exact=False).click()
+        page.get_by_role('button',name='3 ✦',exact=True).click()
+        page.wait_for_function("document.querySelector('#p4-coins').textContent==='117'")
+        page.get_by_role('button',name='Fechar',exact=True).click()
+        page.get_by_role('button',name='Quarto',exact=False).click()
+        assert page.locator('.p4-stage').get_attribute('data-room')=='bedroom'
+        page.get_by_role('button',name='Decorar',exact=False).click()
+        page.get_by_role('button',name='Mover',exact=True).first.click()
+        box=page.locator('.p4-stage').bounding_box()
+        page.mouse.click(box['x']+box['width']*.8,box['y']+box['height']*.84)
+        page.wait_for_function("mock.decor.bed?.x>=75")
+        page.get_by_role('button',name='Jogos',exact=False).click()
+        page.get_by_role('button',name='Jogar',exact=True).first.click()
+        page.wait_for_selector('.p4-game-cell')
+        for _ in range(15): page.locator('.p4-hit').click()
+        page.get_by_role('button',name='Salvar resultado').click(timeout=9000)
+        page.wait_for_function("mock.best.hearts===30")
+        page.get_by_role('button',name='Fechar',exact=True).click()
+        assert not errors,(w,errors)
+        print(w,'OK: load, feed, buy, room, move, game, no overflow, no JS errors')
+        page.close()
+    browser.close()

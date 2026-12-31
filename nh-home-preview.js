@@ -77,7 +77,7 @@ function updatePhotos(c){
 }
 function letter(){const t=by('mensagem-romantica-dia')?.textContent;if(t&&!/carregando|aguarde|erro|não foi possível/i.test(t))set('nh-hp-letter-text',clipped(t,125));}
 function updatePet(state){if(!state||typeof state!=='object')return;set('nh-hp-pet-name',clipped(state.name||'Nosso pet',25));set('nh-hp-pet-level','Nível '+(Number(state.level)||1));meter('nh-hp-hunger',Number(state.hunger));meter('nh-hp-happy',Number(state.happy));set('nh-hp-pet-status',state.sick?'Precisa de cuidados':state.sleeping?'Descansando':Number(state.hunger)<35?'Está com fome':'Visitar o pet');}
-function localPet(c){try{return JSON.parse(localStorage.getItem('nh-poupy-v3:'+c.userId+':'+c.storyId)||'null')}catch{return null}}
+function localPet(c){try{return window.NHPoupy4?.cached(c)?.state||JSON.parse(localStorage.getItem('nh-poupy-v3:'+c.userId+':'+c.storyId)||'null')}catch{return null}}
 function todayDate(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 async function refresh(force=false){
  const c=ctx(),key=scoped(c),epoch=generation;
@@ -89,7 +89,7 @@ async function refresh(force=false){
   db.from('nh_shared_plans').select('title,due_on').eq('story_id',c.storyId).eq('kind','event').gte('due_on',todayDate()).order('due_on',{ascending:true}).limit(1).maybeSingle(),
   db.from('nh_shared_plans').select('id',{count:'exact',head:true}).eq('story_id',c.storyId).eq('kind','goal').eq('done',false),
   db.from('cinema_casal').select('video_id,playing').eq('story_id',c.storyId).maybeSingle(),
-  window.nhQuality.petRead(c)
+  (async()=>{const next=await window.NHPoupy4?.preview(c);return next||window.nhQuality.petRead(c)})()
  ];
  const [chat,plan,goals,cinema,pet]=await Promise.allSettled(requests);
  if(!valid(key,epoch))return;
