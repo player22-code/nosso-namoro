@@ -583,6 +583,8 @@ $('chat-texto-enviar').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shi
 /* Áudio e vídeo: WebRTC; sinalização e permissões da história continuam no Supabase. */
 let vozStory=null,vozCanal=null,vozChamada=null,vozPc=null,vozLocal=null,vozRemoto=null,vozPoll=null,vozRelogio=null,vozInicio=null,vozOcupado=false,vozSinaisPendentes=[],vozProcessados=new Set(),vozCriando=false;
 let vozAceita=false,vozVersao=0,vozLendo=false,vozTipo='audio',vozFrontal=true,vozMidiaPromessa=null,vozOfertaEnviada=false,vozLimite=null;
+let vozPeerPromessa=null,vozFilaSinais=Promise.resolve(),vozEmFila=new Set(),vozNegociacao=null,vozReconexaoTimer=null,vozTentativas=0,vozConexaoTimer=null,vozUltimaFalha=null,vozConexaoFalhou=false;
+const vozRtcConfig=()=>({iceServers:window.NH_ICE_SERVERS||[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun2.l.google.com:19302']}],iceCandidatePoolSize:0});
 const vozEl=id=>document.getElementById(id),vozAvisar=t=>vozEl('voz-status').textContent=t;
 const vozToques={entrada:new Audio('toque-ligacao.mp3'),saida:new Audio('chamando-ligacao.mp3')};let vozToqueAtual=null;
 Object.values(vozToques).forEach(a=>{a.loop=true;a.preload='none'});
@@ -595,7 +597,7 @@ function vozTocar(tipo){
 document.addEventListener('pointerdown',()=>{if(vozToqueAtual&&vozEl('nh-sons-avisos')?.checked!==false)vozToques[vozToqueAtual].play().catch(()=>{})},{passive:true});
 function vozTela(mostrar){vozEl('voz-tela').hidden=!mostrar;if(mostrar){vozEl('voz-tela').dataset.minimizada='false';vozEl('voz-minimizar').setAttribute('aria-expanded','true');vozEl('voz-minimizar').setAttribute('aria-label','Minimizar chamada');}else vozEl('voz-tela').classList.remove('nh-fullscreen');}
 function vozBotoes(estado){
- const receber=estado==='tocando';vozEl('voz-atender').hidden=!receber;vozEl('voz-recusar').hidden=!receber;
+ const receber=estado==='tocando';vozEl('voz-atender').textContent='Atender';vozEl('voz-atender').hidden=!receber;vozEl('voz-recusar').hidden=!receber;
  for(const id of ['voz-microfone','voz-encerrar'])vozEl(id).hidden=receber;
  for(const id of ['voz-camera','voz-trocar-camera'])vozEl(id).hidden=receber||vozTipo!=='video';
  vozEl('voz-video-local').hidden=vozTipo!=='video';vozEl('voz-altofalante').hidden=receber;
@@ -604,94 +606,275 @@ function vozParceiro(){const id=historiaAtual?.parceiro_id;vozEl('voz-nome').tex
 function vozCronometro(){if(!vozInicio)return;const t=Math.floor((Date.now()-vozInicio)/1000);vozEl('voz-tempo').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
 function vozLimparMidia(){
  window.dispatchEvent(new Event('nh-call-cleared'));vozEl('voz-video-remoto').removeAttribute('data-nh-camera');
- ++vozVersao;clearTimeout(vozLimite);vozLimite=null;vozTocar(null);window.nhOcultarLigacao?.();clearInterval(vozRelogio);vozRelogio=null;vozInicio=null;vozAceita=false;vozOfertaEnviada=false;
- if(vozPc){vozPc.onicecandidate=null;vozPc.ontrack=null;vozPc.onconnectionstatechange=null;vozPc.close();vozPc=null;}
+ ++vozVersao;clearTimeout(vozLimite);clearTimeout(vozReconexaoTimer);clearTimeout(vozConexaoTimer);vozLimite=vozReconexaoTimer=vozConexaoTimer=null;
+ vozTocar(null);window.nhOcultarLigacao?.();clearInterval(vozRelogio);vozRelogio=null;vozInicio=null;vozAceita=false;vozOfertaEnviada=false;vozNegociacao=null;vozTentativas=0;vozUltimaFalha=null;vozConexaoFalhou=false;vozEl('voz-atender').disabled=false;
+ vozPeerPromessa=vozMidiaPromessa=null;vozFilaSinais=Promise.resolve();vozEmFila=new Set();vozCriando=vozOcupado=false;
+ if(vozPc){const peer=vozPc;vozPc=null;peer.onicecandidate=peer.ontrack=peer.onconnectionstatechange=peer.oniceconnectionstatechange=null;peer.close();}
  if(vozLocal){vozLocal.getTracks().forEach(t=>t.stop());vozLocal=null;}
- for(const id of ['voz-audio-remoto','voz-video-local','voz-video-remoto'])vozEl(id).srcObject=null;
+ for(const id of ['voz-audio-remoto','voz-video-local','voz-video-remoto']){const media=vozEl(id);media.onloadeddata=null;media.srcObject=null;}
  vozRemoto=null;vozSinaisPendentes=[];vozProcessados.clear();vozEl('voz-tempo').textContent='00:00';vozEl('voz-sem-video').hidden=false;
  vozEl('voz-microfone').setAttribute('aria-pressed','false');vozEl('voz-camera').setAttribute('aria-pressed','true');
 }
-async function vozSinal(tipo,conteudo={}){if(!vozChamada||!usuario)return;const {error}=await db.from('voz_sinais').insert({call_id:vozChamada.id,story_id:vozChamada.story_id,sender_id:usuario.id,kind:tipo,payload:conteudo});if(error)throw error;}
+const vozValida=(id,versao)=>!!usuario&&vozVersao===versao&&vozChamada?.id===id&&vozStory===vozChamada.story_id;
+function vozErro(e){
+ if(e?.name==='NotAllowedError'||e?.name==='PermissionDeniedError')return 'Permita o acesso ao microfone e à câmera no navegador.';
+ if(e?.name==='NotFoundError'||e?.name==='DevicesNotFoundError')return 'Nenhum microfone ou câmera foi encontrado.';
+ if(e?.name==='NotReadableError')return 'O microfone ou a câmera está em uso por outro aplicativo.';
+ return e?.message||'Tente novamente.';
+}
+async function vozSinal(tipo,conteudo={},id=vozChamada?.id,versao=vozVersao){
+ if(!vozValida(id,versao))throw new Error('Chamada encerrada.');
+ const row={id:crypto.randomUUID(),call_id:id,story_id:vozChamada.story_id,sender_id:usuario.id,kind:tipo,payload:conteudo};
+ let falha;
+ // Keep the same ID when retrying a request whose response may have been lost.
+ for(let tentativa=0;tentativa<3;tentativa++){
+  if(!vozValida(id,versao))throw new Error('Chamada encerrada.');
+  try{const {error}=await db.from('voz_sinais').insert(row);if(!error||error.code==='23505')return;falha=error;if(error.code==='42501')break;}
+  catch(e){falha=e;}
+  if(tentativa<2)await new Promise(r=>setTimeout(r,220*(tentativa+1)));
+ }
+ throw new Error(falha?.message||'A sinalização não respondeu.');
+}
 async function vozObterMidia(){
  if(vozLocal)return vozLocal;
  if(vozMidiaPromessa)return vozMidiaPromessa;
- if(!navigator.mediaDevices?.getUserMedia)throw new Error('Câmera e microfone exigem HTTPS e um navegador compatível.');
+ if(!navigator.mediaDevices?.getUserMedia)throw new Error('Microfone e câmera exigem HTTPS e um navegador compatível.');
+ if(!window.RTCPeerConnection)throw new Error('Este navegador não suporta chamadas. Abra no Chrome ou Safari atualizado.');
  const versao=vozVersao;
- const tarefa=navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:vozTipo==='video'?{facingMode:'user',width:{ideal:1280},height:{ideal:720}}:false});
+ const tarefa=(async()=>{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:vozTipo==='video'?{facingMode:{ideal:'user'},width:{ideal:1280},height:{ideal:720}}:false});
+  if(versao!==vozVersao){stream.getTracks().forEach(t=>t.stop());throw new Error('Chamada cancelada.');}
+  vozLocal=stream;const local=vozEl('voz-video-local');local.srcObject=stream;local.muted=true;local.play().catch(()=>{});return stream;
+ })();
  vozMidiaPromessa=tarefa;
- try{const stream=await tarefa;if(versao!==vozVersao){stream.getTracks().forEach(t=>t.stop());throw new Error('Chamada cancelada.');}vozLocal=stream;vozEl('voz-video-local').srcObject=stream;vozEl('voz-video-local').muted=true;return stream;}finally{if(vozMidiaPromessa===tarefa)vozMidiaPromessa=null;}
+ try{return await tarefa;}finally{if(vozMidiaPromessa===tarefa)vozMidiaPromessa=null;}
+}
+function vozConectado(peer){
+ return peer?.connectionState==='connected'||(!peer?.connectionState&&['connected','completed'].includes(peer?.iceConnectionState));
+}
+function vozVigiarConexao(id,versao){
+ if(!vozValida(id,versao)||vozConectado(vozPc)||vozConexaoFalhou)return;
+ if(!vozReconexaoTimer&&vozChamada.caller_id===usuario.id&&vozTentativas<1)vozReconexaoTimer=setTimeout(async()=>{
+  vozReconexaoTimer=null;if(!vozValida(id,versao)||vozConectado(vozPc))return;
+  if(vozChamada.caller_id===usuario.id&&vozTentativas<1&&!vozOcupado){
+   vozTentativas++;vozAvisar('Reconectando…');await vozOferecer(true);
+  }else if(vozChamada.caller_id===usuario.id&&vozOcupado){vozVigiarConexao(id,versao);return;}
+  if(!vozValida(id,versao)||vozConectado(vozPc))return;
+  vozAvisar('Tentando estabelecer a conexão…');
+ },12000);
+ if(!vozConexaoTimer)vozConexaoTimer=setTimeout(()=>{
+  vozConexaoTimer=null;
+  if(!vozValida(id,versao)||vozConectado(vozPc))return;
+  vozConexaoFalhou=true;vozTocar(null);vozAvisar('Não foi possível conectar os aparelhos. Encerre e tente novamente ou use outra rede.');
+ },40000);
+}
+function vozEstadoPeer(peer,id,versao){
+ if(vozPc!==peer||!vozValida(id,versao))return;
+ if(vozConectado(peer)){
+  vozTocar(null);clearTimeout(vozLimite);clearTimeout(vozReconexaoTimer);clearTimeout(vozConexaoTimer);
+  vozLimite=vozReconexaoTimer=vozConexaoTimer=null;vozTentativas=0;vozUltimaFalha=null;vozConexaoFalhou=false;window.nhOcultarLigacao?.();
+  vozAvisar('Conectados ♡');if(!vozInicio){vozInicio=Date.now();vozRelogio=setInterval(vozCronometro,1000);}
+ }else if(['failed','disconnected'].includes(peer.connectionState)||['failed','disconnected'].includes(peer.iceConnectionState)){
+  vozTocar(null);if(!vozConexaoFalhou){vozAvisar('Conexão instável. Tentando reconectar…');vozVigiarConexao(id,versao);}
+ }
 }
 async function vozCriarPeer(){
- if(vozPc)return;
- const versao=vozVersao,stream=await vozObterMidia();if(versao!==vozVersao)return;
- const peer=new RTCPeerConnection({iceServers:window.NH_ICE_SERVERS||[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]});vozPc=peer;
- stream.getTracks().forEach(t=>peer.addTrack(t,stream));
- peer.onicecandidate=e=>{if(e.candidate&&vozPc===peer)vozSinal('ice',e.candidate.toJSON()).catch(console.warn)};
- peer.ontrack=e=>{
-  if(vozPc!==peer)return;vozRemoto=e.streams[0]||vozRemoto||new MediaStream();if(!vozRemoto.getTracks().includes(e.track))vozRemoto.addTrack(e.track);
-  const video=vozTipo==='video',media=vozEl(video?'voz-video-remoto':'voz-audio-remoto');media.srcObject=vozRemoto;
-  if(video&&e.track.kind==='video'){vozEl('voz-sem-video').hidden=false;media.dataset.nhCamera='true';}
-  media.onloadeddata=()=>{if(video&&media.videoWidth)vozEl('voz-sem-video').hidden=true;};
-  media.play().catch(()=>vozAvisar('Toque em Ativar áudio para ouvir.'));
- };
- peer.onconnectionstatechange=()=>{if(vozPc!==peer)return;if(peer.connectionState==='connected'){vozTocar(null);clearTimeout(vozLimite);window.nhOcultarLigacao?.();vozAvisar('Conectados ♡');if(!vozInicio){vozInicio=Date.now();vozRelogio=setInterval(vozCronometro,1000)}}else if(peer.connectionState==='failed'){vozTocar(null);vozAvisar('Não foi possível atravessar esta rede. Tente outra conexão.');}else if(peer.connectionState==='disconnected')vozAvisar('Tentando reconectar…');};
+ if(vozPc)return vozPc;if(vozPeerPromessa)return vozPeerPromessa;
+ const versao=vozVersao,id=vozChamada?.id;
+ const tarefa=(async()=>{
+  const stream=await vozObterMidia();if(!vozValida(id,versao))throw new Error('Chamada cancelada.');
+  if(vozPc)return vozPc;
+  const peer=new RTCPeerConnection(vozRtcConfig());vozPc=peer;
+  stream.getTracks().forEach(t=>peer.addTrack(t,stream));
+  peer.onicecandidate=e=>{
+   if(e.candidate&&vozPc===peer&&vozValida(id,versao))vozSinal('ice',e.candidate.toJSON(),id,versao).catch(()=>{if(vozValida(id,versao))vozUltimaFalha='Sinal de rede não confirmado.';});
+  };
+  peer.ontrack=e=>{
+   if(vozPc!==peer||!vozValida(id,versao))return;
+   // Preserve the same stream when audio and video arrive in separate events.
+   if(!vozRemoto)vozRemoto=new MediaStream();
+   for(const track of [...(e.streams?.[0]?.getTracks()||[]),e.track])if(!vozRemoto.getTracks().includes(track))vozRemoto.addTrack(track);
+   const video=vozTipo==='video',media=vozEl(video?'voz-video-remoto':'voz-audio-remoto');
+   media.muted=false;if(media.srcObject!==vozRemoto)media.srcObject=vozRemoto;
+   if(video&&e.track.kind==='video'){media.dataset.nhCamera='true';e.track.addEventListener('unmute',()=>{if(vozPc===peer)vozEl('voz-sem-video').hidden=true;},{once:true});}
+   media.onloadeddata=()=>{if(vozPc===peer&&video&&media.videoWidth)vozEl('voz-sem-video').hidden=true;};
+   media.play().catch(()=>{if(vozPc===peer)vozAvisar('Toque em Ativar áudio para ouvir.');});
+  };
+  peer.onconnectionstatechange=peer.oniceconnectionstatechange=()=>vozEstadoPeer(peer,id,versao);
+  return peer;
+ })();
+ vozPeerPromessa=tarefa;
+ try{return await tarefa;}finally{if(vozPeerPromessa===tarefa)vozPeerPromessa=null;}
 }
-async function vozProcessarSinal(s){
- if(!vozChamada||s.call_id!==vozChamada.id||s.sender_id===usuario?.id||vozProcessados.has(s.id)||!vozAceita)return;
- vozProcessados.add(s.id);const callId=vozChamada.id,versao=vozVersao;
- try{
-  if(s.kind==='offer'){
-   await vozCriarPeer();if(!vozPc||vozChamada?.id!==callId||versao!==vozVersao)return;const peer=vozPc;await peer.setRemoteDescription(new RTCSessionDescription(s.payload));if(vozPc!==peer||vozChamada?.id!==callId)return;const answer=await peer.createAnswer();await peer.setLocalDescription(answer);if(vozPc===peer&&vozChamada?.id===callId)await vozSinal('answer',peer.localDescription.toJSON());
-  }else if(s.kind==='answer'&&vozPc?.signalingState==='have-local-offer')await vozPc.setRemoteDescription(new RTCSessionDescription(s.payload));
-  else if(s.kind==='ice'){if(!vozPc?.remoteDescription){vozSinaisPendentes.push(s.payload);return;}await vozPc.addIceCandidate(new RTCIceCandidate(s.payload));}
-  if(vozPc?.remoteDescription&&vozSinaisPendentes.length){for(const c of vozSinaisPendentes.splice(0))await vozPc.addIceCandidate(new RTCIceCandidate(c));}
- }catch(e){if(vozChamada?.id===callId)vozAvisar('Não foi possível conectar: '+e.message);}
+// Include the first gathered candidates in SDP as a second delivery path;
+ // trickle ICE continues in parallel for slower networks.
+function vozEsperarIce(peer){
+ if(peer.iceGatheringState==='complete'||typeof peer.addEventListener!=='function')return Promise.resolve();
+ return new Promise(resolve=>{
+  let timer;const finish=()=>{clearTimeout(timer);peer.removeEventListener('icegatheringstatechange',change);resolve();};
+  const change=()=>{if(peer.iceGatheringState==='complete'||peer.signalingState==='closed')finish();};
+  peer.addEventListener('icegatheringstatechange',change);timer=setTimeout(finish,850);change();
+ });
 }
-async function vozLerSinais(){if(!vozChamada||!vozAceita)return;const id=vozChamada.id;const {data,error}=await db.from('voz_sinais').select('*').eq('call_id',id).order('created_at',{ascending:true}).limit(200);if(error)return;for(const s of data||[]){if(vozChamada?.id!==id)return;await vozProcessarSinal(s);}}
-async function vozOferecer(){if(!vozAceita||vozOfertaEnviada||vozOcupado)return;vozOcupado=true;try{await vozCriarPeer();if(!vozPc||!vozChamada)return;const offer=await vozPc.createOffer();await vozPc.setLocalDescription(offer);await vozSinal('offer',vozPc.localDescription.toJSON());vozOfertaEnviada=true;vozAvisar('Conectando…');}catch(e){vozAvisar('Não foi possível conectar: '+e.message);}finally{vozOcupado=false;}}
+function vozIceCompativel(peer,c){
+ if(!peer.remoteDescription)return false;
+ const fragment=c.usernameFragment;
+ if(!fragment)return true;const fragments=[...String(peer.remoteDescription.sdp||'').matchAll(/^a=ice-ufrag:([^\r\n]+)/gm)].map(m=>m[1].trim());
+ return !fragments.length||fragments.includes(fragment);
+}
+async function vozAdicionarIce(peer,c){
+ if(!vozIceCompativel(peer,c)){if(vozSinaisPendentes.length<300)vozSinaisPendentes.push(c);return;}
+ try{await peer.addIceCandidate(new RTCIceCandidate(c));}
+ catch(e){if(!peer.remoteDescription&&vozSinaisPendentes.length<300)vozSinaisPendentes.push(c);else vozUltimaFalha='Um candidato de rede não pôde ser aplicado.';}
+}
+async function vozEsvaziarIce(peer){
+ const pendentes=vozSinaisPendentes.splice(0);
+ for(const c of pendentes){if(vozPc!==peer)return;await vozAdicionarIce(peer,c);}
+}
+async function vozAplicarSinal(s,id,versao){
+ if(!vozValida(id,versao)||!vozAceita)return false;
+ if(s.kind==='ice'){
+  if(!vozPc){if(vozSinaisPendentes.length<300)vozSinaisPendentes.push(s.payload);return true;}
+  await vozAdicionarIce(vozPc,s.payload);return true;
+ }
+ if(s.kind==='offer'){
+  const peer=await vozCriarPeer();if(!vozValida(id,versao)||vozPc!==peer)return false;
+  if(peer.signalingState==='have-local-offer')return false;
+  await peer.setRemoteDescription(new RTCSessionDescription(s.payload));if(!vozValida(id,versao)||vozPc!==peer)return false;
+  // First install the offer, then previously received candidates, then answer.
+  await vozEsvaziarIce(peer);
+  const answer=await peer.createAnswer();await peer.setLocalDescription(answer);await vozEsperarIce(peer);
+  if(!vozValida(id,versao)||vozPc!==peer)return false;
+  await vozSinal('answer',{...peer.localDescription.toJSON(),nh_reply_to:s.payload.nh_negotiation_id||null},id,versao);
+  vozVigiarConexao(id,versao);return true;
+ }
+ if(s.kind==='answer'){
+  const peer=vozPc;if(!peer)return false;
+  if(s.payload.nh_reply_to&&vozNegociacao&&s.payload.nh_reply_to!==vozNegociacao)return true;
+  if(peer.signalingState!=='have-local-offer')return peer.remoteDescription?.sdp===s.payload.sdp;
+  await peer.setRemoteDescription(new RTCSessionDescription(s.payload));if(!vozValida(id,versao)||vozPc!==peer)return false;
+  await vozEsvaziarIce(peer);return true;
+ }
+ return true;
+}
+function vozProcessarSinal(s){
+ if(!s||!vozChamada||s.call_id!==vozChamada.id||s.sender_id===usuario?.id||!vozAceita||vozProcessados.has(s.id)||vozEmFila.has(s.id))return Promise.resolve();
+ const id=vozChamada.id,versao=vozVersao,fila=vozEmFila;fila.add(s.id);
+ // Realtime and polling may deliver the same signal or ICE ahead of SDP.
+ // Serialize every operation on the peer; mark it only after handling it.
+ const tarefa=vozFilaSinais.catch(()=>{}).then(async()=>{
+  if(!vozValida(id,versao)||!vozAceita||vozProcessados.has(s.id))return;
+  try{if(await vozAplicarSinal(s,id,versao)&&vozValida(id,versao))vozProcessados.add(s.id);}
+  catch(e){if(vozValida(id,versao)){vozUltimaFalha=vozErro(e);vozAvisar('Tentando restabelecer a sinalização…');}}
+ }).finally(()=>fila.delete(s.id));
+ vozFilaSinais=tarefa;return tarefa;
+}
+async function vozLerSinais(){
+ if(!vozChamada||!vozAceita)return;const id=vozChamada.id,versao=vozVersao;
+ try{const {data,error}=await db.from('voz_sinais').select('*').eq('call_id',id).neq('sender_id',usuario.id).order('created_at',{ascending:true}).limit(300);
+  if(error||!vozValida(id,versao))return;
+  for(const s of data||[]){if(!vozValida(id,versao))return;await vozProcessarSinal(s);}
+ }catch{}
+}
+async function vozOferecer(restart=false){
+ if(!vozAceita||(!restart&&vozOfertaEnviada)||vozOcupado||vozChamada?.status!=='ativa')return;
+ const id=vozChamada.id,versao=vozVersao;vozOcupado=true;
+ const tarefa=vozFilaSinais.catch(()=>{}).then(async()=>{
+  if(!vozValida(id,versao))return;
+  try{
+   const peer=await vozCriarPeer();if(!vozValida(id,versao)||vozPc!==peer)return;
+   if(restart&&vozConectado(peer))return;
+   if(restart&&typeof peer.restartIce==='function')peer.restartIce();
+   const negotiation=crypto.randomUUID(),offer=await peer.createOffer(restart?{iceRestart:true}:undefined);
+   if(!vozValida(id,versao)||vozPc!==peer)return;
+   vozNegociacao=negotiation;await peer.setLocalDescription(offer);await vozEsperarIce(peer);
+   if(!vozValida(id,versao)||vozPc!==peer)return;
+   await vozSinal('offer',{...peer.localDescription.toJSON(),nh_negotiation_id:negotiation},id,versao);
+   if(!vozValida(id,versao))return;vozOfertaEnviada=true;if(!vozConectado(peer))vozAvisar(restart?'Reconectando…':'Conectando…');
+   vozVigiarConexao(id,versao);
+  }catch(e){if(vozValida(id,versao)){vozUltimaFalha=vozErro(e);vozAvisar('Tentando restabelecer a sinalização…');vozVigiarConexao(id,versao);}}
+ });
+ vozFilaSinais=tarefa;
+ try{await tarefa;}finally{if(vozVersao===versao)vozOcupado=false;}
+}
+function vozAgendarToque(c){
+ clearTimeout(vozLimite);const id=c.id,versao=vozVersao;
+ vozLimite=setTimeout(async()=>{
+  if(!vozValida(id,versao))return;
+  try{const {data,error}=await db.from('voz_chamadas').update({status:'encerrada',ended_at:new Date().toISOString()}).eq('id',id).eq('status','tocando').select('id').maybeSingle();
+   if(error||!vozValida(id,versao))return;if(data){vozChamada=null;vozLimparMidia();vozTela(false);}else await vozLerChamada();
+  }catch{}
+ },Math.max(0,60000-(Date.now()-Date.parse(c.created_at))));
+}
 async function vozLerChamada(){
- if(!vozStory||!usuario||vozCriando||vozLendo)return;vozLendo=true;const story=vozStory;
+ if(!vozStory||!usuario||vozCriando||vozLendo)return;vozLendo=true;const story=vozStory,me=usuario.id,versaoLida=vozVersao,chamadaLida=vozChamada?.id;
  try{
   const {data,error}=await db.from('voz_chamadas').select('*').eq('story_id',story).in('status',['tocando','ativa']).order('created_at',{ascending:false}).limit(1);
-  if(error||story!==vozStory||!usuario)return;const c=data?.[0];
-  if(!c){if(vozChamada){vozLimparMidia();vozChamada=null;vozTela(false);}return;}
+  if(error||story!==vozStory||usuario?.id!==me||vozVersao!==versaoLida||vozCriando||(vozChamada&&vozChamada.id!==chamadaLida))return;const c=data?.[0];
+  if(!c){if(vozChamada){vozChamada=null;vozLimparMidia();vozTela(false);}return;}
   if(vozChamada&&vozChamada.id!==c.id){vozLimparMidia();vozChamada=null;}
   const nova=!vozChamada;
-  if(nova){vozChamada=c;vozTipo=c.media_type==='video'?'video':'audio';vozParceiro();vozTela(true);vozBotoes('tocando');if(c.status==='tocando')vozLimite=setTimeout(()=>vozEncerrar(),Math.max(0,60000-(Date.now()-Date.parse(c.created_at))));}
+  if(nova){vozChamada=c;vozTipo=c.media_type==='video'?'video':'audio';vozParceiro();vozTela(true);vozBotoes('tocando');if(c.status==='tocando')vozAgendarToque(c);}
+  // A slower poll must not overwrite a successful local accept.
+  if(vozChamada?.status==='ativa'&&c.status==='tocando'&&vozAceita)return;
   vozChamada=c;
   if(c.status==='tocando'){
-   if(Date.now()-Date.parse(c.created_at)>60000){await vozEncerrar();return;}
-   if(c.caller_id!==usuario.id){vozBotoes('tocando');vozAvisar(vozTipo==='video'?'Videochamada recebida':'Seu amor está ligando ♡');vozTocar('entrada');window.nhNotificarLigacao?.(c);}
-   else{vozBotoes('ligando');vozTocar('saida');}
+   if(c.caller_id!==me){vozBotoes('tocando');vozAvisar(vozTipo==='video'?'Videochamada recebida':'Seu amor está ligando ♡');vozTocar('entrada');window.nhNotificarLigacao?.(c);}
+   else{vozBotoes('ligando');vozAvisar('Chamando seu amor…');vozTocar('saida');}
   }else{
-   vozTocar(null);window.nhOcultarLigacao?.();clearTimeout(vozLimite);
-   if(!vozAceita){vozBotoes('tocando');vozEl('voz-atender').textContent='Retomar';vozAvisar('Toque para retomar esta chamada.');return;}
-   vozBotoes('ligando');if(c.caller_id===usuario.id)await vozOferecer();await vozLerSinais();
+   vozTocar(null);window.nhOcultarLigacao?.();clearTimeout(vozLimite);vozLimite=null;
+   if(!vozAceita){vozBotoes('tocando');vozEl('voz-atender').textContent='Ligar novamente';vozAvisar('A chamada anterior foi interrompida. Toque para ligar novamente.');return;}
+   vozBotoes('ligando');if(c.caller_id===me)await vozOferecer();await vozLerSinais();vozVigiarConexao(c.id,vozVersao);
   }
- }finally{vozLendo=false;}
+ }catch(e){if(story===vozStory&&vozChamada)vozUltimaFalha=vozErro(e);}
+ finally{vozLendo=false;}
 }
 async function vozIniciar(tipo='audio'){
- if(!vozStory||!usuario||vozCriando)return;if(vozChamada){vozTela(true);return;}
- vozCriando=true;vozTipo=tipo==='video'?'video':'audio';const story=vozStory;
+ if(vozCriando)return;if(!usuario||!historiaAtual?.historia_id){chatStatus('Abra a história do casal antes de ligar.');return;}
+ if(!vozStory)await vozConectarHistoria();if(!vozStory||!usuario)return;
+ if(vozChamada){vozTela(true);return;}
+ vozCriando=true;vozTipo=tipo==='video'?'video':'audio';const story=vozStory,me=usuario.id,versao=vozVersao;
+ vozParceiro();vozTela(true);vozBotoes('ligando');vozAvisar('Preparando chamada…');
  try{
-  const {data:existente,error:consulta}=await db.from('voz_chamadas').select('id').eq('story_id',story).in('status',['tocando','ativa']).limit(1);if(consulta)throw consulta;if(existente?.length)throw new Error('Já existe uma chamada em andamento.');
-  await vozObterMidia();if(story!==vozStory||!usuario)return;
-  const {data,error}=await db.from('voz_chamadas').insert({story_id:story,caller_id:usuario.id,status:'tocando',media_type:vozTipo}).select().single();if(error)throw error;
-  if(story!==vozStory||!usuario){await db.from('voz_chamadas').update({status:'encerrada',ended_at:new Date().toISOString()}).eq('id',data.id);return;}
-  vozChamada=data;vozAceita=true;vozParceiro();vozTela(true);vozBotoes('ligando');vozAvisar('Chamando seu amor…');vozTocar('saida');vozLimite=setTimeout(()=>vozEncerrar(),60000);
- }catch(e){if(story===vozStory&&usuario){vozLimparMidia();vozTela(true);vozBotoes('ligando');vozAvisar('Não foi possível ligar: '+e.message);}}finally{vozCriando=false;}
+  const {data:existente,error:consulta}=await db.from('voz_chamadas').select('id').eq('story_id',story).in('status',['tocando','ativa']).limit(1);
+  if(versao!==vozVersao||story!==vozStory||usuario?.id!==me)return;
+  if(consulta)throw consulta;
+  if(existente?.length){vozCriando=false;await vozLerChamada();return;}
+  await vozObterMidia();if(versao!==vozVersao||story!==vozStory||usuario?.id!==me)return;
+  const {data,error}=await db.from('voz_chamadas').insert({story_id:story,caller_id:me,status:'tocando',media_type:vozTipo}).select().single();if(error)throw error;
+  if(versao!==vozVersao||story!==vozStory||usuario?.id!==me){await db.from('voz_chamadas').update({status:'encerrada',ended_at:new Date().toISOString()}).eq('id',data.id).eq('status','tocando');return;}
+  vozChamada=data;vozAceita=true;vozParceiro();vozTela(true);vozBotoes('ligando');vozAvisar('Chamando seu amor…');vozTocar('saida');vozAgendarToque(data);
+ }catch(e){if(story===vozStory&&usuario?.id===me&&versao===vozVersao){vozLimparMidia();vozTela(true);vozBotoes('ligando');vozAvisar('Não foi possível ligar: '+vozErro(e));}}
+ finally{if(vozVersao===versao)vozCriando=false;}
 }
 async function vozAtender(){
- if(!vozChamada||vozOcupado)return;vozOcupado=true;const c=vozChamada;
- try{vozTipo=c.media_type==='video'?'video':'audio';await vozCriarPeer();if(vozChamada?.id!==c.id)return;
-  const {error}=await db.from('voz_chamadas').update({status:'ativa'}).eq('id',c.id).eq('status','tocando');if(error)throw error;if(vozChamada?.id!==c.id||!usuario||vozStory!==c.story_id)return;
-  vozAceita=true;vozChamada={...c,status:'ativa'};vozTocar(null);window.nhOcultarLigacao?.();vozBotoes('ligando');vozAvisar('Conectando…');
- }catch(e){vozAvisar('Não foi possível atender: '+e.message);}finally{vozOcupado=false;}
- if(vozAceita){if(c.caller_id===usuario?.id)await vozOferecer();else await vozLerSinais();}
+ if(!vozChamada||vozOcupado)return;const c=vozChamada,versao=vozVersao;
+ if(c.status==='ativa'&&!vozAceita){const tipo=c.media_type;await vozEncerrar();if(usuario&&vozStory===c.story_id)await vozIniciar(tipo);return;}
+ vozOcupado=true;vozEl('voz-atender').disabled=true;
+ try{
+  vozTipo=c.media_type==='video'?'video':'audio';vozAvisar('Preparando microfone e câmera…');
+  await vozCriarPeer();if(!vozValida(c.id,versao))return;
+  const {data,error}=await db.from('voz_chamadas').update({status:'ativa'}).eq('id',c.id).eq('status','tocando').select().maybeSingle();
+  if(error)throw error;if(!data)throw new Error('A ligação foi encerrada antes de atender.');
+  if(!vozValida(c.id,versao))return;
+  vozAceita=true;vozChamada=data;clearTimeout(vozLimite);vozLimite=null;vozTocar(null);window.nhOcultarLigacao?.();vozBotoes('ligando');vozAvisar('Conectando…');vozVigiarConexao(c.id,versao);
+ }catch(e){if(vozValida(c.id,versao)){vozLimparMidia();vozChamada=c;vozBotoes('tocando');vozAgendarToque(c);vozAvisar('Não foi possível atender: '+vozErro(e));vozTocar('entrada');}}
+ finally{if(vozVersao===versao){vozOcupado=false;vozEl('voz-atender').disabled=false;}}
+ if(vozValida(c.id,versao)&&vozAceita){if(c.caller_id===usuario?.id)await vozOferecer();else await vozLerSinais();}
 }
-async function vozEncerrar(){const c=vozChamada;vozChamada=null;vozLimparMidia();vozTela(false);if(document.fullscreenElement===vozEl('voz-tela'))document.exitFullscreen().catch(()=>{});if(c){const {error}=await db.from('voz_chamadas').update({status:'encerrada',ended_at:new Date().toISOString()}).eq('id',c.id);if(error)console.warn('Não foi possível finalizar a sinalização:',error.message);}}
-function vozDesligar(){clearInterval(vozPoll);vozPoll=null;if(vozCanal&&db)db.removeChannel(vozCanal);vozCanal=null;vozStory=null;if(vozChamada)vozEncerrar().catch(console.warn);else{vozLimparMidia();vozTela(false);}}
-async function vozConectarHistoria(){const story=historiaAtual?.historia_id;if(!story){vozDesligar();return;}if(vozStory===story)return;vozDesligar();vozStory=story;vozCanal=db.channel('voz-notificacoes-'+story).on('postgres_changes',{event:'*',schema:'public',table:'voz_chamadas',filter:'story_id=eq.'+story},()=>vozLerChamada()).on('postgres_changes',{event:'INSERT',schema:'public',table:'voz_sinais',filter:'story_id=eq.'+story},e=>vozProcessarSinal(e.new)).subscribe(status=>{if(status==='SUBSCRIBED')vozLerChamada().catch(()=>{})});let idle=0;vozPoll=setInterval(()=>{if(vozChamada||(!document.hidden&&++idle%7===0))vozLerChamada()},1800);await vozLerChamada();}
+async function vozEncerrar(){
+ const c=vozChamada;vozChamada=null;vozLimparMidia();vozEl('voz-atender').disabled=false;vozTela(false);
+ if(document.fullscreenElement===vozEl('voz-tela'))document.exitFullscreen().catch(()=>{});
+ if(c){try{const {error}=await db.from('voz_chamadas').update({status:'encerrada',ended_at:new Date().toISOString()}).eq('id',c.id).in('status',['tocando','ativa']);if(error)console.warn('Não foi possível finalizar a sinalização:',error.message);}catch(e){console.warn('Não foi possível finalizar a sinalização:',e?.message);}}
+}
+function vozDesligar(){clearInterval(vozPoll);vozPoll=null;if(vozCanal&&db)db.removeChannel(vozCanal);vozCanal=null;vozStory=null;if(vozChamada)vozEncerrar().catch(()=>{});else{vozLimparMidia();vozTela(false);}}
+async function vozConectarHistoria(){
+ const story=historiaAtual?.historia_id;if(!story){vozDesligar();return;}if(vozStory===story)return;vozDesligar();vozStory=story;
+ vozCanal=db.channel('voz-notificacoes-'+story).on('postgres_changes',{event:'*',schema:'public',table:'voz_chamadas',filter:'story_id=eq.'+story},()=>vozLerChamada()).on('postgres_changes',{event:'INSERT',schema:'public',table:'voz_sinais',filter:'story_id=eq.'+story},e=>vozProcessarSinal(e.new)).subscribe(status=>{if(status==='SUBSCRIBED')vozLerChamada().catch(()=>{});});
+ let idle=0;vozPoll=setInterval(()=>{if(vozChamada||(!document.hidden&&++idle%3===0))vozLerChamada().catch(()=>{});},1500);await vozLerChamada();
+}
+window.addEventListener('online',()=>{if(vozStory){vozLerChamada();if(vozChamada?.status==='ativa'&&vozAceita){vozConexaoFalhou=false;vozTentativas=0;vozVigiarConexao(vozChamada.id,vozVersao);}}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&vozStory)vozLerChamada();});
 vozEl('chat-ligar').onclick=()=>vozIniciar('audio');vozEl('chat-video').onclick=()=>vozIniciar('video');vozEl('voz-atender').onclick=()=>vozAtender();vozEl('voz-recusar').onclick=vozEl('voz-encerrar').onclick=()=>vozEncerrar();
 vozEl('voz-microfone').onclick=()=>{const t=vozLocal?.getAudioTracks()[0];if(!t)return;t.enabled=!t.enabled;vozEl('voz-microfone').setAttribute('aria-pressed',String(!t.enabled));vozEl('voz-microfone').setAttribute('aria-label',t.enabled?'Silenciar microfone':'Ativar microfone');};
 vozEl('voz-camera').onclick=()=>{const t=vozLocal?.getVideoTracks()[0];if(!t)return;t.enabled=!t.enabled;vozEl('voz-camera').setAttribute('aria-pressed',String(t.enabled));vozEl('voz-camera').setAttribute('aria-label',t.enabled?'Desativar câmera':'Ativar câmera');};
