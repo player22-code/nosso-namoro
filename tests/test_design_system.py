@@ -84,7 +84,8 @@ with sync_playwright() as p:
         chat=page.locator("#janela-chat")
         chat.wait_for(state="visible")
         assert page.locator("#chat-ligar").is_visible() and page.locator("#chat-video").is_visible()
-        assert page.locator("#chat-ligar").bounding_box()["width"] >= 39
+        page.wait_for_timeout(320)
+        assert page.locator("#chat-ligar").bounding_box()["width"] >= 39, page.locator("#chat-ligar").evaluate("(n)=>({box:n.getBoundingClientRect().toJSON(), width:getComputedStyle(n).width, zoom:getComputedStyle(n).zoom, chatClass:n.closest('#janela-chat').className})")
         assert not page.locator("#chat-texto-enviar").is_disabled()
         page.screenshot(path=str(OUT/f"chat-{width}.png"))
         page.locator("#chat-fechar").click()
