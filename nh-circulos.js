@@ -242,7 +242,7 @@ function navigate(t){
  nav.querySelector('[aria-current=page]')?.removeAttribute('aria-current');
  const active=nav.children[sections.indexOf(t)];
  active.setAttribute('aria-current','page');
- if(active.offsetLeft<nav.scrollLeft||active.offsetLeft+active.offsetWidth>nav.scrollLeft+nav.clientWidth)nav.scrollLeft=Math.max(0,active.offsetLeft-12);
+ active.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
  draw();main.scrollTop=t==='Chat'?main.scrollHeight:0;
 }
 // Ignore unrelated changes (including movement) while a section is in use.

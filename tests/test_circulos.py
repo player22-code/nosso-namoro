@@ -139,9 +139,18 @@ with sync_playwright() as p:
     }""")
     page.wait_for_function("document.querySelector('.cc-main').textContent.includes('❤️')")
     assert page.evaluate("window.keptBubble.isConnected")
+    # Let the fling end before tapping a different scroll surface.
+    page.locator('.cc-main').evaluate('''async n=>{
+        let y=n.scrollTop,steady=0;
+        for(let i=0;i<160&&steady<5;i++){
+            await new Promise(requestAnimationFrame);
+            steady=n.scrollTop===y?steady+1:0;y=n.scrollTop;
+        }
+    }''')
     for name in ['Vila','Início','Pessoas','Chat','Agenda','Vila','Chat','Início']:
         touch_tab(name)
-        assert page.locator('.cc-nav [aria-current=page]').inner_text()==name
+        print('Tapped',name,'active',page.locator('.cc-nav [aria-current=page]').inner_text(),flush=True)
+        page.wait_for_function("name=>document.querySelector('.cc-nav [aria-current=page]')?.textContent===name",arg=name,timeout=3000)
     print('PASS touch scrolling, incremental chat, 50 messages and tab switches with 4x CPU slowdown')
     page.locator('#circulos>.cc-row>button').first.click()
     page.locator('.im-thread[data-type=Grupos]').wait_for()
