@@ -1,0 +1,33 @@
+/* Original animated illustrated day/night pill. No external assets or JS animation loop. */
+#nh-floating-theme-switch{
+ position:fixed!important;z-index:1352!important;inset:auto auto calc(16px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))!important;
+ display:grid!important;place-items:center!important;width:84px!important;min-width:84px!important;height:46px!important;min-height:46px!important;
+ padding:3px!important;margin:0!important;border:1px solid #fff9!important;border-radius:999px!important;background:#fff8!important;box-shadow:0 5px 18px #38243c45,0 1px 3px #37223035!important;cursor:pointer!important;overflow:visible!important;touch-action:manipulation;isolation:isolate;
+ transition:box-shadow .25s,background .3s!important;animation:none!important;transform:none!important;
+}
+#nh-floating-theme-switch:focus-visible{outline:3px solid #c981af!important;outline-offset:3px!important}
+#nh-floating-theme-switch:active{scale:.96}
+#nh-floating-theme-switch .nh-theme-switch-track{position:relative;display:block;width:100%;height:100%;overflow:hidden;isolation:isolate;border-radius:999px;background:linear-gradient(180deg,#fbdc90,#eeb061);box-shadow:inset 0 1px 5px #57382b42,inset 0 -1px 2px #ffffff66;transition:background .45s}
+#nh-floating-theme-switch .nh-switch-day,#nh-floating-theme-switch .nh-switch-night{position:absolute;inset:0;display:block;overflow:hidden;transition:opacity .4s,transform .6s cubic-bezier(.25,.75,.25,1);pointer-events:none}
+#nh-floating-theme-switch .nh-switch-day{opacity:1;transform:translateX(0);background:linear-gradient(#f8d98f,#f2b772)}
+#nh-floating-theme-switch .nh-switch-night{opacity:0;transform:translateX(13px);background:linear-gradient(#142334,#30496a 76%,#53627b)}
+#nh-floating-theme-switch .nh-switch-sun{position:absolute;top:5px;left:12px;width:14px;height:14px;border-radius:50%;background:#fff1a2;box-shadow:0 0 8px 2px #fff0a0ad}
+#nh-floating-theme-switch .nh-switch-mountains,#nh-floating-theme-switch .nh-switch-foreground{position:absolute;inset:0;display:block}
+#nh-floating-theme-switch .nh-switch-day .nh-switch-mountains{background:linear-gradient(130deg,#b17d52,#d7a164);clip-path:polygon(0 58%,15% 35%,29% 63%,43% 34%,61% 76%,79% 48%,100% 67%,100% 100%,0 100%)}
+#nh-floating-theme-switch .nh-switch-day .nh-switch-foreground{background:linear-gradient(20deg,#98693e,#c38b50);clip-path:polygon(0 81%,21% 58%,44% 86%,67% 55%,86% 84%,100% 75%,100% 100%,0 100%)}
+#nh-floating-theme-switch .nh-switch-night .nh-switch-mountains{background:linear-gradient(100deg,#30465e,#52657b);clip-path:polygon(0 70%,20% 43%,43% 70%,62% 37%,77% 59%,89% 42%,100% 63%,100% 100%,0 100%)}
+#nh-floating-theme-switch .nh-switch-night .nh-switch-foreground{background:#1d3048;clip-path:polygon(0 86%,19% 64%,36% 83%,54% 67%,70% 86%,93% 64%,100% 83%,100% 100%,0 100%)}
+#nh-floating-theme-switch .nh-switch-stars{position:absolute;inset:0;background:radial-gradient(circle at 48% 19%,#fff8da 0 1px,transparent 1.6px),radial-gradient(circle at 63% 42%,#fff4d4 0 1px,transparent 1.6px),radial-gradient(circle at 87% 16%,#fff8db 0 1px,transparent 1.6px),radial-gradient(circle at 92% 46%,#fff8db 0 .7px,transparent 1.5px)}
+#nh-floating-theme-switch .nh-switch-moon{position:absolute;right:12px;top:5px;width:13px;height:13px;border-radius:50%;background:#fff0bc;box-shadow:0 0 7px #fff0bc80}
+#nh-floating-theme-switch .nh-switch-moon:before{content:"";position:absolute;right:-2px;top:-2px;width:12px;height:12px;border-radius:50%;background:#1f3149}
+#nh-floating-theme-switch .nh-switch-thumb{position:absolute;top:3px;left:3px;width:32px;height:32px;border-radius:50%;background:linear-gradient(145deg,#fff,#eaecee);box-shadow:0 2px 5px #20293a69,inset 0 1px 1px #fff;transform:translateX(38px);transition:transform .48s cubic-bezier(.22,.85,.26,1),background .3s}
+#nh-floating-theme-switch[aria-checked=true]{background:#35425999!important;border-color:#c6cde56b!important;box-shadow:0 5px 18px #0008,0 1px 3px #0004!important}
+#nh-floating-theme-switch[aria-checked=true] .nh-switch-day{opacity:0;transform:translateX(-13px)}
+#nh-floating-theme-switch[aria-checked=true] .nh-switch-night{opacity:1;transform:translateX(0)}
+#nh-floating-theme-switch[aria-checked=true] .nh-switch-thumb{transform:translateX(0)}
+body:has(#nh-floating-theme-switch) #botao-tema{display:none!important}
+html.nh-chat-open #nh-floating-theme-switch,body:has(#janela-configuracoes:not([hidden])) #nh-floating-theme-switch,body:has(#voz-tela:not([hidden])) #nh-floating-theme-switch,body:has(dialog[open]) #nh-floating-theme-switch{display:none!important}
+html.nh-mobile-ux body.nh-pet-floats[data-nh-workspace=pet] #nh-floating-theme-switch{inset:var(--nh-pet-theme-top) auto auto var(--nh-pet-float-left)!important}
+html.nh-mobile-ux body[data-interface="vidro"].nh-clean-active.nh-pet-floats[data-nh-workspace=pet] #abrir-chat:not([hidden]){inset:var(--nh-pet-chat-top) var(--nh-pet-float-right) auto auto!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+html.nh-mobile-ux body.nh-pet-floats[data-nh-workspace=pet] #abrir-chat::before{inset:11px!important}
+@media(prefers-reduced-motion:reduce){#nh-floating-theme-switch,#nh-floating-theme-switch *{transition:none!important;animation:none!important}}

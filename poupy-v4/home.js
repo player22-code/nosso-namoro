@@ -28,8 +28,8 @@ let c={},id='',state=null,revision=0,epoch=0,channel=null,busy=false,ready=false
 const animationCache=new Map();
 root.classList.add('p4-live');
 root.innerHTML=`<div class="p4">
-<header class="p4-head"><div><div class="p4-kicker" data-p4-mode>Nosso pet</div><h2 id="p4-name">Poupy</h2><button type="button" class="p4-textbtn" data-p4-panel="settings">Editar perfil</button></div><div class="p4-wallet"><span>Moedas do pet</span><strong>✦ <b id="p4-coins">—</b></strong><button type="button" class="p4-textbtn" data-p4-panel="progress">Progresso ›</button></div></header>
-<div class="p4-xp"><span id="p4-level">Nível 1</span><progress id="p4-xp" max="20" value="0" aria-label="Experiência"></progress><small id="p4-xp-text"></small></div>
+<header class="p4-head"><div class="p4-identity"><img class="p4-avatar" alt="" hidden><div class="p4-identity-copy"><div class="p4-kicker" data-p4-mode>Nosso pet</div><h2 id="p4-name">Poupy</h2><button type="button" class="p4-textbtn" data-p4-panel="settings">Editar perfil</button></div></div><div class="p4-wallet"><span>Moedas do pet</span><strong><span class="p4-coin-mark" aria-hidden="true">✦</span> <b id="p4-coins">—</b></strong><button type="button" class="p4-textbtn" data-p4-panel="progress">Progresso ›</button></div></header>
+<div class="p4-xp"><span id="p4-level"><span id="p4-level-number">Nível 1</span><span id="p4-level-age"></span></span><progress id="p4-xp" max="20" value="0" aria-label="Experiência"></progress><small id="p4-xp-text"></small></div>
 <div class="p4-world">
  <nav class="p4-rooms" aria-label="Cômodos do pet"></nav>
  <div class="p4-stage" data-room="living" aria-label="Cômodo interativo"><div class="p4-wall"></div><div class="p4-floor"></div><div class="p4-window"><span></span></div><div class="p4-roomlabel"></div><div class="p4-furniture"></div><div class="p4-petwrap"><div class="p4-shadow"></div><button type="button" class="p4-pet" aria-label="Dar carinho ao Poupy"><img alt="Poupy" draggable="false"><span class="p4-extra-outfit"></span></button><div class="p4-petbubble" aria-hidden="true"></div></div><div class="p4-fixtures"></div><div class="p4-scene-fx" aria-hidden="true"></div><div class="p4-away" hidden><span>O Poupy está dormindo no quarto.</span><button type="button">Ir ao quarto</button></div><div class="p4-placing" hidden></div><div class="p4-night" hidden></div></div>
@@ -37,7 +37,7 @@ root.innerHTML=`<div class="p4">
 </div>
 <div class="p4-needs" aria-label="Necessidades"></div>
 <div class="p4-actions" aria-label="Cuidados"></div>
-<div class="p4-menu"><button type="button" data-p4-panel="shop">🛍️ Loja</button><button type="button" data-p4-panel="games">🎮 Jogos</button><button type="button" data-p4-panel="missions">🏆 Missões</button><button type="button" data-p4-panel="history">💌 Atividade</button></div>
+<div class="p4-menu"><button type="button" data-p4-panel="shop"><span class="p4-menu-icon" aria-hidden="true">🛍️</span><span>Loja</span></button><button type="button" data-p4-panel="games"><span class="p4-menu-icon" aria-hidden="true">🎮</span><span>Jogos</span></button><button type="button" data-p4-panel="missions"><span class="p4-menu-icon" aria-hidden="true">📋</span><span>Missões</span></button><button type="button" data-p4-panel="history"><span class="p4-menu-icon" aria-hidden="true">🗓️</span><span>Atividade</span></button></div>
 <p class="p4-status" role="status" aria-live="polite" id="p4-status">Entre na sua conta para cuidar do Poupy.</p>
 <button type="button" class="p4-retry" hidden>Sincronizar agora</button>
 <dialog class="p4-dialog" aria-labelledby="p4-panel-title"><header><h3 id="p4-panel-title"></h3><span class="p4-bag" hidden aria-label="Itens no inventário">🛍 <b>0</b></span><button type="button" class="p4-close" aria-label="Fechar">×</button></header><div class="p4-content"></div><p class="p4-modal-status" role="status" aria-live="polite"></p></dialog>
@@ -224,9 +224,9 @@ stage.addEventListener('pointermove',ev=>{if(dragging?.id!==ev.pointerId)return;
 stage.addEventListener('pointerup',ev=>{if(dragging?.id!==ev.pointerId)return;const d=dragging;dragging=null;if(!d.moved)return;const item=placement;placement='';ignoreClick=Date.now()+350;action('place',item,savedPosition(item,Math.round(parseFloat(d.element.style.left)),Math.round(parseFloat(d.element.style.top))));renderRoom()});
 stage.addEventListener('pointercancel',()=>{dragging=null;renderRoom()});
 pet.addEventListener('click',ev=>{if(placement||room!=='living'||state?.sleeping)return;ev.stopPropagation();action('pet')});
-for(const [k,v] of Object.entries(rooms)){const b=button(v[1]+' '+v[0],()=>setRoom(k));b.dataset.room=k;$('.p4-rooms').append(b)}
+for(const [k,v] of Object.entries(rooms)){const b=button('',()=>setRoom(k));b.dataset.room=k;b.setAttribute('aria-label',v[0]);b.append(e('span','p4-room-icon',v[1]),e('span','p4-room-name',v[0]));if(k==='bathroom')b.append(e('span','p4-room-short','Banho'));$('.p4-rooms').append(b)}
 const needs={hunger:['🍴','Comida'],clean:['🫧','Higiene'],happy:['♡','Alegria'],energy:['☾','Energia']};
-for(const [k,v] of Object.entries(needs)){let n=e('div','p4-need');n.append(e('span','p4-need-label',v[0]+' '+v[1]),e('b','', '—'));const bar=e('progress');bar.max=100;bar.value=0;bar.setAttribute('aria-label',v[1]);n.append(bar);n.dataset.need=k;$('.p4-needs').append(n)}
+for(const [k,v] of Object.entries(needs)){let n=e('div','p4-need');const label=e('span','p4-need-label');label.append(e('span','p4-need-icon',v[0]),e('span','p4-need-name',v[1]));n.append(label,e('b','', '—'));const bar=e('progress');bar.max=100;bar.value=0;bar.setAttribute('aria-label',v[1]);n.append(bar);n.dataset.need=k;$('.p4-needs').append(n)}
 const actions=[['food','kitchen','🛒','Comprar comida',()=>openPanel('shop')],['bath','bathroom','🛁','Dar banho',()=>action('bath')],['pet','living','💕','Carinho',()=>action('pet')],['toy','living','⚽','Brincar',()=>action('toy')],['sleep','bedroom','🌙','Dormir',()=>action('sleep')],['garden','garden','🌱','Regar',()=>action('garden')]];
 for(const [k,r,icon,label,fn] of actions){const b=button('',fn);b.dataset.action=k;b.dataset.careRoom=r;b.append(e('span','',icon),e('strong','',label));$('.p4-actions').append(b)}
 function render(){
@@ -234,18 +234,18 @@ function render(){
  $('.p4-kicker').textContent=c.modo==='solo'?'Meu pet':'Nosso pet';
  $('#p4-name').textContent=state?.name||'Poupy';
  $('#p4-coins').textContent=state?.coins??'—';
- const lv=Number(state?.level||1),xp=Number(state?.xp||0);$('#p4-level').textContent='Nível '+lv+' · '+age(lv)[0];$('#p4-xp').max=lv*20;$('#p4-xp').value=xp;$('#p4-xp-text').textContent=state?Math.floor(xp)+' / '+lv*20+' XP':'';
+ const lv=Number(state?.level||1),xp=Number(state?.xp||0);$('#p4-level-number').textContent='Nível '+lv;$('#p4-level-age').textContent=' · '+age(lv)[0];$('#p4-level').title=age(lv)[0];const avatar=$('.p4-avatar'),outfit=state?.outfit||'none',avatarKey=age(lv)[1]+':'+outfit;if(window.PoupyArt&&avatar.dataset.avatarKey!==avatarKey){avatar.dataset.avatarKey=avatarKey;avatar.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(window.PoupyArt.svg(age(lv)[1],'idle',0,['bow','cap','glasses','crown','tie'].includes(outfit)?outfit:'none'));avatar.hidden=false;}$('#p4-xp').max=lv*20;$('#p4-xp').value=xp;$('#p4-xp-text').textContent=state?Math.floor(xp)+' / '+lv*20+' XP':'';
  for(const n of $('.p4-needs').children){const val=Math.max(0,Math.min(100,Number(state?.[n.dataset.need]||0)));n.querySelector('b').textContent=state?Math.round(val)+'%':'—';n.querySelector('progress').value=val;n.dataset.low=String(!!state&&val<30)}
  $('.p4-actions').querySelector('[data-action="sleep"] strong').textContent=state?.sleeping?'Acordar':'Dormir';
  for(const b of $('.p4-actions').children){b.hidden=b.dataset.careRoom!==room||(state?.sleeping&&b.dataset.action!=='sleep'&&b.dataset.action!=='food');b.disabled=!state}
  $('.p4-actions').hidden=[...$('.p4-actions').children].every(b=>b.hidden);
- const gameButton=$('[data-p4-panel="games"]');gameButton.hidden=room!=='living'||!!state?.sleeping;
+ const gameButton=$('[data-p4-panel="games"]');gameButton.hidden=!root.classList.contains('p4-compact')&&(room!=='living'||!!state?.sleeping);gameButton.title=state?.sleeping?'O Poupy está dormindo':room!=='living'?'Jogar na sala':'';
  pet.setAttribute('aria-label',room==='living'?'Dar carinho ao Poupy':'Poupy');pet.tabIndex=room==='living'&&!state?.sleeping?0:-1;
  $('.p4-away').hidden=!(state?.sleeping&&room!=='bedroom');
  let label=!state?'Preparando o cantinho…':state.sick?'Precisa de cuidados':state.sleeping?'Dormindo tranquilamente':state.hunger<30?'Está com fome':state.clean<30?'Quer tomar banho':state.energy<25?'Está cansado':state.happy<35?'Quer companhia':state.happy>80?'Está feliz com vocês':'Explorando a casa';
  const date=typeof historiaAtual!=='undefined'?historiaAtual?.data_inicio:null,nowDate=new Date();const md=String(nowDate.getMonth()+1).padStart(2,'0')+'-'+String(nowDate.getDate()).padStart(2,'0'); if(c.modo==='casal'&&date&&String(date).slice(5,10)===md&&!state?.sick)label='💖 Hoje é uma data especial do casal!';if(state?.sleeping&&room!=='bedroom')label='Descansando no quarto';else if(room==='kitchen'&&state&&!state.sleeping)label='Toque ou arraste uma comida até o Poupy';else if(room==='bedroom'&&state&&!state.sleeping)label='Toque na cama para descansar';else if(room==='bathroom'&&state&&!state.sleeping)label='Toque na banheira para dar banho';$('#p4-mood').textContent=label;$('.p4-night').hidden=!(state?.sleeping&&room==='bedroom');
  $('#p4-status').textContent=status;$('.p4-retry').hidden=!!ready&&navigator.onLine&&!queued().length;
- root.querySelectorAll('.p4-actions button,.p4-menu button,.p4-textbtn').forEach(b=>b.disabled=!state);
+ root.querySelectorAll('.p4-actions button,.p4-menu button,.p4-textbtn').forEach(b=>b.disabled=!state);gameButton.disabled=!state||!!state?.sleeping;
  const newRoomKey=JSON.stringify([state?.owned,state?.decor,state?.inventory,state?.sick,state?.sleeping,room]);if(oldRoomKey!==newRoomKey){stage.dataset.furnitureKey=newRoomKey;renderRoom()}
  if(notify&&state&&(state.hunger<25||state.clean<25||state.sick)&&document.visibilityState==='visible'){try{if(!sessionStorage.getItem('p4-care:'+id)){sessionStorage.setItem('p4-care:'+id,'1');window.nhQuality?.toast?.('O Poupy precisa de cuidados!');if(typeof Notification!=='undefined'&&Notification.permission==='granted')navigator.serviceWorker?.ready?.then(reg=>reg.showNotification('Nossa História',{body:'O Poupy precisa de cuidados!',tag:'poupy-care'})).catch(()=>{})}}catch{}}
 }
@@ -336,7 +336,33 @@ function renderPanel(){
   for(const [key,d] of Object.entries(games))content.append(line(d[1]+' '+d[0],d[2]+' Recorde: '+(state.best?.[key]||0),button('Jogar',()=>startGame(key))));break;
  }
 }
-root.querySelectorAll('[data-p4-panel]').forEach(b=>b.onclick=()=>openPanel(b.dataset.p4Panel));$('.p4-close').onclick=closePanel;dlg.addEventListener('close',()=>{stopGame();panel=''});$('.p4-retry').onclick=()=>sync(true);
+root.querySelectorAll('[data-p4-panel]').forEach(b=>b.onclick=()=>{if(b.dataset.p4Panel==='games'&&room!=='living'&&root.classList.contains('p4-compact')&&!state?.sleeping)setRoom('living');openPanel(b.dataset.p4Panel)});$('.p4-close').onclick=closePanel;dlg.addEventListener('close',()=>{stopGame();panel=''});$('.p4-retry').onclick=()=>sync(true);
+// Fit the compact pet to the usable phone viewport without scaling text or clipping controls.
+const phoneQuery=matchMedia('(max-width:600px)');
+let layoutFrame=0;
+function layoutPet(){
+ layoutFrame=0;
+ const html=document.documentElement,phone=phoneQuery.matches||['nh-phone-device','nh-phone-wide','nh-mobile-ux'].some(k=>html.classList.contains(k));
+ const changed=root.classList.contains('p4-compact')!==phone;
+ root.classList.toggle('p4-compact',phone);
+ if(changed)render();
+ if(!phone||!root.getClientRects().length||!stage.offsetHeight)return;
+ const scale=html.classList.contains('nh-phone-wide')?Number(html.style.getPropertyValue('--nh-phone-scale'))||1:1;
+ const vh=(window.visualViewport?.height||innerHeight)/scale;
+ const nav=Number.parseFloat(getComputedStyle(html).getPropertyValue('--nh-sticky-nav-height'))||0;
+ const top=Math.max(nav,root.getBoundingClientRect().top/scale);
+ const shell=$('.p4'),nonStage=shell.offsetHeight-stage.offsetHeight;
+ const h=Math.max(218,Math.min(440,Math.floor(vh-top-nonStage-12)));
+ if(Math.abs((Number.parseFloat(root.style.getPropertyValue('--p4-stage-h'))||0)-h)>2)root.style.setProperty('--p4-stage-h',h+'px');
+}
+function queueLayout(){if(!layoutFrame)layoutFrame=requestAnimationFrame(layoutPet)}
+phoneQuery.addEventListener('change',queueLayout);
+new MutationObserver(queueLayout).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+new MutationObserver(queueLayout).observe(document.body,{attributes:true,attributeFilter:['data-nh-workspace','data-aba']});
+if('ResizeObserver' in window)new ResizeObserver(queueLayout).observe($('.p4'));
+window.addEventListener('resize',queueLayout,{passive:true});
+window.visualViewport?.addEventListener('resize',queueLayout,{passive:true});
+queueLayout();
 sound=!!read('p4-vibration');notify=!!read('p4-notify');effects=!!read('p4-effects');if(effects)root.addEventListener('pointerdown',()=>{try{const Audio=window.AudioContext||window.webkitAudioContext;audioCtx=audioCtx||new Audio();audioCtx.resume().catch(()=>{})}catch{}},{once:true});
 // Mini-game engine: timed, bounded score and server ticket. Each game has its own controls.
 function stopGame(){if(session){clearInterval(session.timer);clearTimeout(session.delay);session=null}}

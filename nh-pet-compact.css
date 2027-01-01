@@ -1,0 +1,66 @@
+/* Compact phone home for Poupy. Desktop keeps the existing workspace. */
+#poupy-web.p4-live .p4-avatar,#poupy-web.p4-live .p4-room-short{display:none}
+#poupy-web.p4-live .p4-room-icon,#poupy-web.p4-live .p4-need-icon,#poupy-web.p4-live .p4-menu-icon{margin-inline-end:.25em}
+#poupy-web.p4-live .p4-coin-mark{font:inherit!important;color:inherit!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4{
+  display:grid!important;grid-template-columns:minmax(0,1.04fr) minmax(0,1.2fr) minmax(0,.68fr)!important;grid-template-rows:auto auto auto auto auto auto auto!important;gap:8px!important;padding:7px!important;border-radius:20px!important;min-height:0!important;align-items:center!important
+}
+html body[data-interface="vidro"] #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4{background:transparent!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-head{display:contents!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-identity{grid-area:1/1!important;display:flex;align-items:center;gap:5px;min-width:0;min-height:44px;border-right:1px solid #d6aabd55;padding-right:4px}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-identity-copy{min-width:0}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-avatar:not([hidden]){display:block!important;width:30px;height:30px;flex:0 0 30px;object-fit:contain;background:#fffbf9;border:1px solid #d6aabd;border-radius:50%;box-shadow:0 2px 5px #6b3f5822}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-kicker{display:none}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact #p4-name{font-family:system-ui,sans-serif!important;font-size:clamp(13px,4.2cqi,19px)!important;line-height:1.13!important;font-weight:750!important;overflow-wrap:anywhere;margin:0!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-head .p4-textbtn{font-size:10px!important;min-height:23px!important;height:auto!important;padding:2px 0!important;line-height:1.1!important;white-space:normal!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-xp{grid-area:1/2!important;display:grid!important;grid-template-columns:1fr!important;grid-template-rows:auto 6px auto!important;gap:3px!important;align-content:center!important;padding:0 4px!important;text-align:center;max-width:none!important;min-width:0!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact #p4-level{font-size:13px!important;line-height:1.1;white-space:nowrap}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact #p4-level-age{display:none}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact #p4-xp{grid-area:2/1!important;height:6px!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact #p4-xp-text{font-size:10px!important;grid-area:3/1!important;line-height:1.1}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-wallet{grid-area:1/3!important;min-width:0!important;max-width:none!important;width:100%!important;display:grid!important;gap:0!important;align-content:center;justify-items:center;padding:0 0 0 4px!important;border:0!important;border-left:1px solid #d6aabd55!important;border-radius:0!important;box-shadow:none!important;background:none!important;backdrop-filter:none!important}
+html body[data-interface="vidro"] #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-wallet{background:none!important;box-shadow:none!important;border-color:#d6aabd55!important;backdrop-filter:none!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-wallet>span{font-size:9px!important;line-height:1;white-space:nowrap}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-wallet strong{font-size:15px!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:anywhere;text-align:center}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-coin-mark{color:#ba791a!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-needs{grid-area:2/1/3/4!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-need{padding:6px 4px!important;display:grid!important;grid-template-columns:1fr!important;grid-template-rows:auto auto 6px;gap:3px!important;text-align:center;border-radius:11px!important;min-width:0}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-need-label{display:flex!important;align-items:center;justify-content:center;gap:2px;font-size:clamp(10px,3.1cqi,13px)!important;line-height:1.15;white-space:nowrap!important;letter-spacing:-.02em}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-need-icon{font-size:13px!important;line-height:1;margin:0!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-need b{font-size:16px!important;line-height:1.15!important;margin:0!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-need progress{grid-column:1!important;height:6px!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-world{grid-area:3/1/4/4!important;display:grid!important;grid-template-columns:1fr!important;gap:7px!important;position:relative!important;min-width:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important}
+html body[data-interface="vidro"] #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-world{background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-rooms{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;height:53px!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-rooms button{grid-column:auto!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 1px!important;height:53px!important;min-height:44px!important;line-height:1.08!important;font-size:clamp(10px,3.25cqi,13px)!important;white-space:nowrap!important;border-radius:12px!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-room-icon{font-size:17px!important;margin:0!important;line-height:1}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact [data-room=bathroom]>.p4-room-name{display:none}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-room-short{display:inline}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-stage{height:var(--p4-stage-h,clamp(218px,calc(100dvh - 365px),400px))!important;min-height:218px!important;max-height:440px!important;aspect-ratio:auto!important;border-radius:19px!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-stage[data-room=living] .p4-petwrap{width:min(48%,calc(var(--p4-stage-h,300px)*.52))!important;bottom:10%!important;max-width:48%!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-stage:not([data-room=living]) .p4-petwrap[data-pose=table]{width:min(42%,calc(var(--p4-stage-h,300px)*.5))!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-mood{position:absolute!important;inset:60px 0 0!important;display:block!important;z-index:10;pointer-events:none;padding:0!important;min-height:0!important;color:#633047!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact #p4-mood{position:absolute;bottom:9px;left:9px;max-width:calc(100% - 65px);width:max-content;background:#fff8f5e8;border:1px solid #fff7;border-radius:14px;padding:5px 8px;font-size:clamp(10px,3.15cqi,13px)!important;line-height:1.25;font-weight:650;overflow-wrap:break-word;box-shadow:0 2px 8px #81536714}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-mood button{position:absolute;top:8px;right:8px;pointer-events:auto;background:#fff7f8e9!important;border:1px solid #fff8!important;box-shadow:0 2px 8px #81536718!important;border-radius:18px!important;min-height:36px!important;padding:5px 10px!important;font-size:12px!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-actions{grid-area:4/1/5/4!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-actions button:not([hidden]){padding:5px!important;min-height:52px!important;gap:3px!important;line-height:1.05!important;font-size:14px!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-actions button span{font-size:23px!important;line-height:1!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-menu{grid-area:5/1/6/4!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;border:1px solid #fff9;border-radius:14px;background:linear-gradient(155deg,#fffbf9a8,#f6dbe8a6);padding:4px 0;box-shadow:0 2px 7px #a4678420}
+html body[data-interface="vidro"] #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-menu>button:not(.p4-primary){display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px!important;min-height:44px!important;padding:3px 1px!important;font-size:clamp(10px,3.25cqi,13px)!important;line-height:1.1!important;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;border-right:1px solid #d6aabd66!important;backdrop-filter:none!important;white-space:nowrap!important;grid-column:auto!important}
+html body[data-interface="vidro"] #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-menu>button:last-child{border-right:0!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-menu-icon{font-size:21px!important;line-height:1!important;margin:0!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-status{grid-area:6/1/7/4!important;font-size:10px!important;line-height:1.2!important;min-height:12px!important;text-align:center!important;padding:0!important}
+html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-retry{grid-area:7/1/8/4!important}
+@container p4-space (max-width:290px){
+ html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-avatar:not([hidden]){width:23px;height:23px;flex-basis:23px}
+ html body #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-need-label{flex-direction:column;gap:1px;font-size:10px!important}
+}
+/* Remove the nested mobile frame; reserve viewport space for the actual game. */
+html.nh-mobile-ux body[data-interface="vidro"].nh-clean-active[data-nh-workspace=pet] #aba-inicio>#mascote-juntos:not(.nh-workspace-hidden):has(#poupy-web.p4-compact){padding:4px!important;margin:0 auto!important;min-height:0!important}
+html body.tema-escuro #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4{--p4-ink:#f9e3ee;--p4-rose:#edb3d2;color:#f9e3ee!important}
+html body.tema-escuro #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact :is(#p4-name,#p4-level,#p4-xp-text,.p4-wallet>span,.p4-status,.p4-head .p4-textbtn,.p4-need-label,.p4-need b,.p4-actions strong,.p4-menu button,.p4-rooms button){color:#f9e3ee!important;text-shadow:none!important}
+html body.tema-escuro #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-wallet :is(strong,b){color:#f5cb7c!important}
+html body[data-interface="vidro"].tema-escuro #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact :is(.p4-need,.p4-rooms button,.p4-actions>button:not([hidden])){background:linear-gradient(150deg,#68415c,#3a283f)!important;border-color:#a5719377!important;box-shadow:inset 0 1px 2px #f1b8d040,0 2px 6px #0002!important}
+html body[data-interface="vidro"].tema-escuro #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-rooms button[aria-pressed=true]{background:linear-gradient(150deg,#915479,#69435d)!important;border-color:#e7b4d6!important;color:#fff!important}
+html body.tema-escuro #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-menu{background:linear-gradient(140deg,#66415b,#382a40)!important;border-color:#aa739877!important}
+html body.tema-escuro #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-dialog{--p4-ink:#543548;color:#543548!important}
