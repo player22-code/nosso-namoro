@@ -51,6 +51,36 @@ with sync_playwright() as p:
         # No unnecessary per-digit DOM elements, or continuous animation.
         assert page.locator("#nh-clean-seconds").evaluate("(n)=>n.children.length===0&&!n.getAnimations().length")
         page.screenshot(path=str(OUT/f"home-{width}.png"), full_page=False)
+        assert not page.locator("#modo-seletor").is_visible()
+        page.locator("#nh-photo-next").click()
+        assert page.locator("#nh-photo-count").inner_text()=="2 / 2"
+        page.locator("#nh-photo-back").click()
+        assert page.locator("#nh-photo-count").inner_text()=="1 / 2"
+        if mobile:
+            assert_inside(page, "#nh-dock button", width)
+            assert page.locator("#nh-dock button").evaluate_all("""buttons=>buttons.every(b=>{
+              const r=b.getBoundingClientRect();
+              return r.width>=44 && r.height>=44 && b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+            })""")
+        if width==390:
+            page.locator("#nh-dock [data-nh-go=pet]").click()
+            page.locator("#mascote-juntos").wait_for()
+            page.wait_for_timeout(500)
+            page.screenshot(path=str(OUT/"pet.png"))
+            page.locator("#nh-dock [data-nh-go=galeria]").click()
+            page.locator("#galeria .item-foto").first.wait_for()
+            page.screenshot(path=str(OUT/"gallery.png"))
+            page.locator("#nh-dock [data-nh-go=inicio]").click()
+            page.locator(".nh-hp-plan").click()
+            page.locator("#nh-planner-title").wait_for()
+            page.screenshot(path=str(OUT/"planner.png"))
+            page.get_by_role("button",name="Fechar planejamento").click()
+            page.locator("#nh-clean-more summary").click()
+            page.locator('#nh-clean-more [data-nh-go=modo]').click()
+            page.locator("#modo-seletor").wait_for()
+            page.locator(".nh-dismiss-mode").click()
+            assert not page.locator("#modo-seletor").is_visible()
+            page.locator("#nh-dock [data-nh-go=inicio]").click()
         page.locator("#nh-home-preview").scroll_into_view_if_needed()
         page.screenshot(path=str(OUT/f"previews-{width}.png"))
         # Both floating controls stay in the viewport and retain their actions.

@@ -41,7 +41,7 @@ with sync_playwright() as p:
         page.locator("#nh-home-preview").wait_for()
         page.evaluate("window.nhUX.search()")
         page.get_by_role("searchbox",name="Buscar no site").fill("chat")
-        page.get_by_role("button",name="Chat Seção").click()
+        page.get_by_role("button",name="Chat Mensagens e chamadas").click()
     for mode,button in [("audio","ligar"),("video","video")]:
         caller,partner=pages
         try:
