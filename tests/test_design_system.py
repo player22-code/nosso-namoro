@@ -28,9 +28,12 @@ with sync_playwright() as p:
             service_workers="block",
         )
         page = context.new_page()
-        page.add_init_script(MOCK)
+        fixture=MOCK
+        if width==430:
+            fixture=MOCK.replace("function Q(table)", "photoRows.push(...[3,4].map(i=>({...photoRows[0],id:'f'+i,file_path:'test-story/f'+i})));function Q(table)")
+        page.add_init_script(fixture)
         page.route("https://**/*", lambda r:r.fulfill(status=204,body=""))
-        page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js", lambda r:r.fulfill(status=200,content_type="application/javascript",body=MOCK))
+        page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js", lambda r:r.fulfill(status=200,content_type="application/javascript",body=fixture))
         errors=[]
         page.on("pageerror", lambda e:(errors.append(str(e)),print("PAGEERROR",str(e),flush=True)))
         page.goto(BASE, wait_until="domcontentloaded")
@@ -53,9 +56,14 @@ with sync_playwright() as p:
         page.screenshot(path=str(OUT/f"home-{width}.png"), full_page=False)
         assert not page.locator("#modo-seletor").is_visible()
         page.locator("#nh-photo-next").click()
-        assert page.locator("#nh-photo-count").inner_text()=="2 / 2"
+        total=4 if width==430 else 2
+        assert page.locator("#nh-photo-count").inner_text()==f"2 / {total}"
         page.locator("#nh-photo-back").click()
-        assert page.locator("#nh-photo-count").inner_text()=="1 / 2"
+        assert page.locator("#nh-photo-count").inner_text()==f"1 / {total}"
+        if width==430:
+            page.locator("#nh-photo-back").click()
+            assert page.locator("#nh-photo-count").inner_text()=="4 / 4"
+            page.locator("#nh-photo-next").click()
         if mobile:
             assert_inside(page, "#nh-dock button", width)
             assert page.locator("#nh-dock button").evaluate_all("""buttons=>buttons.every(b=>{

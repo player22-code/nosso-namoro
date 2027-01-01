@@ -317,7 +317,7 @@ html body.nh-clean-active #nh-clean-dots button::before{display:none}
 #nh-clean-dots svg,#nh-dock svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 html body.nh-clean-active .nh-clean-feature-open{bottom:8px;right:152px;max-width:calc(100% - 174px)}
 html body.nh-clean-active .nh-clean-feature:has(#nh-clean-dots[hidden]) .nh-clean-feature-open{right:12px;max-width:calc(100% - 25px)}
-html body.nh-clean-active .nh-clean-feature::after{inset:25% 0 0;background:linear-gradient(transparent,#1e0d20d6)}
+html body.nh-clean-active .nh-clean-feature::after{pointer-events:none;inset:25% 0 0;background:linear-gradient(transparent,#1e0d20d6)}
 @media(max-width:520px){
  html body.nh-clean-active .nh-clean-feature:has(#nh-clean-dots:not([hidden])) .nh-clean-feature-open{bottom:52px;right:12px;max-width:calc(100% - 26px);padding-bottom:6px!important}
  html body.nh-clean-active #nh-clean-dots:not([hidden]){bottom:6px;right:10px}
@@ -403,3 +403,12 @@ html:not(.nh-mobile-ux) body.nh-clean-active #nh-clean-nav nav>[data-nh-go=inici
 @media(min-width:1150px){
  html:not(.nh-mobile-ux) body.nh-clean-active[data-interface="vidro"]:has(#historia-painel:not([hidden])):has(#login-painel[hidden]) #conteudo-privado{padding-inline:106px!important}
 }
+
+html body.nh-clean-active #nh-clean-feature-art{cursor:pointer}
+html body.nh-clean-active #nh-clean-feature-title{font-size:clamp(19px,4.9vw,26px)!important}
+html:not(.nh-mobile-ux) body.nh-clean-active #nh-home-preview .nh-hp-photo-layout{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+html:not(.nh-mobile-ux) body.nh-clean-active #nh-home-preview .nh-hp-photos>span{aspect-ratio:1.5}
+html body.nh-clean-active #nh-clean-modal[open]{background:var(--nh-quality-paper)!important;color:var(--nh-quality-ink)!important}
+html body.nh-clean-active #nh-clean-nav .nh-clean-menu{background:var(--nh-quality-paper)!important}
+html body.nh-clean-active #nh-clean-more .nh-clean-menu button{min-height:44px}
+html body.nh-clean-active #nh-clean-more .nh-clean-menu button:focus-visible{outline:2px solid var(--nh-design-focus);outline-offset:-3px}
