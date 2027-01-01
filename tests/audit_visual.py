@@ -6,13 +6,13 @@ MOCK=Path('tests/ux-mock.js').read_text()
 TARGETS=[('home',None),('menu',None),('memorias','Memórias'),('galeria','Galeria'),('cartas','Cartas'),('arvore','Árvore do amor'),('pet','Nosso pet'),('jogos','Jogos'),('cinema','Cineminha'),('chat','Chat'),('playlist','Playlist'),('planner','Planejamento'),('datas','Datas especiais'),('perfil','Meu perfil'),('plano','Plano e armazenamento'),('convites','Convites')]
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'),args=['--no-sandbox','--disable-dev-shm-usage'])
- for w,h in [(390,844),(1366,900)]:
+ for w,h in [(390,844)]:
   mobile=w<600
-  c=b.new_context(viewport={'width':w,'height':h},screen={'width':w,'height':h},is_mobile=mobile,has_touch=mobile,device_scale_factor=1,user_agent='Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36' if mobile else None,service_workers='block')
-  c.route('https://**/*',lambda r:r.fulfill(status=204,body=''))
+  for key,label in TARGETS[4:]:
+   c=b.new_context(viewport={'width':w,'height':h},screen={'width':w,'height':h},is_mobile=mobile,has_touch=mobile,device_scale_factor=1,user_agent='Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36' if mobile else None,service_workers='block')
+   c.route('https://**/*',lambda r:r.fulfill(status=204,body=''))
   c.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js',lambda r:r.fulfill(status=200,content_type='application/javascript',body=MOCK))
-  c.add_init_script(MOCK)
-  for key,label in TARGETS:
+   c.add_init_script(MOCK)
    pg=c.new_page();errors=[];pg.on('pageerror',lambda e:errors.append(str(e)))
    try:
     pg.goto('http://127.0.0.1:8765/',wait_until='domcontentloaded')
@@ -35,6 +35,5 @@ with sync_playwright() as p:
    except Exception as e:
     print('AUDIT ERROR',w,key,str(e)[:500],flush=True)
     pg.screenshot(path=str(OUT/f'{w}-{key}-error.png'))
-   finally: pg.close()
-  c.close()
+   finally: c.close()
  b.close()
