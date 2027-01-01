@@ -56,6 +56,10 @@ with sync_playwright() as p:
                     stats.some(s=>s.type==='inbound-rtp'&&s.kind===kind&&s.bytesReceived>0&&
                       (kind!=='video'||s.framesDecoded>0)));
                 }""",arg=mode)
+                if mode=="audio":
+                    assert page.locator("#voz-estado-central").inner_text()=="Conectados ♡"
+                else:
+                    assert page.locator("#voz-sem-video").is_hidden()
             caller.locator("#voz-microfone").click()
             assert caller.evaluate("!vozLocal.getAudioTracks()[0].enabled")
             caller.locator("#voz-encerrar").click()

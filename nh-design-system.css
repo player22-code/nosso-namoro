@@ -262,3 +262,10 @@ html.nh-mobile-ux body.nh-clean-active.tema-escuro #nh-clean-more .nh-clean-menu
   html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-cardhead .nh-hp-icon{width:25px!important;height:25px!important}
   html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-cardhead{gap:5px!important}
 }
+
+/* Keep call feedback legible above the video and in audio-only calls. */
+#voz-tela #voz-status{font-size:12px;line-height:1.35;color:#f1f1f1;overflow-wrap:anywhere}
+#voz-tela #voz-estado-central{max-width:min(90%,32ch);text-align:center;font-size:16px;line-height:1.4;color:white}
+#voz-tela #voz-arrastar button{width:40px;height:40px}
+#voz-tela #voz-altofalante{font-size:13px;min-height:44px;padding:8px 14px}
+#voz-tela #voz-botoes>:is(#voz-atender,#voz-recusar){flex-basis:104px;max-width:110px;font-size:14px}

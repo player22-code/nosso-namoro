@@ -585,7 +585,12 @@ let vozStory=null,vozCanal=null,vozChamada=null,vozPc=null,vozLocal=null,vozRemo
 let vozAceita=false,vozVersao=0,vozLendo=false,vozTipo='audio',vozFrontal=true,vozMidiaPromessa=null,vozOfertaEnviada=false,vozLimite=null;
 let vozPeerPromessa=null,vozFilaSinais=Promise.resolve(),vozEmFila=new Set(),vozNegociacao=null,vozReconexaoTimer=null,vozTentativas=0,vozConexaoTimer=null,vozUltimaFalha=null,vozConexaoFalhou=false;
 const vozRtcConfig=()=>({iceServers:window.NH_ICE_SERVERS||[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun2.l.google.com:19302']}],iceCandidatePoolSize:0});
-const vozEl=id=>document.getElementById(id),vozAvisar=t=>vozEl('voz-status').textContent=t;
+const vozEl=id=>document.getElementById(id),vozAvisar=t=>{
+ const status=vozEl('voz-status');
+ if(status.textContent!==t)status.textContent=t;
+ const central=vozEl('voz-estado-central')||vozEl('voz-sem-video')?.querySelector?.('span');
+ if(central&&central.textContent!==t)central.textContent=t;
+};
 const vozToques={entrada:new Audio('toque-ligacao.mp3'),saida:new Audio('chamando-ligacao.mp3')};let vozToqueAtual=null;
 Object.values(vozToques).forEach(a=>{a.loop=true;a.preload='none'});
 function vozTocar(tipo){
@@ -613,6 +618,11 @@ function vozLimparMidia(){
  if(vozLocal){vozLocal.getTracks().forEach(t=>t.stop());vozLocal=null;}
  for(const id of ['voz-audio-remoto','voz-video-local','voz-video-remoto']){const media=vozEl(id);media.onloadeddata=null;media.srcObject=null;}
  vozRemoto=null;vozSinaisPendentes=[];vozProcessados.clear();vozEl('voz-tempo').textContent='00:00';vozEl('voz-sem-video').hidden=false;
+ vozFrontal=true;
+ const preview=vozEl('voz-video-local');
+ if(preview.style)preview.style.transform='scaleX(-1)';
+ vozEl('voz-microfone').setAttribute('aria-label','Silenciar microfone');
+ vozEl('voz-camera').setAttribute('aria-label','Desativar câmera');
  vozEl('voz-microfone').setAttribute('aria-pressed','false');vozEl('voz-camera').setAttribute('aria-pressed','true');
 }
 const vozValida=(id,versao)=>!!usuario&&vozVersao===versao&&vozChamada?.id===id&&vozStory===vozChamada.story_id;
@@ -852,7 +862,7 @@ async function vozAtender(){
  if(c.status==='ativa'&&!vozAceita){const tipo=c.media_type;await vozEncerrar();if(usuario&&vozStory===c.story_id)await vozIniciar(tipo);return;}
  vozOcupado=true;vozEl('voz-atender').disabled=true;
  try{
-  vozTipo=c.media_type==='video'?'video':'audio';vozAvisar('Preparando microfone e câmera…');
+  vozTipo=c.media_type==='video'?'video':'audio';vozAvisar(vozTipo==='video'?'Preparando microfone e câmera…':'Preparando microfone…');
   await vozCriarPeer();if(!vozValida(c.id,versao))return;
   const {data,error}=await db.from('voz_chamadas').update({status:'ativa'}).eq('id',c.id).eq('status','tocando').select().maybeSingle();
   if(error)throw error;if(!data)throw new Error('A ligação foi encerrada antes de atender.');
@@ -879,7 +889,7 @@ vozEl('chat-ligar').onclick=()=>vozIniciar('audio');vozEl('chat-video').onclick=
 vozEl('voz-microfone').onclick=()=>{const t=vozLocal?.getAudioTracks()[0];if(!t)return;t.enabled=!t.enabled;vozEl('voz-microfone').setAttribute('aria-pressed',String(!t.enabled));vozEl('voz-microfone').setAttribute('aria-label',t.enabled?'Silenciar microfone':'Ativar microfone');};
 vozEl('voz-camera').onclick=()=>{const t=vozLocal?.getVideoTracks()[0];if(!t)return;t.enabled=!t.enabled;vozEl('voz-camera').setAttribute('aria-pressed',String(t.enabled));vozEl('voz-camera').setAttribute('aria-label',t.enabled?'Desativar câmera':'Ativar câmera');};
 vozEl('voz-trocar-camera').onclick=async()=>{if(!vozLocal?.getVideoTracks().length)return;const versao=vozVersao;vozFrontal=!vozFrontal;let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:vozFrontal?'user':'environment'}}});if(versao!==vozVersao){stream.getTracks().forEach(t=>t.stop());return;}const novo=stream.getVideoTracks()[0],antigo=vozLocal.getVideoTracks()[0];novo.enabled=antigo.enabled;const sender=vozPc?.getSenders().find(s=>s.track?.kind==='video');if(sender)await sender.replaceTrack(novo);vozLocal.removeTrack(antigo);antigo.stop();vozLocal.addTrack(novo);vozEl('voz-video-local').srcObject=new MediaStream(vozLocal.getTracks());vozEl('voz-video-local').style.transform=vozFrontal?'scaleX(-1)':'none';}catch(e){stream?.getTracks().forEach(t=>t.stop());vozAvisar('Não foi possível trocar a câmera.');}};
-vozEl('voz-altofalante').onclick=async()=>{try{await vozEl(vozTipo==='video'?'voz-video-remoto':'voz-audio-remoto').play();vozAvisar('Áudio ativado ♡');}catch{vozAvisar('Toque novamente para permitir o áudio.');}};
+vozEl('voz-altofalante').onclick=async()=>{try{await vozEl(vozTipo==='video'?'voz-video-remoto':'voz-audio-remoto').play();if(vozConectado(vozPc))vozAvisar('Conectados ♡');}catch{vozAvisar('Toque novamente para permitir o áudio.');}};
 
 /* Nosso Cineminha: estado persistente e sincronização entre parceiros pelo Supabase. */
 let cinemaHistoriaId=null,cinemaCanal=null,cinemaEstado=null,cinemaPlayer=null,cinemaPronto=false;

@@ -42,11 +42,11 @@ const cand=(id='ice1',sender='caller',frag='remote')=>({id,call_id:'call',sender
  await j.run('Promise.all([vozProcessarSinal(early),vozProcessarSinal(ans),vozProcessarSinal(ans)])');
  assert.equal(j.counts.setRemote,1);assert.equal(j.counts.added,1);assert.equal(j.run('vozPc.signalingState'),'stable');
  j.run("vozPc.connectionState='connected';vozPc.onconnectionstatechange()");
- assert.equal(j.el('voz-status').textContent,'Conectados ♡');assert.equal(j.timers.size,0);
+ assert.equal(j.el('voz-status').textContent,'Conectados ♡');assert.equal(j.el('voz-estado-central').textContent,'Conectados ♡');assert.equal(j.timers.size,0);
  console.log('PASS: caller retries inserts with stable ID, matches answer, flushes ICE and stops recovery timers after connection.');
  const k=harness('caller');await k.run('vozOferecer()');
  const retry=[...k.timers.values()].find(x=>x.ms===12000);assert(retry);
  await retry.fn();assert.equal(k.counts.offer,2);assert(k.run('vozPc.restarted'));
- const deadline=[...k.timers.values()].find(x=>x.ms===40000);assert(deadline);deadline.fn();assert(k.el('voz-status').textContent.includes('Não foi possível conectar'));assert(k.run('vozConexaoFalhou'));
+ const deadline=[...k.timers.values()].find(x=>x.ms===40000);assert(deadline);deadline.fn();assert(k.el('voz-status').textContent.includes('Não foi possível conectar'));assert(k.run('vozConexaoFalhou'));assert.equal(k.el('voz-estado-central').textContent,k.el('voz-status').textContent);
  console.log('PASS: automatic ICE restart and explicit timeout, not endless connecting.');
 })().catch(e=>{console.error(e);process.exitCode=1});
