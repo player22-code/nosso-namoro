@@ -28,15 +28,16 @@ with sync_playwright() as p:
             service_workers="block",
         )
         page = context.new_page()
+        page.add_init_script(MOCK)
         page.route("https://**/*", lambda r:r.fulfill(status=204,body=""))
-        page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js**", lambda r:r.fulfill(status=200,content_type="application/javascript",body=MOCK))
+        page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js", lambda r:r.fulfill(status=200,content_type="application/javascript",body=MOCK))
         errors=[]
         page.on("pageerror", lambda e:(errors.append(str(e)),print("PAGEERROR",str(e),flush=True)))
         page.goto(BASE, wait_until="domcontentloaded")
         try:
             page.wait_for_function("window.nhUX && document.body.classList.contains('nh-clean-active')", timeout=15000)
         except Exception:
-            print("BOOT DIAGNOSTIC",page.evaluate("""()=>({url:location.pathname,title:document.title,ready:document.readyState,body:document.body.className,mock:typeof window.mockRows,supabase:typeof window.supabase,ux:typeof window.nhUX,core:typeof window.nhQuality,login:document.getElementById('mensagem-login')?.textContent,notice:document.getElementById('aviso')?.textContent,story:typeof historiaAtual !== 'undefined' ? historiaAtual?.historia_id : null,mode:typeof modoAtual !== 'undefined' ? modoAtual:null,privateVisible:document.getElementById('conteudo-privado')?.style.display})"""),flush=True)
+            print("BOOT DIAGNOSTIC",page.evaluate("""()=>({url:location.pathname,title:document.title,ready:document.readyState,body:document.body.className,mock:typeof window.mockRows,supabase:typeof window.supabase,ux:typeof window.nhUX,core:typeof window.nhQuality,login:document.getElementById('mensagem-login')?.textContent,notice:document.getElementById('aviso-global')?.textContent,story:typeof historiaAtual !== 'undefined' ? historiaAtual?.historia_id : null,mode:typeof modoAtual !== 'undefined' ? modoAtual:null,privateVisible:document.getElementById('conteudo-privado')?.style.display})"""),flush=True)
             page.screenshot(path=str(OUT/f"boot-failure-{width}.png"))
             raise
         page.locator("#nh-home-preview").wait_for(state="visible")

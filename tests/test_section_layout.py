@@ -9,8 +9,9 @@ with sync_playwright() as p:
         mobile=width<600
         context=browser.new_context(viewport={'width':width,'height':820},screen={'width':width,'height':820},is_mobile=mobile,has_touch=mobile,device_scale_factor=1,user_agent='Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36' if mobile else None)
         page=context.new_page()
+        page.add_init_script(MOCK)
         page.route('https://**/*',lambda route:route.fulfill(status=204,body=''))
-        page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js**',lambda route:route.fulfill(status=200,content_type='application/javascript',body=MOCK))
+        page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js',lambda route:route.fulfill(status=200,content_type='application/javascript',body=MOCK))
         errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(BASE,wait_until='domcontentloaded')
         page.wait_for_function("window.nhUX && document.body.classList.contains('nh-clean-active')")
