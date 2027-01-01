@@ -11,7 +11,7 @@ with sync_playwright() as p:
   for key,label in TARGETS[4:]:
    c=b.new_context(viewport={'width':w,'height':h},screen={'width':w,'height':h},is_mobile=mobile,has_touch=mobile,device_scale_factor=1,user_agent='Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36' if mobile else None,service_workers='block')
    c.route('https://**/*',lambda r:r.fulfill(status=204,body=''))
-  c.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js',lambda r:r.fulfill(status=200,content_type='application/javascript',body=MOCK))
+   c.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js',lambda r:r.fulfill(status=200,content_type='application/javascript',body=MOCK))
    c.add_init_script(MOCK)
    pg=c.new_page();errors=[];pg.on('pageerror',lambda e:errors.append(str(e)))
    try:
