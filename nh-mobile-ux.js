@@ -34,7 +34,7 @@ function wrap(id,selector,label){
  const anchor=document.createComment('original '+label),details=document.createElement('details'),summary=document.createElement('summary');
  node.before(anchor);details.className='nh-mobile-chat-fold';summary.textContent=label;details.append(summary);groups.push({node,anchor,details});
 }
-wrap(null,'#janela-chat .nh-chat-tools','Buscar e opções');
+// The redesigned chat has its own compact, cross-device search panel.
 function groupMode(phone){
  for(const g of groups){
   if(phone&&!g.details.isConnected){g.anchor.after(g.details);g.details.append(g.node);g.details.open=false}

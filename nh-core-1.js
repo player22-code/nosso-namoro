@@ -415,7 +415,27 @@ const chatStatus=t=>{$('chat-status').textContent=t||''};
 function chatDesligar(){window.nhChat?.reset();if(chatCanal&&db)db.removeChannel(chatCanal);chatCanal=null;chatHistoriaId=null;$('chat-mensagens').replaceChildren();}
 function chatNomeUsuario(id){return id===usuario?.id?(perfil?.username||historiaAtual?.meu_nome||'Você'):id===historiaAtual?.parceiro_id?(historiaAtual.parceiro_nome||'Meu amor'):'Meu amor';}
 function chatAvatarUsuario(id){return window.nhProfilePhotos?.url(id)||'Cinnamoroll.png';}
-function chatRenderMensagem(m){if($('chat-mensagens').querySelector('[data-chat-id="'+m.id+'"]'))return;const area=$('chat-mensagens');const pertoFim=area.scrollHeight-area.scrollTop-area.clientHeight<95;const linha=document.createElement('div');linha.className='chat-linha '+(m.sender_id===usuario?.id?'minha':'outra');linha.dataset.chatId=m.id;linha.dataset.createdAt=m.created_at;const foto=window.nhProfilePhotos?.avatar(m.sender_id,chatNomeUsuario(m.sender_id),'chat-foto')||elemento('span',chatNomeUsuario(m.sender_id).slice(0,1).toUpperCase(),'chat-foto nh-profile-avatar');const balao=document.createElement('div');balao.className='chat-balao';const nome=document.createElement('div');nome.className='chat-nome';nome.dataset.nhProfileChatName=m.sender_id;nome.textContent=chatNomeUsuario(m.sender_id);const texto=document.createElement('div');texto.className='chat-texto';texto.textContent=m.content;const hora=document.createElement('div');hora.className='chat-hora';hora.textContent=new Date(m.created_at).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});balao.append(nome,texto,hora);linha.append(foto,balao);area.append(linha);window.nhChat?.decorate(linha,m);if(pertoFim)area.scrollTop=area.scrollHeight;}
+function chatRenderMensagem(m){
+ const area=$('chat-mensagens');if(area.querySelector('[data-chat-id="'+m.id+'"]'))return;
+ const pertoFim=area.scrollHeight-area.scrollTop-area.clientHeight<95;
+ area.querySelector('.nh-chat-empty')?.remove();
+ const date=new Date(m.created_at),day=d=>[d.getFullYear(),d.getMonth(),d.getDate()].join('-'),key=day(date);
+ const prior=area.querySelectorAll('.chat-linha[data-chat-id]'),previous=prior.length?prior[prior.length-1]:null;
+ const sameDay=previous?.dataset.nhChatDay===key;
+ if(!sameDay){
+  const now=new Date(),yesterday=new Date(now);yesterday.setDate(now.getDate()-1);
+  const label=key===day(now)?'Hoje':key===day(yesterday)?'Ontem':date.toLocaleDateString('pt-BR',{day:'numeric',month:'long',...(date.getFullYear()!==now.getFullYear()?{year:'numeric'}:{})});
+  const divider=elemento('div',label,'nh-chat-date');divider.dataset.nhChatDay=key;area.append(divider);
+ }
+ const linha=document.createElement('div');linha.className='chat-linha '+(m.sender_id===usuario?.id?'minha':'outra');linha.dataset.chatId=m.id;linha.dataset.createdAt=m.created_at;linha.dataset.nhChatDay=key;linha.dataset.nhChatSender=m.sender_id;
+ if(sameDay&&previous?.dataset.nhChatSender===m.sender_id&&Math.abs(date.getTime()-Date.parse(previous.dataset.createdAt))<=180000){previous.classList.add('nh-chat-group-next');linha.classList.add('nh-chat-group-prev')}
+ const foto=window.nhProfilePhotos?.avatar(m.sender_id,chatNomeUsuario(m.sender_id),'chat-foto')||elemento('span',chatNomeUsuario(m.sender_id).slice(0,1).toUpperCase(),'chat-foto nh-profile-avatar');
+ const balao=document.createElement('div');balao.className='chat-balao';
+ const nome=elemento('div',chatNomeUsuario(m.sender_id),'chat-nome');nome.dataset.nhProfileChatName=m.sender_id;
+ const texto=elemento('div',m.content||'','chat-texto');if(m.media_kind)texto.classList.add('nh-chat-media-label');
+ const meta=elemento('div',undefined,'nh-chat-meta'),hora=elemento('time',date.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),'chat-hora');hora.dateTime=m.created_at;hora.title=date.toLocaleString('pt-BR');meta.append(hora);
+ balao.append(nome,texto,meta);linha.append(foto,balao);area.append(linha);window.nhChat?.decorate(linha,m);if(pertoFim)area.scrollTop=area.scrollHeight;
+}
 async function chatCarregarPerfis(id){if(chatHistoriaId===id)window.nhProfilePhotos?.sync();}
 // Chat implementation: loaded before session initiation resolves.
 async function chatCarregarMensagens(id){return window.nhChat?.load(id,true)}
@@ -423,7 +443,7 @@ async function chatConectarHistoria(){return window.nhChat?.connect()}
 $('abrir-chat').onclick=async()=>{if(modoAtual==='solo'&&(!nhSoloMensagemRevelada||document.body.dataset.aba!=='mensagem'))return;const abrir=$('janela-chat').hidden,mobile=!!window.nhMobileUX?.active();if(mobile&&!abrir)return;$('janela-chat').hidden=!abrir;$('abrir-chat').setAttribute('aria-expanded',String(abrir));if(abrir){await chatConectarHistoria();if(!mobile&&!$('janela-chat').hidden)$('chat-texto-enviar').focus();}};
 $('chat-fechar').onclick=()=>{$('janela-chat').hidden=true;$('abrir-chat').setAttribute('aria-expanded','false')};
 $('chat-rodape').onsubmit=e=>{e.preventDefault();window.nhChat?.send()};
-$('chat-texto-enviar').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('chat-rodape').requestSubmit()}});
+$('chat-texto-enviar').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('chat-rodape').requestSubmit()}});
 
 /* Compartilhar memórias — adição isolada, sem alterar autenticação ou galeria */
 (function(){
