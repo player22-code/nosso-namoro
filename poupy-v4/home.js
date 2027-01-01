@@ -352,7 +352,9 @@ function layoutPet(){
  const nav=Number.parseFloat(getComputedStyle(html).getPropertyValue('--nh-sticky-nav-height'))||0;
  const top=Math.max(nav,root.getBoundingClientRect().top/scale);
  const shell=$('.p4'),nonStage=shell.offsetHeight-stage.offsetHeight;
- const h=Math.max(218,Math.min(440,Math.floor(vh-top-nonStage-12)));
+ // Leave room below the shortcuts for the two fixed corner buttons.
+ const clear=Number.parseFloat(getComputedStyle(html).getPropertyValue('--nh-float-clearance'))||76;
+ const h=Math.max(218,Math.min(440,Math.floor(vh-top-nonStage-clear)));
  if(Math.abs((Number.parseFloat(root.style.getPropertyValue('--p4-stage-h'))||0)-h)>2)root.style.setProperty('--p4-stage-h',h+'px');
 }
 function queueLayout(){if(!layoutFrame)layoutFrame=requestAnimationFrame(layoutPet)}

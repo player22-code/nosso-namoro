@@ -151,5 +151,3 @@ html.nh-mobile-ux.nh-phone-tiny #nh-clean-dashboard .nh-clean-shortcut h2{font-s
 html.nh-mobile-ux{scroll-padding-top:calc(var(--nh-sticky-nav-height,100px) + 8px)!important;scroll-padding-bottom:88px!important}
 html.nh-mobile-ux body[data-nh-workspace=pet] #mascote-juntos,
 html.nh-mobile-ux #poupy-web.p4-live :is(.p4-head,.p4-xp,.p4-rooms,.p4-stage,.p4-mood button,.p4-actions button,.p4-menu button){scroll-margin-top:8px!important;scroll-margin-bottom:10px}
-html.nh-mobile-ux body[data-nh-workspace=pet] #abrir-chat:not([hidden]){width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important;inset-inline-end:max(10px,env(safe-area-inset-right,0px))!important}
-html.nh-mobile-ux body[data-nh-workspace=pet] #abrir-chat::before{inset:14px!important}

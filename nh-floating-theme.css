@@ -1,6 +1,6 @@
 /* Original animated illustrated day/night pill. No external assets or JS animation loop. */
 #nh-floating-theme-switch{
- position:fixed!important;z-index:1352!important;inset:auto auto calc(16px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))!important;
+ position:fixed!important;z-index:1352!important;inset:auto auto var(--nh-corner-bottom) var(--nh-corner-left)!important;
  display:grid!important;place-items:center!important;width:84px!important;min-width:84px!important;height:46px!important;min-height:46px!important;
  padding:3px!important;margin:0!important;border:1px solid #fff9!important;border-radius:999px!important;background:#fff8!important;box-shadow:0 5px 18px #38243c45,0 1px 3px #37223035!important;cursor:pointer!important;overflow:visible!important;touch-action:manipulation;isolation:isolate;
  transition:box-shadow .25s,background .3s!important;animation:none!important;transform:none!important;
@@ -26,8 +26,51 @@
 #nh-floating-theme-switch[aria-checked=true] .nh-switch-night{opacity:1;transform:translateX(0)}
 #nh-floating-theme-switch[aria-checked=true] .nh-switch-thumb{transform:translateX(0)}
 body:has(#nh-floating-theme-switch) #botao-tema{display:none!important}
-html.nh-chat-open #nh-floating-theme-switch,body:has(#janela-configuracoes:not([hidden])) #nh-floating-theme-switch,body:has(#voz-tela:not([hidden])) #nh-floating-theme-switch,body:has(dialog[open]) #nh-floating-theme-switch{display:none!important}
-html.nh-mobile-ux body.nh-pet-floats[data-nh-workspace=pet] #nh-floating-theme-switch{inset:var(--nh-pet-theme-top) auto auto var(--nh-pet-float-left)!important}
-html.nh-mobile-ux body[data-interface="vidro"].nh-clean-active.nh-pet-floats[data-nh-workspace=pet] #abrir-chat:not([hidden]){inset:var(--nh-pet-chat-top) var(--nh-pet-float-right) auto auto!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
-html.nh-mobile-ux body.nh-pet-floats[data-nh-workspace=pet] #abrir-chat::before{inset:11px!important}
+/* One positioning rule per launcher. They are direct body children, never part
+   of a tab, scrollable card or transformed game scene. */
+:root{
+ --nh-corner-left:max(14px,env(safe-area-inset-left,0px));
+ --nh-corner-right:max(14px,env(safe-area-inset-right,0px));
+ --nh-corner-bottom:calc(14px + env(safe-area-inset-bottom,0px));
+ --nh-float-clearance:76px;
+}
+html body:has(> #nh-floating-theme-switch) > #nh-floating-theme-switch{
+ position:fixed!important;top:auto!important;right:auto!important;bottom:var(--nh-corner-bottom)!important;left:var(--nh-corner-left)!important;
+ margin:0!important;transform:none!important;translate:none!important;z-index:1352!important;
+}
+html body:has(> #nh-floating-theme-switch) > #abrir-chat:not([hidden]){
+ display:grid!important;place-items:center!important;position:fixed!important;top:auto!important;right:var(--nh-corner-right)!important;bottom:var(--nh-corner-bottom)!important;left:auto!important;
+ width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important;max-width:54px!important;max-height:54px!important;
+ margin:0!important;padding:0!important;transform:none!important;translate:none!important;z-index:1350!important;
+ border-radius:50%!important;border:1px solid #ffffff9e!important;background:linear-gradient(140deg,#d789af,#9c4677)!important;color:#fff!important;
+ box-shadow:0 8px 24px #6e315d66,0 2px 5px #6e315d26!important;font-size:0!important;line-height:0!important;cursor:pointer!important;
+}
+html body:has(> #nh-floating-theme-switch) > #abrir-chat::before{inset:14px!important}
+html body:has(> #nh-floating-theme-switch) > #abrir-chat[hidden]{display:none!important}
+/* Keep the native chat and blocking overlays above their launchers. */
+html.nh-chat-open body:has(> #nh-floating-theme-switch) > :is(#abrir-chat,#nh-floating-theme-switch),
+html body:has(> #nh-floating-theme-switch):has(#janela-chat:not([hidden])) > #abrir-chat,
+html body:has(> #nh-floating-theme-switch):has(#janela-configuracoes:not([hidden]),#voz-tela:not([hidden]):not([data-minimizada="true"]),dialog[open],#nh-clean-more[open]) > :is(#abrir-chat,#nh-floating-theme-switch){display:none!important}
+/* In the legacy mobile layout (e.g. individual mode), clear its bottom navigation.
+   The offset depends on navigation layout, never on the tab or scrolling position. */
+html.nh-mobile-ux body:not(.nh-clean-active):has(#historia-painel:not([hidden])):has(#login-painel[hidden]){
+ --nh-corner-bottom:calc(88px + env(safe-area-inset-bottom,0px));
+}
+body:not(.nh-clean-active):has(> #abrir-chat:not([hidden])):has(> #nh-floating-theme-switch) > #botao-musica{
+ bottom:calc(var(--nh-corner-bottom) + 64px)!important;
+}
+body:not(.nh-clean-active):has(> #abrir-chat:not([hidden])):has(> #nh-floating-theme-switch) > #nh-visualizador{
+ bottom:calc(var(--nh-corner-bottom) + 54px)!important;
+}
+/* No browser tap rectangle or selection handles on interactive controls.
+   Text, chat messages and editable fields remain selectable. */
+html,*{-webkit-tap-highlight-color:transparent!important}
+:where(button,summary,a[href],[role="button"],[role="tab"],[role="switch"],input[type="button"],input[type="submit"],input[type="reset"]){
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+@layer nh-pointer-feedback{
+ html.nh-pointer-input :where(button,summary,a[href],[role="button"],[role="tab"],[role="switch"],input[type="button"],input[type="submit"],input[type="reset"],input[type="checkbox"],input[type="radio"]):focus{
+  outline:none!important;outline-offset:0!important;
+ }
+}
 @media(prefers-reduced-motion:reduce){#nh-floating-theme-switch,#nh-floating-theme-switch *{transition:none!important;animation:none!important}}
