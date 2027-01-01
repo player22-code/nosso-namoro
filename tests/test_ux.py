@@ -75,7 +75,7 @@ with sync_playwright() as p:
             require(page.locator('.nh-ux-gallery-controls').get_by_text('1 de 2 lembranças').is_visible(),'gallery month filter')
             page.evaluate("window.nhUX.search()")
             search.fill('chat')
-            page.get_by_role('button',name='Chat Seção').click()
+            page.get_by_role('button',name='Chat A dois').click()
             chat=page.locator('#chat-texto-enviar')
             chat.wait_for(state='visible')
             chat.fill('Mensagem de teste')

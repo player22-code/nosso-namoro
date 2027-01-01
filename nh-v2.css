@@ -1,0 +1,202 @@
+/* Nossa História 2.0. Romantic glass, compact mobile layout and consistent controls.
+   Presentation layer: preserves desktop navigation and the underlying site logic. */
+body[data-interface="vidro"]{
+ --nh-v2-ink:#651d36;--nh-v2-muted:#755464;--nh-v2-accent:#ab3e62;--nh-v2-edge:#fffaf7ce;
+ --nh-v2-surface:linear-gradient(145deg,#fff9faeb,#ffe9f0a8 49%,#f5d4e49c);
+ --nh-v2-shadow:0 5px 13px #6c2e4922,inset 0 1px 2px #fffdfcdd,inset 0 -1px 3px #f4a9c050;
+ --nh-v2-line:#dca4b96e;--nh-v2-input:#fff9fc;--nh-v2-bg:linear-gradient(135deg,#ffe5e9,#f4ccda 51%,#e9d7ec);
+ --nh-v2-solid:#fff4f7;--nh-v2-soft:#f3d2df;
+ --nh-design-focus:#963c60;
+}
+body[data-interface="vidro"].tema-escuro{
+ --nh-v2-ink:#fbe5ef;--nh-v2-muted:#d6b6c5;--nh-v2-accent:#dc88af;--nh-v2-edge:#d591b859;
+ --nh-v2-surface:linear-gradient(145deg,#493044f0,#342336d6 62%,#3c2b42);
+ --nh-v2-shadow:0 6px 16px #160b1b55,inset 0 1px 2px #f4b2d333,inset 0 -1px 2px #c991b32d;
+ --nh-v2-line:#b0789759;--nh-v2-input:#342536;--nh-v2-bg:linear-gradient(140deg,#241621,#392032 51%,#242035);
+ --nh-v2-solid:#372536;--nh-v2-soft:#57364b;
+ --nh-design-focus:#eda9cc;
+}
+.nh-v2-line{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px;color:inherit;line-height:0}
+.nh-v2-line svg{width:100%!important;height:100%!important;margin:0!important;display:block}
+.nh-v2-mobile-only,.nh-v2-preview-copy,.nh-v2-time-more{display:none!important}
+body[data-interface="vidro"].nh-clean-active{background:var(--nh-v2-bg)!important;color:var(--nh-v2-ink)}
+body[data-interface="vidro"].nh-clean-active #nh-clean-nav{background:var(--nh-v2-solid)!important;color:var(--nh-v2-ink);box-shadow:0 4px 14px #70324b12;border-color:var(--nh-v2-edge)!important}
+body[data-interface="vidro"].nh-clean-active #nh-clean-nav .nh-clean-brand{color:var(--nh-v2-ink)!important;font-weight:650}
+body[data-interface="vidro"].nh-clean-active #nh-clean-nav .nh-clean-brand svg{color:var(--nh-v2-accent)}
+html body[data-interface="vidro"].nh-clean-active :is(.nh-clean-card,#nh-home-preview .nh-hp-card){
+ --nh-liquid-fill:transparent;--nh-glass-depth:transparent;--nh-glass-inner:transparent;--nh-glass-outline:var(--nh-v2-edge);
+ background:var(--nh-v2-surface)!important;border:1px solid var(--nh-v2-edge)!important;box-shadow:var(--nh-v2-shadow)!important;color:var(--nh-v2-ink)!important;
+ border-radius:18px!important;
+}
+html body[data-interface="vidro"].nh-clean-active #nh-home-preview .nh-hp-card::before,
+html body[data-interface="vidro"].nh-clean-active #nh-home-preview .nh-hp-card::after{opacity:.25!important}
+body[data-interface="vidro"].nh-clean-active :is(#nh-clean-dashboard h2,#nh-home-preview .nh-hp-label){color:var(--nh-v2-ink)!important}
+body[data-interface="vidro"].nh-clean-active :is(#nh-clean-duration,.nh-profile-couple){color:var(--nh-v2-ink)!important}
+body[data-interface="vidro"].nh-clean-active #nh-clean-nav .nh-clean-menu{--nh-liquid-fill:var(--nh-v2-solid);background:var(--nh-v2-solid)!important;color:var(--nh-v2-ink)!important;border:1px solid var(--nh-v2-edge)!important}
+.nh-v2-menu-section{display:grid;gap:5px;min-width:0;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.nh-v2-menu-title{font:italic 600 19px/1.2 Georgia,serif!important;color:var(--nh-v2-accent)!important;text-align:left!important;margin:8px 2px 4px!important;padding:0!important}
+.nh-v2-menu-title:empty{display:none}
+.nh-v2-menu-rows{display:grid;gap:0;min-width:0}
+.nh-v2-chevron{margin-inline-start:auto;color:var(--nh-v2-muted);font:400 24px/1 system-ui}
+#nh-clean-nav .nh-clean-menu :is(.nh-v2-menu-rows,.nh-polish-menu-pages)>button{display:flex;align-items:center;gap:10px;padding:9px 10px!important;white-space:normal;min-width:0}
+#nh-clean-nav .nh-clean-menu .nh-v2-menu-search{display:flex;align-items:center;gap:8px;min-height:42px!important}
+#nh-clean-nav .nh-v2-menu-extras{border-top:1px solid var(--nh-v2-line);margin-top:5px;padding:4px 0}
+#nh-clean-nav .nh-v2-menu-extras>summary{display:flex;justify-content:space-between;align-items:center;padding:9px;color:var(--nh-v2-muted);font:600 14px/1.3 system-ui;border:0;background:transparent;min-height:40px;cursor:pointer}
+#nh-clean-nav .nh-v2-menu-extras>summary::after{content:'+';font-size:20px}
+#nh-clean-nav .nh-v2-menu-extras[open]>summary::after{content:'−'}
+/* Keep photo upload visible and distinguish secondary destructive actions. */
+body[data-interface="vidro"] .nh-v2-gallery-section>#adicionar-foto{margin:4px 0 8px!important;min-height:44px;width:auto!important;border-radius:12px!important}
+body[data-interface="vidro"] :is(.nh-quality-dialog,#janela-configuracoes,#janela-musicas,.nh-ux-dialog) :is(input:not([type=checkbox]):not([type=range]),textarea,select){
+ background:var(--nh-v2-input)!important;color:var(--nh-v2-ink)!important;border:1px solid var(--nh-v2-line)!important;box-shadow:none!important;min-width:0;border-radius:11px!important;
+}
+body[data-interface="vidro"] :is(.nh-quality-dialog,#janela-configuracoes,#janela-musicas,.nh-ux-dialog) :is(input,textarea)::placeholder{color:var(--nh-v2-muted)!important;opacity:.8}
+body[data-interface="vidro"] .nh-ux-config-links button{appearance:none;background:var(--nh-v2-surface)!important;color:var(--nh-v2-ink)!important;border:1px solid var(--nh-v2-edge)!important;border-radius:12px!important;box-shadow:var(--nh-v2-shadow)!important;font:600 15px/1.25 system-ui!important;min-height:44px}
+body[data-interface="vidro"] .nh-ux-result small{color:var(--nh-v2-muted)!important}
+body[data-interface="vidro"] .nh-ux-search-dialog .nh-ux-result{background:var(--nh-v2-surface)!important;border-color:var(--nh-v2-line)!important}
+body[data-interface="vidro"] #janela-configuracoes input[type=range]{accent-color:var(--nh-v2-accent)!important}
+/* Rich room backgrounds, with every interactive bed/table/bath, furniture edit
+   and existing movement/sleep coordinate retained. No images of the pet baked in. */
+html body #poupy-web.p4-live .p4-stage{background-image:url('poupy-v4/rooms-v2.webp')!important;background-size:300% 200%!important;background-repeat:no-repeat!important;background-position:0 0!important;border-color:var(--nh-v2-edge,#fff8)!important}
+html body #poupy-web.p4-live .p4-stage[data-room=bedroom]{background-position:50% 0!important}
+html body #poupy-web.p4-live .p4-stage[data-room=kitchen]{background-position:100% 0!important}
+html body #poupy-web.p4-live .p4-stage[data-room=bathroom]{background-position:0 100%!important}
+html body #poupy-web.p4-live .p4-stage[data-room=garden]{background-position:50% 100%!important}
+html body #poupy-web.p4-live .p4-stage :is(.p4-wall,.p4-floor,.p4-window){opacity:0!important;pointer-events:none!important}
+html body #poupy-web.p4-live .p4-stage .p4-object{filter:drop-shadow(0 4px 3px #3c231c33)}
+html body #poupy-web.p4-live .p4-stage .p4-pet img{filter:drop-shadow(0 4px 3px #3c231c38)}
+html body #poupy-web.p4-live .p4-stage .p4-roomlabel{background:#fff9f5d9!important;color:#654252!important;border:1px solid #fff9!important;box-shadow:0 2px 8px #4b203833!important}
+html body #poupy-web.p4-live .p4-need-icon .nh-v2-line{width:17px;height:17px}
+html body #poupy-web.p4-live .p4-room-icon .nh-v2-line,html body #poupy-web.p4-live .p4-menu-icon .nh-v2-line{width:22px;height:22px}
+html body #poupy-web.p4-live .p4-need[data-need=hunger] .nh-v2-line{color:#6e934e}
+html body #poupy-web.p4-live .p4-need[data-need=clean] .nh-v2-line{color:#5198b5}
+html body #poupy-web.p4-live .p4-need[data-need=happy] .nh-v2-line{color:#c54577}
+html body #poupy-web.p4-live .p4-need[data-need=energy] .nh-v2-line{color:#be842e}
+html body #poupy-web.p4-live .p4-need[data-need=hunger] progress::-webkit-progress-value{background:#84a45e!important}
+html body #poupy-web.p4-live .p4-need[data-need=clean] progress::-webkit-progress-value{background:#70afd0!important}
+html body #poupy-web.p4-live .p4-need[data-need=energy] progress::-webkit-progress-value{background:#e3ae50!important}
+/* Chats: change presentation only, preserve call/media DOM and handlers. */
+html body[data-interface="vidro"] #janela-chat.nh-chat-redesigned{
+ --nh-chat-accent:var(--nh-v2-accent);--nh-chat-ink:var(--nh-v2-ink);--nh-chat-muted:var(--nh-v2-muted);--nh-chat-soft:var(--nh-v2-soft);
+ background:var(--nh-v2-bg)!important;
+}
+html body[data-interface="vidro"] #janela-chat.nh-chat-redesigned #chat-cabecalho{background:var(--nh-v2-solid)!important;color:var(--nh-v2-ink)!important}
+html body[data-interface="vidro"] #janela-chat.nh-chat-redesigned :is(#chat-texto-enviar,#chat-rodape){background:var(--nh-v2-solid)!important;color:var(--nh-v2-ink)!important}
+html body[data-interface="vidro"] #janela-chat.nh-chat-redesigned #chat-texto-enviar::placeholder{color:var(--nh-v2-muted)!important;opacity:.9}
+html body[data-interface="vidro"] #janela-chat.nh-chat-redesigned #chat-mensagens{background:radial-gradient(ellipse at 0 25%,#f8bcd42e,transparent 50%),radial-gradient(ellipse at 100% 75%,#daaccb36,transparent 50%)!important}
+html body[data-interface="vidro"] #janela-chat.nh-chat-redesigned #chat-mensagens .chat-balao{border-radius:20px!important;box-shadow:0 3px 9px #6d2c481a!important}
+html body[data-interface="vidro"] #janela-chat.nh-chat-redesigned #chat-mensagens .chat-linha:not(.minha) .chat-balao{background:var(--nh-v2-solid)!important;color:var(--nh-v2-ink)!important}
+html body[data-interface="vidro"] #janela-chat.nh-chat-redesigned #chat-mensagens .chat-linha.minha .chat-balao{background:#a94164!important;color:#fff!important}
+html body[data-interface="vidro"] #janela-chat.nh-chat-redesigned #chat-mensagens .chat-linha.minha :is(.chat-texto,.chat-hora){color:#fff!important}
+html body[data-interface="vidro"] #janela-chat.nh-chat-redesigned #chat-enviar{background:var(--nh-v2-accent)!important;color:white!important}
+html body[data-interface="vidro"] #janela-chat.nh-chat-redesigned #chat-mensagens .chat-texto{font-size:16px!important;line-height:1.42!important}
+html body[data-interface="vidro"] #janela-chat.nh-chat-redesigned #chat-mensagens .chat-hora{opacity:.85!important}
+html body[data-interface="vidro"] #janela-chat.nh-chat-redesigned #chat-mensagens .chat-linha:first-child{margin-top:auto}
+html body:has(#janela-musicas:not([hidden])) > :is(#abrir-chat,#nh-floating-theme-switch){display:none!important}
+/* Phone: the image proposal as a responsive layout, not a screenshot overlay. */
+html.nh-mobile-ux body[data-interface="vidro"].nh-clean-active #conteudo-privado{padding-inline: max(10px,env(safe-area-inset-left,0px)) max(10px,env(safe-area-inset-right,0px))!important;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-nav{padding:6px 12px!important;gap:8px!important;min-height:56px}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-nav .nh-clean-brand{font-size:clamp(19px,5.6vw,25px)!important;letter-spacing:-.6px!important;gap:7px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-nav .nh-clean-brand svg{width:35px!important;height:32px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-nav .nh-ux-search-trigger,html.nh-mobile-ux body.nh-clean-active #nh-clean-more>summary{width:44px!important;height:44px!important;background:transparent!important;box-shadow:none!important;border:0!important;color:var(--nh-v2-ink)!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-more .nh-polish-menu-icon i{background:currentColor!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-dashboard{gap:10px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-dashboard::before{display:none!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-dashboard .nh-clean-hero{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-welcome{order:0;display:flex!important;justify-content:center;align-items:center;min-height:0!important;padding:6px 0!important;margin:0!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-welcome>:is(h1,p){display:none!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-welcome .nh-profile-couple{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px!important;width:min(100%,260px);justify-content:center;text-align:center;font:600 17px/1.2 Georgia,serif!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-welcome .nh-profile-person{display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:5px;min-width:0;max-width:100%;text-align:center}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-welcome .nh-profile-avatar{width:68px!important;height:68px!important;min-width:68px!important;font-size:23px!important;border:2px solid #fff9!important;box-shadow:0 3px 8px #7b3a5630!important}
+html.nh-mobile-ux body.nh-clean-active .nh-profile-plus{font:400 27px/1 Georgia;color:var(--nh-v2-accent);align-self:center;margin-top:-12px}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-time{order:1;padding:11px 12px!important;gap:5px!important;min-height:0!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-time-top{grid-template-columns:38px minmax(0,1fr) auto!important;gap:10px!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-time-top>div{min-width:0}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-ring{width:38px!important;height:42px!important;aspect-ratio:auto!important;padding:0!important;border-radius:0!important;border:0!important;background:none!important;box-shadow:none!important;color:var(--nh-v2-accent)!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-ring .nh-v2-line{width:28px;height:28px}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-dashboard .nh-clean-time h2{font:700 17px/1.2 Georgia,serif!important;margin:0 0 3px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-duration{font-size:15px!important;line-height:1.25!important;font-family:system-ui,sans-serif!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-since{display:none}
+html.nh-mobile-ux body.nh-clean-active .nh-v2-time-more{display:inline-flex!important;align-items:center;justify-content:center;padding:5px 7px!important;font:600 11px/1.25 system-ui!important;color:var(--nh-v2-accent)!important;min-height:44px!important;min-width:44px;max-width:75px;background:transparent!important;box-shadow:none!important;border:0!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-time:not(.nh-v2-time-expanded) :is(.nh-clean-totals,.nh-clean-textbtn){display:none!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-time.nh-v2-time-expanded #nh-clean-since{display:block}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-feature{order:2;min-height:0!important;height:clamp(138px,42vw,182px)!important;aspect-ratio:auto!important;border-radius:18px!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-feature-badge{display:none!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-feature-open{padding:5px 7px!important;bottom:7px!important;left:8px!important;right:30px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-feature-title{font:italic 600 21px/1.1 Georgia,serif!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-feature-date{font-size:11px!important;line-height:1.3!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-favorite{top:8px!important;right:8px!important;width:44px!important;height:44px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-dots{bottom:9px!important;right:10px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview{padding:0!important;margin:0!important}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-heading{display:none!important}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+html.nh-mobile-ux body[data-interface="vidro"].nh-clean-active #nh-home-preview .nh-hp-card{
+ display:flex!important;align-items:stretch!important;justify-content:center!important;min-height:76px!important;max-height:none!important;padding:9px!important;gap:0!important;border-radius:15px!important;
+}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-card>:not(.nh-hp-cardhead){display:none!important}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-card .nh-hp-cardhead{
+ display:grid!important;grid-template-columns:38px minmax(0,1fr)!important;grid-template-rows:auto auto!important;gap:3px 7px!important;text-align:left!important;align-items:center!important;min-width:0!important;
+}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-cardhead .nh-hp-icon{grid-row:1/3;width:38px!important;height:38px!important;border-radius:7px!important;background-color:transparent!important}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-card .nh-hp-label{font:700 15px/1.12 Georgia,serif!important;letter-spacing:-.28px!important;overflow-wrap:normal!important;align-self:end}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-card .nh-v2-preview-copy{display:block!important;grid-column:2;align-self:start;color:var(--nh-v2-muted);font:400 11px/1.25 system-ui,sans-serif!important;overflow-wrap:break-word}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-card .nh-hp-arrow{display:none!important}
+html.nh-mobile-ux body[data-interface="vidro"].nh-clean-active #nh-home-preview :is(.nh-hp-chat,.nh-hp-game){display:none!important}
+html.nh-mobile-ux body[data-interface="vidro"].nh-clean-active #nh-clean-dashboard .nh-clean-shortcuts{display:none!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-timeline{margin-top:8px!important;padding:12px!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-timeline-body{display:grid!important;grid-template-columns:28px minmax(0,1fr) 28px!important;grid-template-rows:auto!important;gap:6px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-memory-list{grid-column:2!important;grid-row:1!important;scroll-snap-type:x mandatory!important;display:flex!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-prev{grid-column:1!important;grid-row:1!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-next{grid-column:3!important;grid-row:1!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-memory-list .nh-clean-memory{flex:0 0 74%!important;scroll-snap-align:start;min-width:0!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-memory-list .nh-clean-memory strong{font-size:16px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-more[open] .nh-clean-menu{
+ position:fixed!important;top:calc(var(--nh-work-nav-height,57px) + 3px)!important;left:10px!important;right:10px!important;width:auto!important;max-width:none!important;
+ max-height:calc(var(--nh-chat-height,100dvh) - var(--nh-work-nav-height,57px) - 14px)!important;
+ gap:7px!important;padding:11px!important;border-radius:16px!important;box-shadow:0 12px 30px #54213c38!important;
+}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-more .nh-v2-mobile-only{display:block!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-more :is(.nh-v2-menu-rows,.nh-polish-menu-pages){display:grid!important;gap:0!important;border:1px solid var(--nh-v2-edge)!important;border-radius:15px!important;background:var(--nh-v2-surface)!important;box-shadow:var(--nh-v2-shadow)!important;overflow:hidden;padding:0!important;margin:0!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-more .nh-clean-menu :is(.nh-v2-menu-rows,.nh-polish-menu-pages)>button{
+ display:flex;align-items:center;gap:10px!important;padding:7px 12px!important;min-height:43px!important;font:500 15px/1.25 system-ui!important;border-radius:0!important;border:0!important;border-bottom:1px solid var(--nh-v2-line)!important;box-shadow:none!important;background:transparent!important;color:var(--nh-v2-ink)!important;
+}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-more .nh-clean-menu button[aria-current=true]{background:var(--nh-v2-soft)!important;font-weight:700!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-more .nh-clean-menu :is(.nh-v2-menu-rows,.nh-polish-menu-pages)>button:last-child{border-bottom:0!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-more .nh-clean-menu .nh-v2-menu-search{border-radius:12px!important;background:var(--nh-v2-surface)!important;border:1px solid var(--nh-v2-line)!important;color:var(--nh-v2-muted)!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-more .nh-v2-menu-title{display:flex!important;align-items:center;gap:12px;margin:3px 2px 4px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-more .nh-v2-menu-title::after{content:'';height:1px;background:var(--nh-v2-line);flex:1}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-more .nh-v2-menu-title:empty{display:none!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-more .nh-v2-menu-extras>summary{width:auto!important;display:flex!important;background:transparent!important}
+html.nh-mobile-ux body[data-interface="vidro"] .nh-v2-gallery-section #galeria{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+html.nh-mobile-ux body[data-interface="vidro"] .nh-v2-gallery-section #galeria .item-foto{min-width:0!important;width:100%!important;max-width:100%!important;padding:6px!important;min-height:0!important;margin:0!important;border-radius:12px!important}
+html.nh-mobile-ux body[data-interface="vidro"] .nh-v2-gallery-section #galeria .item-foto img{width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:1!important;object-fit:cover!important;max-height:none!important}
+html.nh-mobile-ux body[data-interface="vidro"] .nh-v2-gallery-section #galeria .item-foto button{font-size:12px!important;min-height:40px!important;padding:5px!important;white-space:normal!important}
+html.nh-mobile-ux body[data-interface="vidro"] .nh-v2-gallery-section #galeria>p{grid-column:1/-1}
+html.nh-mobile-ux body[data-interface="vidro"] #poupy-web.p4-live.p4-compact .p4-stage{border-radius:16px!important}
+html.nh-mobile-ux body[data-interface="vidro"] #poupy-web.p4-live.p4-compact .p4-rooms button[aria-pressed=true]{background:linear-gradient(145deg,#b94f72,#953454)!important;color:white!important;border-color:#d08aa7!important}
+html.nh-mobile-ux body[data-interface="vidro"] #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact :is(.p4-need,.p4-rooms button:not([aria-pressed=true]),.p4-actions button,.p4-menu){background:var(--nh-v2-surface)!important;box-shadow:var(--nh-v2-shadow)!important;border:1px solid var(--nh-v2-edge)!important;color:var(--nh-v2-ink)!important}
+html.nh-mobile-ux body[data-interface="vidro"] #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-actions button:not([hidden]){display:flex!important;flex-direction:row;align-items:center;justify-content:center;gap:8px!important;min-height:44px!important}
+html.nh-mobile-ux body[data-interface="vidro"] #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-need-label{flex-direction:column!important;gap:2px!important}
+html.nh-mobile-ux body[data-interface="vidro"] #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-need{padding:5px 3px!important;gap:2px!important}
+html.nh-mobile-ux body[data-interface="vidro"] #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-stage{height:clamp(228px,calc(100dvh - 472px),370px)!important;max-height:370px!important}
+html.nh-mobile-ux body[data-interface="vidro"] #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-stage[data-room=living] .p4-petwrap{width:min(52%,calc((100dvh - 472px)*.57))!important;min-width:112px;bottom:8%!important}
+html.nh-mobile-ux body[data-interface="vidro"] #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-room-icon .nh-v2-line{width:21px;height:21px}
+html.nh-mobile-ux body[data-interface="vidro"] #mascote-juntos #poupy-web.p4-live.p4-compact.p4-compact .p4-menu button .nh-v2-line{width:21px;height:21px}
+@media(max-width:350px){
+ html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-card{padding:7px!important;min-height:76px!important}
+ html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-card .nh-hp-cardhead{grid-template-columns:29px minmax(0,1fr)!important;gap:3px 5px!important}
+ html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-cardhead .nh-hp-icon{width:29px!important;height:29px!important}
+ html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-card .nh-hp-label{font-size:13px!important;overflow-wrap:break-word!important}
+ html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-card .nh-v2-preview-copy{font-size:10.5px!important}
+ html.nh-mobile-ux body.nh-clean-active .nh-clean-welcome .nh-profile-avatar{width:54px!important;height:54px!important;min-width:54px!important}
+ html.nh-mobile-ux body.nh-clean-active #nh-clean-duration{font-size:13px!important}
+}
+@media(prefers-reduced-motion:reduce){.nh-v2-menu-extras,.nh-v2-time-more,#nh-home-preview .nh-v2-preview-copy{animation:none!important;transition:none!important}}
+/* Planner composition is intentionally revealed on demand; no write handler changed. */
+.nh-ux-planner .nh-v2-new-plan{display:block!important;min-height:44px;width:100%;background:var(--nh-v2-accent,#a94164)!important;color:#fff!important;border-radius:12px!important;font-weight:700!important;margin:10px 0}
+.nh-ux-planner .nh-v2-new-plan[hidden]{display:none!important}
+.nh-ux-planner:not(.nh-v2-plan-compose) .nh-plan-form{display:none!important}
+.nh-ux-planner.nh-v2-plan-compose .nh-plan-form:not([hidden]){display:grid!important}
+.nh-ux-planner .nh-plan-form[hidden]{display:none!important}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-card .nh-v2-preview-copy{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+html body[data-interface="vidro"] #janela-chat.nh-chat-redesigned #chat-mensagens .chat-linha.minha :is(.chat-nome,.nh-chat-meta){color:#ffe3ec!important}
+html.nh-mobile-ux body[data-interface="vidro"].nh-clean-active #nh-clean-more .nh-clean-menu{--nh-liquid-fill:var(--nh-v2-solid)!important;background:var(--nh-v2-solid)!important;color:var(--nh-v2-ink)!important}

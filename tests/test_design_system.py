@@ -45,7 +45,7 @@ with sync_playwright() as p:
         page.evaluate("window.__nhDesignStay = 'same document'")
         assert page.locator("#nh-home-preview .nh-hp-card").count() == 8
         assert page.evaluate("Boolean(document.querySelector('.nh-clean-hero').nextElementSibling.matches('#nh-home-preview'))")
-        columns = page.locator("#nh-home-preview .nh-hp-card").evaluate_all("(a)=>new Set(a.map(n=>Math.round(n.getBoundingClientRect().left))).size")
+        columns = page.locator("#nh-home-preview .nh-hp-card:visible").evaluate_all("(a)=>new Set(a.map(n=>Math.round(n.getBoundingClientRect().left))).size")
         assert columns == (2 if mobile else 4), (width, columns)
         assert_inside(page, "#nh-clean-nav,.nh-clean-hero,#nh-home-preview,.nh-hp-card,.nh-clean-timeline", width)
         # No unnecessary per-digit DOM elements, or continuous animation.
@@ -80,7 +80,7 @@ with sync_playwright() as p:
         assert page.locator(".nh-ux-search-results").evaluate("(n)=>['auto','scroll'].includes(getComputedStyle(n).overflowY)")
         page.screenshot(path=str(OUT/f"search-{width}.png"))
         search.fill("chat")
-        page.get_by_role("button",name="Chat Seção").click()
+        page.get_by_role("button",name="Chat A dois").click()
         chat=page.locator("#janela-chat")
         chat.wait_for(state="visible")
         assert page.locator("#chat-ligar").is_visible() and page.locator("#chat-video").is_visible()

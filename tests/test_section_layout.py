@@ -21,10 +21,10 @@ with sync_playwright() as p:
         assert cards.count()==8
         assert cards.locator('.nh-ui-icon').count()==8
         assert page.evaluate("async()=>{const im=new Image();im.src='nh-section-icons.webp';await im.decode();return im.naturalWidth===768}")
-        collisions=cards.evaluate_all("""cards=>cards.flatMap(c=>{const box=c.getBoundingClientRect();return [...c.querySelectorAll('.nh-hp-label,.nh-hp-cardhead,.nh-hp-footer,.nh-hp-game-chip,.nh-hp-photo-caption')].filter(n=>{const r=n.getBoundingClientRect();return r.left<box.left-1||r.right>box.right+1||r.bottom>box.bottom+1||r.top<box.top-1}).map(n=>[c.className,n.textContent])})""")
+        collisions=cards.evaluate_all("""cards=>cards.flatMap(c=>{const box=c.getBoundingClientRect();return [...c.querySelectorAll('.nh-hp-label,.nh-hp-cardhead,.nh-hp-footer,.nh-hp-game-chip,.nh-hp-photo-caption')].filter(n=>{const r=n.getBoundingClientRect();return r.width>0&&r.height>0&&(r.left<box.left-1||r.right>box.right+1||r.bottom>box.bottom+1||r.top<box.top-1)}).map(n=>[c.className,n.textContent])})""")
         assert not collisions,collisions
         if mobile:
-            cols=cards.evaluate_all("(a)=>[...new Set(a.map(x=>Math.round(x.getBoundingClientRect().left)))].length")
+            cols=page.locator("#nh-home-preview .nh-hp-card:visible").evaluate_all("(a)=>[...new Set(a.map(x=>Math.round(x.getBoundingClientRect().left)))].length")
             assert cols==2,cols
         cinema=page.locator('#nh-hp-cinema-text')
         assert cinema.evaluate("(n)=>getComputedStyle(n).color")== 'rgb(255, 242, 232)'
