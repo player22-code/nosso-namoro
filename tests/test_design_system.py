@@ -69,10 +69,15 @@ with sync_playwright() as p:
             page.screenshot(path=str(OUT/"pet.png"))
             page.locator("#nh-dock [data-nh-go=galeria]").click()
             page.locator("#galeria .item-foto").first.wait_for()
+            page.locator(".nh-ux-gallery-controls select").select_option("new")
+            page.locator(".nh-ux-gallery-controls button").wait_for()
             page.screenshot(path=str(OUT/"gallery.png"))
+            page.locator(".nh-ux-gallery-controls button").click()
+            assert page.locator(".nh-ux-gallery-controls select").input_value()=="old"
             page.locator("#nh-dock [data-nh-go=inicio]").click()
             page.locator(".nh-hp-plan").click()
             page.locator("#nh-planner-title").wait_for()
+            page.wait_for_timeout(320)
             page.screenshot(path=str(OUT/"planner.png"))
             page.get_by_role("button",name="Fechar planejamento").click()
             page.locator("#nh-clean-more summary").click()
@@ -128,6 +133,12 @@ with sync_playwright() as p:
         page.wait_for_function("(v)=>document.querySelector('#nh-floating-theme-switch').getAttribute('aria-checked')!==v",arg=state)
         assert_inside(page,"#abrir-chat,#nh-floating-theme-switch",width)
         page.screenshot(path=str(OUT/f"theme-{width}.png"))
+        if width==390:
+            page.locator(".nh-hp-plan").click()
+            page.locator("#nh-planner-title").wait_for()
+            page.wait_for_timeout(320)
+            page.screenshot(path=str(OUT/"planner-dark.png"))
+            page.get_by_role("button",name="Fechar planejamento").click()
         assert not errors, errors
         print(f"PASS {width}px: {columns} columns, no cropped section, search, chat, theme, reduced-motion={reduce}; same document",flush=True)
         context.close()

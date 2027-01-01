@@ -359,3 +359,47 @@ html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-grid{gap:12px!imp
  #nh-dock button{transition:scale 150ms ease-out,background-color 180ms ease}
  #nh-dock button:active{scale:.95}
 }
+
+/* Keep glass on navigation and use opaque paper for reading and editing. */
+html body[data-interface="vidro"].nh-clean-active:has(#nh-clean-nav) dialog.nh-ux-dialog[open],
+html body[data-interface="vidro"]:has(#login-painel) #login-painel:not([hidden]){
+ background:var(--nh-quality-paper)!important;color:var(--nh-quality-ink)!important;
+ backdrop-filter:none!important;box-shadow:0 18px 50px #2c12292b!important;border:1px solid var(--nh-quality-border)!important;
+}
+html body[data-interface="vidro"] dialog.nh-ux-dialog::backdrop{background:#25152980!important}
+html body[data-interface="vidro"] dialog.nh-ux-planner .nh-quality-heading{position:sticky;top:-16px;z-index:4;background:var(--nh-quality-paper);padding:10px 0;border-bottom:1px solid var(--nh-quality-border)}
+html body[data-interface="vidro"] dialog.nh-ux-planner #nh-planner-title{font:600 21px/1.2 Georgia,serif!important;color:var(--nh-quality-ink)!important}
+html body[data-interface="vidro"] dialog.nh-ux-planner .nh-plan-tabs button:last-child{grid-column:span 2}
+html body[data-interface="vidro"] dialog.nh-ux-planner .nh-plan-tabs button[aria-pressed=true],
+html body[data-interface="vidro"] dialog.nh-ux-planner .nh-plan-form button{background:#943760!important;color:white!important}
+html body[data-interface="vidro"] dialog.nh-ux-planner :is(input:not([type=checkbox]),textarea,select),
+html body[data-interface="vidro"] #aba-galeria .nh-ux-gallery-controls :is(input,select){
+ background:var(--nh-quality-paper)!important;color:var(--nh-quality-ink)!important;
+ min-width:0!important;max-width:100%!important;box-sizing:border-box;width:100%;border:1px solid var(--nh-quality-border)!important;
+ font:400 16px/1.4 system-ui!important;min-height:46px;padding:10px!important;border-radius:12px!important;
+}
+html body.tema-escuro dialog.nh-ux-planner,html body.tema-escuro .nh-ux-gallery-controls{color-scheme:dark}
+html body[data-interface="vidro"] dialog.nh-ux-planner :is(input,textarea)::placeholder,
+html body[data-interface="vidro"] #janela-chat.nh-chat-redesigned #chat-rodape #chat-texto-enviar::placeholder{opacity:1!important;color:var(--nh-design-muted,#755568)!important}
+html body[data-interface="vidro"] #aba-galeria .nh-gallery-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+html body[data-interface="vidro"] #aba-galeria .nh-gallery-title h2{margin:0!important;font:600 26px/1.2 Georgia,serif!important}
+html body[data-interface="vidro"] #aba-galeria .nh-gallery-title #adicionar-foto{
+ min-height:46px!important;min-width:0!important;width:auto!important;margin:0!important;font-size:15px!important;padding:10px 14px!important;
+ background:#943760!important;color:white!important;border-radius:14px!important;box-shadow:none!important
+}
+html body[data-interface="vidro"] #aba-galeria .nh-ux-gallery-controls{grid-template-columns:1fr 1fr!important;gap:10px;align-items:center}
+html body[data-interface="vidro"] #aba-galeria .nh-ux-gallery-controls label{min-width:0;font:600 14px/1.4 system-ui}
+html body[data-interface="vidro"] #aba-galeria .nh-ux-gallery-controls button:not([hidden]){
+ min-height:44px;border-radius:12px;background:var(--clean-pill);color:var(--clean-ink);border:1px solid var(--nh-quality-border);font-size:14px;font-weight:600
+}
+html body[data-interface="vidro"] #aba-galeria .nh-ux-gallery-controls p{grid-column:auto;color:var(--nh-design-muted);font:500 14px/1.4 system-ui}
+@media(max-width:590px){
+ html body[data-interface="vidro"] #aba-galeria .nh-ux-gallery-controls label{grid-column:1/-1}
+}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-dashboard .nh-clean-totals>div{flex-direction:column;align-items:center;gap:2px!important}
+html body.nh-clean-active #nh-clean-dashboard .nh-clean-totals>div{background:transparent!important;box-shadow:none!important;border:1px solid var(--nh-design-line)!important}
+html body.nh-clean-active #nh-clean-dashboard::before{display:none!important}
+html:not(.nh-mobile-ux) body.nh-clean-active #nh-clean-nav nav>[data-nh-go=inicio]{display:none!important}
+@media(min-width:1150px){
+ html:not(.nh-mobile-ux) body.nh-clean-active[data-interface="vidro"]:has(#historia-painel:not([hidden])):has(#login-painel[hidden]) #conteudo-privado{padding-inline:106px!important}
+}

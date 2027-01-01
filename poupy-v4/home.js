@@ -59,7 +59,7 @@ async function rpc(action,value='',extra={},nonce=uuid(),ctx=c){
 }
 async function sync(force=false){
  if(!id||busy||!navigator.onLine||!isVisible()&&!force)return;
- const ek=epoch,ctx={...c},which=id;busy=true;lastSync=Date.now();
+ const ek=epoch,ctx={...c},which=id;busy=true;lastSync=Date.now();if(!state)render();
  try{
   const row=await rpc('sync','',{},uuid(),ctx);if(ek!==epoch)return;accept(row,ek);ready=true;
   let list=queued();
@@ -242,9 +242,12 @@ function render(){
  const gameButton=$('[data-p4-panel="games"]');gameButton.hidden=!root.classList.contains('p4-compact')&&(room!=='living'||!!state?.sleeping);gameButton.title=state?.sleeping?'O Poupy está dormindo':room!=='living'?'Jogar na sala':'';
  pet.setAttribute('aria-label',room==='living'?'Dar carinho ao Poupy':'Poupy');pet.tabIndex=room==='living'&&!state?.sleeping?0:-1;
  $('.p4-away').hidden=!(state?.sleeping&&room!=='bedroom');
- let label=!state?'Preparando o cantinho…':state.sick?'Precisa de cuidados':state.sleeping?'Dormindo tranquilamente':state.hunger<30?'Está com fome':state.clean<30?'Quer tomar banho':state.energy<25?'Está cansado':state.happy<35?'Quer companhia':state.happy>80?'Está feliz com vocês':'Explorando a casa';
- const date=typeof historiaAtual!=='undefined'?historiaAtual?.data_inicio:null,nowDate=new Date();const md=String(nowDate.getMonth()+1).padStart(2,'0')+'-'+String(nowDate.getDate()).padStart(2,'0'); if(c.modo==='casal'&&date&&String(date).slice(5,10)===md&&!state?.sick)label='💖 Hoje é uma data especial do casal!';if(state?.sleeping&&room!=='bedroom')label='Descansando no quarto';else if(room==='kitchen'&&state&&!state.sleeping)label='Toque ou arraste uma comida até o Poupy';else if(room==='bedroom'&&state&&!state.sleeping)label='Toque na cama para descansar';else if(room==='bathroom'&&state&&!state.sleeping)label='Toque na banheira para dar banho';$('#p4-mood').textContent=label;$('.p4-night').hidden=!(state?.sleeping&&room==='bedroom');
- $('#p4-status').textContent=status;$('.p4-retry').hidden=!!ready&&navigator.onLine&&!queued().length;
+ let label=!state?(!navigator.onLine?'Sem internet':busy?'Preparando o cantinho…':'Poupy indisponível'):state.sick?'Precisa de cuidados':state.sleeping?'Dormindo tranquilamente':state.hunger<30?'Está com fome':state.clean<30?'Quer tomar banho':state.energy<25?'Está cansado':state.happy<35?'Quer companhia':state.happy>80?'Está feliz com vocês':'Explorando a casa';
+ const date=typeof historiaAtual!=='undefined'?historiaAtual?.data_inicio:null,nowDate=new Date();const md=String(nowDate.getMonth()+1).padStart(2,'0')+'-'+String(nowDate.getDate()).padStart(2,'0'); if(state&&c.modo==='casal'&&date&&String(date).slice(5,10)===md&&!state?.sick)label='💖 Hoje é uma data especial do casal!';if(state?.sleeping&&room!=='bedroom')label='Descansando no quarto';else if(room==='kitchen'&&state&&!state.sleeping)label='Toque ou arraste uma comida até o Poupy';else if(room==='bedroom'&&state&&!state.sleeping)label='Toque na cama para descansar';else if(room==='bathroom'&&state&&!state.sleeping)label='Toque na banheira para dar banho';$('#p4-mood').textContent=label;$('.p4-night').hidden=!(state?.sleeping&&room==='bedroom');
+ $('#p4-status').textContent=!state&&busy?'Carregando o pet…':status;
+ $('.p4-retry').hidden=!!ready&&navigator.onLine&&!queued().length;
+ $('.p4-retry').disabled=busy||!navigator.onLine;
+ $('.p4-retry').textContent=!navigator.onLine?'Aguardando internet':busy?'Sincronizando…':'Sincronizar agora';
  root.querySelectorAll('.p4-actions button,.p4-menu button,.p4-textbtn').forEach(b=>b.disabled=!state);gameButton.disabled=!state||!!state?.sleeping;
  const newRoomKey=JSON.stringify([state?.owned,state?.decor,state?.inventory,state?.sick,state?.sleeping,room]);if(oldRoomKey!==newRoomKey){stage.dataset.furnitureKey=newRoomKey;renderRoom()}
  if(notify&&state&&(state.hunger<25||state.clean<25||state.sick)&&document.visibilityState==='visible'){try{if(!sessionStorage.getItem('p4-care:'+id)){sessionStorage.setItem('p4-care:'+id,'1');window.nhQuality?.toast?.('O Poupy precisa de cuidados!');if(typeof Notification!=='undefined'&&Notification.permission==='granted')navigator.serviceWorker?.ready?.then(reg=>reg.showNotification('Nossa História',{body:'O Poupy precisa de cuidados!',tag:'poupy-care'})).catch(()=>{})}}catch{}}

@@ -36,13 +36,13 @@ const nav=$('nh-clean-nav'),navList=nav?.querySelector('nav'),searchBtn=button('
 const soloSearch=button('⌕ Buscar',()=>openSearch(soloSearch),'nh-ux-solo-search');$('abas-nav')?.before(soloSearch);
 const menu=nav?.querySelector('.nh-clean-menu');menu?.prepend(button('Buscar no site',()=>{if($('nh-clean-more'))$('nh-clean-more').open=false;openSearch(searchBtn)}));
 const sections=[
- ['Início','inicio','painel resumo começo home'],['Memórias','memorias','linha do tempo datas lembranças fotos'],['Galeria','galeria','fotos imagens álbuns'],['Cartas','mensagem','carta recado mensagem do dia'],['Árvore do amor','arvore','lembranças árvore'],['Nosso pet','pet','poupy bichinho alimentar banho dormir'],['Jogos','jogos','quiz compatibilidade cassino'],['Cineminha','cinema','filme youtube vídeo'],['Chat','chat','conversa mensagem ligação chamada'],['Playlist','musica','música som áudio'],['Planejamento','planner','calendário metas diário cápsula encontro'],['Datas especiais','datas','aniversário tempo juntos'],['Meu perfil','perfil','conta nome preferências configurações'],['Plano e armazenamento','plan','assinatura fotos limite cobrança'],['Convites','invite','indicar compartilhar conexão código parceiro'],['Escolher modo','modo','solo individual casal']
+ ['Início','inicio','painel resumo começo home nosso dia'],['Memórias','memorias','linha do tempo datas lembranças fotos'],['Galeria','galeria','fotos imagens álbuns'],['Cartas','mensagem','carta recado mensagem do dia'],['Árvore do amor','arvore','lembranças árvore'],['Nosso pet','pet','poupy bichinho alimentar banho dormir'],['Jogos','jogos','quiz compatibilidade cassino'],['Cineminha','cinema','filme youtube vídeo'],['Chat','chat','conversa mensagem ligação chamada'],['Playlist','musica','música som áudio'],['Planejamento','planner','calendário metas diário cápsula encontro'],['Datas especiais','datas','aniversário tempo juntos'],['Meu perfil','perfil','conta nome preferências configurações'],['Plano e armazenamento','plan','assinatura fotos limite cobrança'],['Convites','invite','indicar compartilhar conexão código parceiro'],['Escolher modo','modo','solo individual casal']
 ];
 const soloAllowed=new Set(['inicio','pet','jogos','musica','perfil','invite','modo']);
 function go(key,term){if(key==='plan'){openPlan();return}if(key==='invite'){openInvite();return}if(key==='planner'){window.nhQuality?.openPlanner(term);return}if(key==='chat'){if(!window.nhMobileUX?.openChat?.()&&$('janela-chat')?.hidden)$('abrir-chat')?.click();if(term)window.nhChat?.search(term);return}const c=ctx();if(c.modo==='casal'&&c.storyId){const b=[...document.querySelectorAll('[data-nh-go]')].find(x=>x.dataset.nhGo===key&&x!==searchBtn);if(b){b.click();return}}if(key==='perfil')$('botao-configuracoes')?.click();else if(key==='musica')$('botao-musica')?.click();else if(key==='modo'){$('modo-seletor').hidden=false;$('modo-seletor').scrollIntoView({block:'start'})}else if(key==='pet'){$('aba-btn-inicio')?.click();setTimeout(()=>$('mascote-juntos')?.scrollIntoView({block:'start'}),50)}else $('aba-btn-'+key)?.click()}
 let timer=0,serial=0,searchScope='',pendingSearch;
 const descriptions={
- inicio:'Resumo do casal',memorias:'Linha do tempo',galeria:'Fotos e álbuns',
+ inicio:'Visão geral',memorias:'Linha do tempo',galeria:'Fotos e álbuns',
  mensagem:'Mensagem do dia',arvore:'Lembranças do casal',pet:'Cuidados e brincadeiras',
  jogos:'Quiz e compatibilidade',cinema:'Assistir juntos',chat:'Mensagens e chamadas',
  musica:'Ouvir música',planner:'Metas, diário e encontros',datas:'Aniversário e início do namoro',
@@ -96,8 +96,29 @@ if(gallery){
  const filters=el('div',undefined,'nh-ux-gallery-controls'),month=el('input'),sort=el('select'),feedbackLabel=el('p');month.type='month';month.setAttribute('aria-label','Filtrar memórias por mês');
  for(const [value,text] of [['old','Mais antigas primeiro'],['new','Mais recentes primeiro']]){const o=el('option',text);o.value=value;sort.append(o)}sort.setAttribute('aria-label','Ordenar memórias');feedbackLabel.setAttribute('role','status');
  const label=(t,n)=>{const l=el('label',t);l.append(n);return l};filters.append(label('Mês da lembrança',month),label('Ordenar',sort),button('Limpar filtro',()=>{month.value='';sort.value='old';refresh()}),feedbackLabel);gallery.before(filters);
- function refresh(){const s=scope();if(s!==galleryScope){galleryScope=s;month.value='';sort.value='old'}const cards=[...gallery.querySelectorAll('.item-foto')];let visible=0;cards.forEach((card,i)=>{const img=card.querySelector('img'),date=(img?.dataset.memoryDate||img?.dataset.treeDate||'').slice(0,7);const yes=!month.value||date===month.value;card.classList.toggle('nh-ux-filtered',!yes);card.style.order=sort.value==='new'?-i:i;if(yes)visible++});feedbackLabel.textContent=cards.length?visible+' de '+cards.length+' lembranças'+(visible?'':' · Nenhuma neste mês.'):''}
- month.addEventListener('input',refresh);sort.addEventListener('change',refresh);new MutationObserver(refresh).observe(gallery,{childList:true,attributes:true,attributeFilter:['data-tree-story']});window.addEventListener('nh-context',refresh);refresh();
+ function refresh(){
+  const s=scope();
+  if(s!==galleryScope){galleryScope=s;month.value='';sort.value='old'}
+  const cards=[...gallery.querySelectorAll('.item-foto')].map(card=>{
+   const img=card.querySelector('img');
+   return {card,date:(img?.dataset.memoryDate||img?.dataset.treeDate||'').slice(0,10)};
+  });
+  cards.sort((a,b)=>{
+   if(!a.date||!b.date)return Number(!!b.date)-Number(!!a.date);
+   return (sort.value==='new'?-1:1)*a.date.localeCompare(b.date);
+  });
+  let visible=0;
+  cards.forEach(({card,date},i)=>{
+   const yes=!month.value||date.startsWith(month.value);
+   card.classList.toggle('nh-ux-filtered',!yes);
+   card.style.order=i;
+   if(yes)visible++;
+  });
+  filters.querySelector('button').hidden=!month.value&&sort.value==='old';
+  feedbackLabel.textContent=!cards.length?'':!visible?'Nenhuma foto neste mês.':visible===cards.length?
+    visible+(visible===1?' lembrança':' lembranças'):visible+' de '+cards.length+' lembranças';
+ }
+ month.addEventListener('input',refresh);sort.addEventListener('change',refresh);new MutationObserver(refresh).observe(gallery,{childList:true,subtree:true,attributes:true,attributeFilter:['data-tree-story','data-memory-date','data-tree-date']});window.addEventListener('nh-context',refresh);refresh();
 }
 /* Keep onboarding lightweight: the existing name and mode controls remain the source of truth. */
 const onboard=el('div',undefined,'nh-ux-onboard');onboard.hidden=true;onboard.append(el('strong','Vamos começar?'),el('p','1. Confira como você quer ser chamado. 2. Escolha modo solo ou casal. 3. Se quiser, envie o convite.'));
