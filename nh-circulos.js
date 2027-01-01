@@ -94,7 +94,7 @@ function emojiPicker(input){
  const grid=box();grid.className='im-emoji';
  for(const em of ['❤️','🥰','😂','😍','😘','🥹','😊','😁','😅','🤣','😎','😢','🤔','😉','😮','😴','🤗','🙏','👍','👏','🫶','💋','🔥','🎉','💕','✨','🌹','💍','🤍','💜']){
   grid.append(button(em,()=>{
-   if(input.value.length+em.length>input.maxLength)return;
+   if(input.disabled||input.value.length+em.length>input.maxLength)return;
    input.setRangeText(em,input.selectionStart,input.selectionEnd,'end');sheet.close();input.focus();input.dispatchEvent(new Event('input',{bubbles:true}))
   }))
  }
@@ -199,7 +199,7 @@ async function list(){
  const ctx=window.nhQuality.context();
  if(ctx.modo==='casal'&&ctx.storyId){
   const partner=historiaAtual?.parceiro_nome||'Meu amor';
-  add(partner,'Conversa privada','Casal','Privadas',()=>{
+  add(partner,window.nhChat?.preview?.()||'Conversa privada','Casal','Privadas',()=>{
    if(ctx.storyId!==window.nhQuality.context().storyId)return list();
    dlg.close();if(privateChat.hidden)launcher.click()
   },window.nhProfilePhotos?.avatar(historiaAtual?.parceiro_id,partner))
@@ -387,12 +387,13 @@ async function mic(_,b){
  rec.ondataavailable=e=>chunks.push(e.data);
  rec.onstop=()=>{
   cancelMic();glyph(b,'mic','Gravar áudio');if(version!==v)return;
+  foot.querySelector('textarea').disabled=false;
   const blob=new Blob(chunks,{type:rec.mimeType.split(';')[0]}),audio=el('audio');audio.controls=true;
   const url=URL.createObjectURL(blob);audio.src=url;
   sheet.addEventListener('close',()=>{audio.pause();URL.revokeObjectURL(url)},{once:true});
   modal('Ouvir antes de enviar',audio,line(button('Descartar',()=>sheet.close()),button('Enviar áudio',async()=>{await act('post',{kind:'audio',file:await upload(blob),target:reply});reply=null;resetReply()},'primary')));
  };
- rec.start();glyph(b,'stop','Parar gravação');setTimeout(()=>{if(recording===rec&&rec.state==='recording')rec.stop()},90000);
+ rec.start();foot.querySelector('textarea').disabled=true;glyph(b,'stop','Parar gravação');setTimeout(()=>{if(recording===rec&&rec.state==='recording')rec.stop()},90000);
 }
 function resetReply(){
  const n=foot.querySelector('.cc-reply');if(!n)return;n.replaceChildren();n.hidden=!reply;

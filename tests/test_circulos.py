@@ -132,6 +132,12 @@ with sync_playwright() as p:
     page.locator('.im-thread:visible').click()
     page.locator('.cc-bubble').first.wait_for()
     page.screenshot(path=str(OUT/'blue.png'))
+    rect=page.locator('.cc-bubble p').last.bounding_box()
+    for i in range(7):
+        cdp.send('Input.dispatchTouchEvent',{'type':'touchStart' if i==0 else 'touchMove','touchPoints':[{'x':rect['x']+8+i*12,'y':rect['y']+10}]})
+    cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+    page.locator('.cc-reply').wait_for()
+    page.locator('.cc-reply button').click()
     page.locator('.cc-bubble').last.get_by_label('Ações da mensagem').click()
     page.get_by_role('button',name='Responder',exact=True).click()
     page.locator('.cc-reply').wait_for()

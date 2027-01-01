@@ -10,14 +10,14 @@ const name=by('nh-chat-partner-name'),avatarSlot=by('nh-chat-partner-avatar'),hi
 let personKey='',frame=0;
 function updatePerson(){
  const h=typeof usuario!=='undefined'&&usuario&&typeof historiaAtual!=='undefined'?historiaAtual:null;
- const id=h?.parceiro_id||'',label=id?h.parceiro_nome||'Meu amor':'Nosso chat',key=id+'|'+label+'|'+String(!!window.nhProfilePhotos);
+ const id=h?.parceiro_id||'',label=h?.parceiro_nome||(id?'Meu amor':'Nosso chat'),key=id+'|'+label+'|'+String(!!window.nhProfilePhotos);
  if(key===personKey)return;personKey=key;
  name.textContent=label;
  if(id)name.dataset.nhProfileChatName=id;else delete name.dataset.nhProfileChatName;
  const avatar=window.nhProfilePhotos?.avatar(id,label)||document.createElement('span');
  if(!avatar.classList.contains('nh-profile-avatar')){avatar.className='nh-profile-avatar';avatar.textContent=id?Array.from(label.trim())[0]||'♡':'♡'}
  avatarSlot.replaceChildren(avatar);
- if(!id)avatar.textContent='♡';
+ if(!id&&!h?.parceiro_nome)avatar.textContent='♡';
 }
 function updateStatus(){
  const t=status.textContent.trim();

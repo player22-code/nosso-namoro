@@ -71,3 +71,22 @@ html[data-im=blue] body #circulos:is([data-view=chat],[data-view=inbox])>.cc-row
 html[data-im=blue] body #circulos:is([data-view=chat],[data-view=inbox])>.cc-row :is(#cc-title,button),html[data-im=blue] body[data-interface] #janela-chat.nh-chat-redesigned #chat-cabecalho :is(button,#nh-chat-partner-name,#nh-chat-partner-hint){color:white!important}
 html[data-im=blue] body #circulos[data-view=chat] #cc-title:after{color:#dbf2ff}
 html[data-im=blue] body #circulos .im-thread{border-bottom-width:1px!important}
+html body #circulos .cc-bubble,html body #janela-chat .chat-linha{touch-action:pan-y pinch-zoom;-webkit-touch-callout:none}
+html body #circulos .im-composer textarea:focus:not(:focus-visible){outline:0!important}
+html body #circulos .im-composer textarea:focus-visible{outline:2px solid var(--im-action)!important;outline-offset:-2px;border-radius:10px!important}
+html body #circulos .im-composer button[title="Parar gravação"].primary{background:#be3741!important}
+html[data-im=blue] body #circulos .im-date,html[data-im=blue] body #janela-chat #chat-mensagens .nh-chat-date{background:#395972ad!important;border:0!important;color:white!important}
+html[data-im=blue] body #circulos .im-avatar{background:#469ade}
+html[data-im=blue] body #circulos[data-view=inbox] #cc-title{color:white!important}
+html[data-im=blue] body #circulos .im-filters button[aria-pressed=true]{background:none!important;color:var(--im-brand)!important;border-radius:0!important;box-shadow:inset 0 -3px var(--im-action)!important}
+html[data-im=blue] body #circulos .im-filters button{background:none!important}
+html[data-im=blue] body[data-interface] #janela-chat.nh-chat-redesigned #chat-mensagens .chat-linha .chat-balao,html[data-im=blue] body #circulos[data-view=chat] .cc-main .cc-bubble{border-radius:16px 16px 16px 4px!important}
+html[data-im=blue] body[data-interface] #janela-chat.nh-chat-redesigned #chat-mensagens .chat-linha.minha .chat-balao,html[data-im=blue] body #circulos[data-view=chat] .cc-main .cc-bubble.mine{border-radius:16px 16px 4px 16px!important}
+@media(max-width:365px){
+ html[data-im] body[data-interface] #janela-chat.nh-chat-redesigned #chat-cabecalho{padding-inline:2px!important;gap:0!important}
+ html[data-im] body[data-interface] #janela-chat.nh-chat-redesigned #chat-cabecalho>button:not(#chat-ligar):not(#chat-video),html body #janela-chat #cc-strip button{min-width:32px!important;width:32px!important;flex-basis:32px!important;padding:5px!important}
+ html body #janela-chat #nh-chat-partner-avatar,html body #janela-chat #nh-chat-partner-avatar .nh-profile-avatar{min-width:30px!important;width:30px!important;height:30px!important;flex-basis:30px!important}
+ html body #janela-chat .nh-chat-person{margin-right:0;gap:4px}
+ html body #janela-chat #nh-chat-partner-hint{font-size:10px!important}
+ html body #circulos #im-toolbar button.im-icon{width:35px!important}
+}
