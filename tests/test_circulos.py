@@ -104,6 +104,7 @@ with sync_playwright() as p:
         assert not page.locator('.cc-videos').count()
     # Exercise a crowded room under CPU throttling, with touch and live changes.
     page=pages[0]
+    page.bring_to_front()
     cdp=ctx.new_cdp_session(page)
     cdp.send('Emulation.setCPUThrottlingRate',{'rate':4})
     page.evaluate("""()=>{
@@ -120,7 +121,12 @@ with sync_playwright() as p:
     assert page.locator('.cc-bubble').count()==30
     page.get_by_text('Mostrar mensagens anteriores').tap()
     assert page.locator('.cc-bubble').count()==50
-    page.locator('.cc-main').evaluate('n=>n.scrollTop=0')
+    page.locator('.cc-main').evaluate('''async n=>{
+        n.scrollTop=0;
+        await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+        if(n.scrollHeight<=n.clientHeight||n.scrollTop>2)throw Error('Chat não está no início do histórico')
+    }''')
+    page.screenshot(path=str(OUT/'history-start.png'))
     bounds=page.locator('.cc-main').bounding_box()
     for i in range(12):
         cdp.send('Input.dispatchTouchEvent',{'type':'touchStart' if i==0 else 'touchMove','touchPoints':[{'x':155,'y':bounds['y']+bounds['height']*(.85-i*.052)}]})
