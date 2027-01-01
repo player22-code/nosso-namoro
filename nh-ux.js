@@ -31,7 +31,7 @@ function closeAnimated(d){
  animation.finished.then(finish,finish);
 }
 const lookup=dialog('Buscar'),input=el('input'),results=el('div',undefined,'nh-ux-search-results'),searchStatus=el('p',undefined,'nh-ux-status');
-lookup.d.classList.add('nh-ux-search-dialog');input.type='search';input.placeholder='Busque uma função ou lembrança…';input.setAttribute('aria-label','Buscar no site');input.autocomplete='off';searchStatus.setAttribute('role','status');lookup.content.append(input,searchStatus,results);
+lookup.d.classList.add('nh-ux-search-dialog');input.type='search';input.placeholder='Função ou lembrança…';input.setAttribute('aria-label','Buscar no site');input.autocomplete='off';searchStatus.setAttribute('role','status');lookup.content.append(input,searchStatus,results);
 const nav=$('nh-clean-nav'),navList=nav?.querySelector('nav'),searchBtn=button('⌕',()=>openSearch(searchBtn),'nh-ux-search-trigger');searchBtn.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';searchBtn.setAttribute('aria-label','Buscar em todo o site');searchBtn.title='Buscar · Ctrl+K';navList?.prepend(searchBtn);
 const soloSearch=button('⌕ Buscar',()=>openSearch(soloSearch),'nh-ux-solo-search');$('abas-nav')?.before(soloSearch);
 const menu=nav?.querySelector('.nh-clean-menu');menu?.prepend(button('Buscar no site',()=>{if($('nh-clean-more'))$('nh-clean-more').open=false;openSearch(searchBtn)}));

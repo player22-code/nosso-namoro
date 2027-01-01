@@ -244,3 +244,21 @@ html.nh-mobile-ux body.nh-clean-active #nh-clean-more .nh-clean-menu{max-height:
   html body #janela-chat.nh-chat-redesigned :is(#chat-cabecalho>button,#chat-enviar,.nh-media-icon),
   body #abrir-chat,body #nh-floating-theme-switch,html body #nh-floating-theme-switch *{transition:none!important;scale:1!important}
 }
+
+/* Readable titles and clean focus at the smallest mobile breakpoint. */
+html body[data-interface].nh-clean-active #nh-clean-feature-title{
+  color:#fff!important;text-shadow:0 2px 5px #170c16cc!important;
+}
+html body[data-interface] .nh-ux-search-dialog input[type="search"]:focus{
+  outline:2px solid var(--nh-design-focus,#91436b)!important;outline-offset:-2px!important;
+  box-shadow:none!important;border-color:transparent!important;
+}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-more .nh-clean-menu{
+  --nh-liquid-fill:#fff7fb!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+html.nh-mobile-ux body.nh-clean-active.tema-escuro #nh-clean-more .nh-clean-menu{--nh-liquid-fill:#3b2938!important}
+@media(max-width:350px){
+  html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-card .nh-hp-label{font-size:13px!important;letter-spacing:-.025em!important}
+  html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-cardhead .nh-hp-icon{width:25px!important;height:25px!important}
+  html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-cardhead{gap:5px!important}
+}
