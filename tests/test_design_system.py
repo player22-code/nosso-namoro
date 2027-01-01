@@ -102,3 +102,8 @@ with sync_playwright() as p:
         print(f"PASS {width}px: {columns} columns, no cropped section, search, chat, theme, reduced-motion={reduce}; same document",flush=True)
         context.close()
     browser.close()
+
+# Also exercise media transport in the browser CI job.
+if __name__ == "__main__":
+    import runpy
+    runpy.run_path("tests/test_call_browser.py", run_name="__main__")
