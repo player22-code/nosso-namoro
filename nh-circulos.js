@@ -17,6 +17,7 @@ const status=el('div','','cc-status');status.setAttribute('role','status');
 const main=el('div',null,'cc-main'),nav=el('nav',null,'cc-nav'),foot=el('div',null,'cc-foot'),live=el('div',null,'cc-live');
 const sheet=el('dialog');sheet.id='cc-sheet';sheet.setAttribute('aria-label','Ações do círculo');
 document.body.append(dlg,sheet);
+sheet.addEventListener('close',()=>{if(!sheet.open)sheet.replaceChildren()});
 let channel,sequence=0,user,room,state={},tab='Início',version=0,epoch=0,tick,pending=false,recording,stream,call,movie,reply,backlog=[],muted=false;
 const urls=new Set(),shown=new Set();
 function note(t){status.textContent=t||''}
@@ -142,7 +143,8 @@ async function refresh(first=false){
   }
  }catch(e){
   if(v!==epoch)return;
-  if(/Sem acesso|Sessão encerrada|segundo fator/.test(e.message)){await list();note('Você não participa mais desse círculo.')}
+  if(/Sessão encerrada|segundo fator/.test(e.message)){stop();title.textContent='Círculos';back.hidden=true;note(e.message+' Entre novamente.')}
+  else if(/Sem acesso/.test(e.message)){try{await list();note('Você não participa mais desse círculo.')}catch(err){error(err)}}
   else{note('Não foi possível atualizar. '+e.message);if(first)main.append(button('Tentar novamente',()=>enter(id)))}
  }finally{if(v===epoch&&seq===sequence)pending=false}
 }

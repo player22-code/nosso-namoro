@@ -39,16 +39,20 @@ with sync_playwright() as p:
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.set_default_timeout(12000)
         page.set_viewport_size({'width':w,'height':844})
-        page.add_init_script(fixture.replace("uid='test-user'",f"uid='participant{i}'"))
+        mode_fixture=fixture.replace("modo:'casal'", "modo:'solo',solo_story_id:'test-solo'") if i==2 else fixture
+        page.add_init_script(mode_fixture.replace("uid='test-user'",f"uid='participant{i}'"))
         page.goto('http://127.0.0.1:8765/',wait_until='domcontentloaded')
-        page.locator('#nh-home-preview').wait_for()
+        if i==2:
+            page.locator('#modo-btn-solo.ativo').wait_for(state='attached')
+        else:
+            page.locator('#nh-home-preview').wait_for()
         if i==0:
             page.locator('#abrir-chat').click()
             page.locator('#cc-strip button').click()
             page.get_by_role('button',name='+ Criar círculo',exact=True).click()
             page.get_by_placeholder('Nome do círculo').fill('Turma do café')
         else:
-            page.locator('#cc-home').click()
+            page.locator('#cc-home:visible, #cc-solo:visible').first.click()
             page.get_by_role('button',name='Usar convite').click()
             page.get_by_placeholder('Código de convite').fill('a'*36)
             page.get_by_role('button',name='Ver convite').click()
