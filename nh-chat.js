@@ -130,5 +130,5 @@ area.addEventListener('scroll',markRead,{passive:true});input.addEventListener('
 new MutationObserver(()=>{if(visible()){catchup();refreshAux();markRead()}}).observe(by('janela-chat'),{attributes:true,attributeFilter:['hidden']});
 window.addEventListener('online',()=>{if(chatHistoriaId)catchup()});document.addEventListener('visibilitychange',()=>{if(visible()){catchup();markRead()}});
 setInterval(()=>{if(visible()){refreshAux();markRead();if(!connected)catchup()}},6000);
-window.nhChat={reset,connect,load,send,sendMedia,scope,mediaViewed,decorate,search:term=>{search.value=term;window.dispatchEvent(new Event('nh-chat-search-open'));clearTimeout(searchDelay);doSearch()}};
+window.nhChat={replyTo:key=>{const m=rows.get(key);if(m&&m.story_id===chatHistoriaId)setReply(m)},reset,connect,load,send,sendMedia,scope,mediaViewed,decorate,search:term=>{search.value=term;window.dispatchEvent(new Event('nh-chat-search-open'));clearTimeout(searchDelay);doSearch()}};
 })();

@@ -35,7 +35,7 @@ for(const event of ['pointerup','pointercancel','pointerleave','pointermove'])do
 dock.addEventListener('click',e=>{if(held&&e.isTrusted){held=false;e.preventDefault();e.stopImmediatePropagation()}},true);
 let start;
 group.addEventListener('touchstart',e=>{
- start=e.touches.length===1&&!e.target.closest('canvas,input,button,select,textarea,video,audio,a,nav,.cc-map,.cc-videos')?e.touches[0]:null;
+ start=e.touches.length===1&&!e.target.closest('.cc-bubble,canvas,input,button,select,textarea,video,audio,a,nav,.cc-map,.cc-videos')?e.touches[0]:null;
 },{passive:true});
 group.addEventListener('touchend',e=>{
  if(!start||e.touches.length)return;

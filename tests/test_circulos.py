@@ -48,7 +48,12 @@ with sync_playwright() as p:
             page.locator('#nh-home-preview').wait_for()
         if i==0:
             page.locator('#abrir-chat').click()
+            page.locator('.im-thread').first.wait_for()
+            page.locator('#im-style').select_option('blue')
+            page.locator('.im-thread').first.click()
+            page.locator('#chat-texto-enviar').wait_for()
             page.locator('#cc-strip button').click()
+            page.locator('#im-style').select_option('green')
             page.get_by_role('button',name='+ Criar círculo',exact=True).click()
             page.get_by_placeholder('Nome do círculo').fill('Turma do café')
         else:
@@ -63,16 +68,18 @@ with sync_playwright() as p:
         assert page.locator('.cc-main').evaluate('n=>n.scrollWidth<=n.clientWidth+2')
         if i==0:
             for tab in ['Chat','Álbum','Agenda','Enquetes','Gastos','Jogos','Vila','Cinema','Playlist','Pessoas','Ajustes','Início']:
+                if not page.locator('.cc-nav').is_visible():page.get_by_label('Opções do grupo').click()
                 page.locator('.cc-nav').get_by_role('button',name=tab,exact=True).click()
                 if tab=='Chat':
                     page.get_by_placeholder('Mensagem para o grupo').fill('Olá, turma!')
-                    page.locator('.cc-foot .primary').click()
+                    page.locator('.cc-foot [aria-label=Enviar]').click()
                     page.locator('.cc-bubble').wait_for()
                 if tab in ('Chat','Vila','Pessoas'):page.screenshot(path=str(OUT/f'group-{tab}.png'))
             assert not page.locator('#chat-mensagens').get_by_text('Olá, turma!').count()
         if i==1:
             page.locator('.cc-nav').get_by_role('button',name='Chat',exact=True).click()
             page.locator('.cc-bubble').get_by_text('Olá, turma!').wait_for()
+            page.get_by_label('Opções do grupo').click()
             page.locator('.cc-nav').get_by_role('button',name='Início',exact=True).click()
         page.get_by_role('button',name='Com vídeo',exact=True).click()
         page.locator('.cc-live .danger').wait_for()
@@ -92,6 +99,7 @@ with sync_playwright() as p:
       document.dispatchEvent(new Event('visibilitychange'))
     }""")
     def touch_tab(name):
+        if not page.locator('.cc-nav').is_visible():page.get_by_label('Opções do grupo').tap()
         page.locator('.cc-nav').get_by_role('button',name=name,exact=True).tap()
     touch_tab('Chat')
     page.get_by_text('Texto longo de exemplo 48',exact=True).wait_for()
@@ -115,6 +123,21 @@ with sync_playwright() as p:
         touch_tab(name)
         assert page.locator('.cc-nav [aria-current=page]').inner_text()==name
     print('PASS touch scrolling, incremental chat, 50 messages and tab switches with 4x CPU slowdown')
+    page.locator('#circulos>.cc-row>button').first.click()
+    page.locator('.im-thread[data-type=Grupos]').wait_for()
+    page.screenshot(path=str(OUT/'inbox.png'))
+    page.locator('.im-search').fill('café')
+    assert page.locator('.im-thread:visible').count()==1
+    page.locator('#im-style').select_option('blue')
+    page.locator('.im-thread:visible').click()
+    page.locator('.cc-bubble').first.wait_for()
+    page.screenshot(path=str(OUT/'blue.png'))
+    page.locator('.cc-bubble').last.get_by_label('Ações da mensagem').click()
+    page.get_by_role('button',name='Responder',exact=True).click()
+    page.locator('.cc-reply').wait_for()
+    page.locator('.cc-foot [aria-label=Emojis]').click()
+    page.locator('.im-emoji button').first.click()
+    assert page.locator('.cc-foot textarea').input_value()=='❤️'
     assert not errors,errors
     print('PASS circles, navigation, private chat isolation, 4 simultaneous video peers')
     browser.close()

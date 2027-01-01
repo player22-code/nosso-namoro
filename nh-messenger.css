@@ -1,0 +1,73 @@
+html[data-im] body{
+ --im-action:#00865e;--im-brand:#087d5b;--im-paper:#fff;--im-bg:#efeae2;--im-ink:#121c21;--im-meta:#586a70;--im-out:#d9fdd3;--im-soft:#f0f2f5;--im-edge:#d6dedb;--im-in:#fff;--im-read:#0479a7;
+ --im-tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='126' height='106' fill='none' stroke='%23735433' stroke-opacity='.079' stroke-width='1.25' stroke-linejoin='round'%3E%3Cpath d='M15 23q-10-8-2-12 3-1 5 3 6-7 9-1 2 5-10 11zM66 33l22-11-6 22-7-7 8-10-11 8zM35 76l4-7 3 7 8 1-6 6 1 7-7-4-7 4 2-8-6-5zM96 74q0-9 10-9t10 9-12 9l-7 4 1-7zM5 49l5 3m-3-5-2 7m54 38 6-4m42-75 4-4'/%3E%3Ccircle cx='53' cy='53' r='3'/%3E%3Ccircle cx='82' cy='97' r='2'/%3E%3C/svg%3E")
+}
+html[data-im=blue] body{--im-action:#238ac9;--im-brand:#287bad;--im-bg:#cce0e7;--im-out:#e1ffc7;--im-soft:#edf2f6;--im-read:#267f3d}
+html[data-im] body.tema-escuro{--im-paper:#172429;--im-bg:#101a1f;--im-ink:#edf4f6;--im-out:#065b50;--im-meta:#afc5c9;--im-edge:#334448;--im-soft:#28393f;--im-brand:#62ddbc;--im-in:#23353b;--im-read:#70d7ff}
+html[data-im=blue] body.tema-escuro{--im-paper:#1d2b3a;--im-bg:#101a28;--im-out:#28557b;--im-in:#21364a;--im-brand:#70caff}
+html[data-im] body #janela-chat.nh-chat-redesigned{
+ --nh-chat-paper:var(--im-paper);--nh-chat-canvas:var(--im-bg);--nh-chat-ink:var(--im-ink);--nh-chat-muted:var(--im-meta);--nh-chat-edge:var(--im-edge);--nh-chat-soft:var(--im-soft);--nh-chat-accent:var(--im-brand);--nh-chat-in:var(--im-in);--nh-chat-out:var(--im-out);--nh-chat-out-end:var(--im-out);--nh-chat-out-ink:var(--im-ink);--nh-chat-out-muted:var(--im-meta);--nh-chat-read:var(--im-read)
+}
+html[data-im] body #circulos:is([data-view=inbox],[data-view=chat]){
+ --cc-paper:var(--im-paper);--cc-panel:var(--im-paper);--cc-ink:var(--im-ink);--cc-muted:var(--im-meta);--cc-accent:var(--im-action);--cc-line:var(--im-edge);--cc-soft:var(--im-soft)
+}
+html body #circulos:not([data-view=chat]) #im-toolbar,html body #circulos:not([data-view=chat])>.cc-row>.im-avatar,
+html body #circulos[data-view=chat]>.cc-row>button:last-child,html body #circulos .cc-nav[hidden]{display:none!important}
+html body :is(#circulos,#janela-chat) .im-icon svg{width:23px;height:23px;display:block;pointer-events:none}
+html body #circulos button.im-icon,html body #janela-chat #cc-strip button,html body #janela-chat #chat-rodape button.im-icon{
+ display:grid!important;place-items:center;flex:none;border:none!important;background:transparent!important;box-shadow:none!important;color:var(--im-ink)!important;width:40px!important;height:42px!important;min-height:40px!important;padding:0!important;margin:0!important
+}
+html body #circulos button.im-icon[hidden]{display:none!important}
+html body #janela-chat #cc-strip{padding:0!important;border:0!important;background:none!important}
+html[data-im] body[data-interface] #janela-chat.nh-chat-redesigned #chat-cabecalho{padding:7px 5px!important;gap:1px!important;min-height:60px!important}
+html[data-im] body[data-interface] #janela-chat.nh-chat-redesigned #chat-cabecalho>button{color:var(--im-ink)!important}
+html body #circulos:is([data-view=chat],[data-view=inbox])>.cc-row{padding:8px 7px;gap:5px;min-height:60px;flex:none}
+html body #circulos:is([data-view=chat],[data-view=inbox]) #cc-title{font:650 17px/1.3 system-ui!important;flex:1}
+html body #circulos[data-view=inbox] #cc-title{font-size:24px!important;letter-spacing:-.8px;color:var(--im-brand)!important;padding-left:8px}
+html body #circulos[data-view=chat] #cc-title:after{content:attr(data-count);display:block;font:400 12px/1.3 system-ui;color:var(--im-meta)}
+html body #circulos #im-toolbar{gap:0;flex:none}
+html body #circulos #im-style{width:auto!important;background:var(--im-soft)!important;border:0!important;font-size:13px!important;padding:6px 9px!important;border-radius:24px!important;min-height:38px!important}
+html body #circulos .im-avatar{display:grid;place-items:center;border-radius:50%;width:40px;height:40px;flex:none;background:var(--im-action);color:white!important;overflow:hidden;font-weight:650}
+html body #circulos .im-avatar :is(img,.nh-profile-avatar){width:100%!important;height:100%!important;object-fit:cover}
+html body #circulos[data-view=inbox] .cc-main{padding:8px 15px 24px;gap:11px}
+html body #circulos[data-view=inbox] .im-search{border-radius:28px!important;background:var(--im-soft)!important;border:0!important;padding:12px 18px!important}
+html body #circulos .im-filters{display:flex;gap:7px}
+html body #circulos .im-filters button{font-size:13px!important;padding:7px 14px!important;border-radius:22px!important;min-height:35px!important;border:0!important}
+html body #circulos .im-filters button:not([aria-pressed=true]){background:var(--im-soft)!important;color:var(--im-meta)!important}
+html body #circulos .im-list{display:grid;gap:0}
+html body #circulos button.im-thread{display:flex;align-items:center;gap:12px;padding:12px 0!important;border:0!important;text-align:left!important;border-bottom:1px solid var(--im-edge)!important;border-radius:0!important}
+html body #circulos .im-thread .im-avatar{width:51px;height:51px;font-size:20px}
+html body #circulos .im-thread:nth-child(even) .im-avatar{background:#6674bd}
+html body #circulos .im-thread .cc-box{padding:0;gap:4px;flex:1;border:0}
+html body #circulos .im-thread .cc-box>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:400 14px/1.35 system-ui;color:var(--im-meta)!important}
+html body #circulos .im-thread .cc-box strong{font-size:17px;font-weight:620;color:var(--im-ink)!important}
+html body #circulos .im-thread small{font-size:12px!important}
+html body #circulos button.im-thread[hidden]{display:none!important}
+html[data-im] body #janela-chat.nh-chat-redesigned #chat-mensagens,html body #circulos[data-view=chat] .cc-main{background:var(--im-tile) repeat,var(--im-bg)!important;gap:6px!important;padding:11px!important}
+html[data-im] body[data-interface] #janela-chat.nh-chat-redesigned #chat-mensagens :is(.chat-foto,.chat-nome){display:none!important}
+html[data-im] body[data-interface] #janela-chat.nh-chat-redesigned #chat-mensagens .chat-linha .chat-balao,html[data-im] body #circulos[data-view=chat] .cc-main .cc-bubble{
+ border:0!important;border-radius:4px 15px 15px 15px!important;background:var(--im-in)!important;color:var(--im-ink)!important;padding:7px 11px 2px!important;max-width:93%!important;box-shadow:0 1px 2px #102a3326!important;gap:3px!important
+}
+html[data-im] body[data-interface] #janela-chat.nh-chat-redesigned #chat-mensagens .chat-linha.minha .chat-balao,html[data-im] body #circulos[data-view=chat] .cc-main .cc-bubble.mine{background:var(--im-out)!important;border-radius:15px 4px 15px 15px!important}
+html body #circulos .cc-bubble>strong{font:650 13px system-ui!important;color:var(--im-brand)!important}
+html body #circulos .cc-bubble>p,html[data-im] body #janela-chat.nh-chat-redesigned #chat-mensagens .chat-texto{font:400 16px/1.35 system-ui!important;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--im-ink)!important}
+html body #circulos .im-meta{justify-content:flex-end;gap:4px}
+html body #circulos .im-meta small{font-size:11px!important}
+html body #circulos .im-meta button.im-icon{min-height:26px!important;height:26px!important;width:26px!important;color:var(--im-meta)!important;transform:rotate(90deg)}
+html body #circulos .im-meta svg{width:18px!important}
+html body #circulos .im-date{align-self:center;background:var(--im-paper);padding:5px 12px;border-radius:16px;font:550 12px system-ui;color:var(--im-meta)!important}
+html body #circulos #im-jump{position:absolute;bottom:85px;right:12px;background:var(--im-paper)!important;border-radius:50%!important;box-shadow:0 2px 6px #0002!important}
+html[data-im] body[data-interface] #janela-chat.nh-chat-redesigned #chat-rodape,html body #circulos[data-view=chat] .cc-foot{padding:7px 7px calc(7px + env(safe-area-inset-bottom))!important;background:var(--im-bg)!important;border:none!important;gap:3px!important;position:relative;isolation:isolate}
+html body #circulos .im-composer{gap:3px;position:relative;isolation:isolate}
+html body #circulos .im-composer:before,html body #janela-chat #chat-rodape:before{content:'';position:absolute;inset:0 50px 0 0;background:var(--im-paper);border-radius:25px;z-index:-1;box-shadow:0 1px 3px #1232}
+html body #janela-chat #chat-rodape:before{inset:7px 57px calc(7px + env(safe-area-inset-bottom)) 7px}
+html[data-im] body[data-interface] #janela-chat.nh-chat-redesigned #chat-rodape #chat-texto-enviar,html body #circulos .im-composer textarea{background:transparent!important;border:0!important;flex:1;padding:11px 1px!important;max-height:104px;min-height:44px!important}
+html[data-im] body #janela-chat.nh-chat-redesigned #chat-rodape .nh-media-icon:not(.nh-media-mic){background:transparent!important;order:2}
+html[data-im] body #janela-chat.nh-chat-redesigned #chat-rodape :is(.nh-media-mic,#chat-enviar),html body #circulos .im-composer .im-icon.primary{background:var(--im-action)!important;color:white!important;border-radius:50%!important;order:3;min-width:44px!important;height:44px!important}
+html body #circulos .im-composer [title="Parar gravação"]{background:#be3741!important}
+html body #cc-sheet .im-emoji{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+html body #cc-sheet .im-emoji button{font-size:22px!important;padding:2px!important;border:0!important}
+html[data-im=blue] body #circulos:is([data-view=chat],[data-view=inbox])>.cc-row,html[data-im=blue] body[data-interface] #janela-chat.nh-chat-redesigned #chat-cabecalho{background:#487da2!important;color:white!important}
+html[data-im=blue] body #circulos:is([data-view=chat],[data-view=inbox])>.cc-row :is(#cc-title,button),html[data-im=blue] body[data-interface] #janela-chat.nh-chat-redesigned #chat-cabecalho :is(button,#nh-chat-partner-name,#nh-chat-partner-hint){color:white!important}
+html[data-im=blue] body #circulos[data-view=chat] #cc-title:after{color:#dbf2ff}
+html[data-im=blue] body #circulos .im-thread{border-bottom-width:1px!important}
