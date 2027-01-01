@@ -243,13 +243,12 @@ html:is(.nh-phone-device,.nh-phone-wide,.nh-mobile-ux) body[data-interface="vidr
 #poupy-web.p4-live .p4-petwrap[data-pose=table]{bottom:34%;width:min(42%,195px)}
 #poupy-web.p4-live .p4-petwrap:is([data-pose=bed],[data-pose=tub]){bottom:auto;transform:translate(-50%,-50%);width:min(45%,215px);max-width:47%}
 #poupy-web.p4-live .p4-petwrap:is([data-pose=bed],[data-pose=tub]) .p4-shadow{display:none}
-#poupy-web.p4-live .p4-petwrap[data-pose=bed]{width:min(40%,200px)}
-#poupy-web.p4-live .p4-petwrap[data-pose=bed] .p4-pet{animation:p4-lie-breathe 3.2s ease-in-out infinite;transform:rotate(-90deg) scale(.87);filter:none}
+#poupy-web.p4-live .p4-petwrap[data-pose=bed] .p4-pet{animation:p4-lie-breathe 3.2s ease-in-out infinite;transform:rotate(-90deg);filter:none}
 #poupy-web.p4-live .p4-stage[data-activity=sleep] .p4-petwrap[data-pose=bed] .p4-pet{animation:p4-lie-down .55s cubic-bezier(.22,.75,.3,1) both}
 #poupy-web.p4-live .p4-stage[data-activity=wake] .p4-petwrap[data-pose=floor] .p4-pet{animation:p4-rise-bed .45s ease-out both}
-@keyframes p4-lie-down{0%{transform:translate(22%, -18%) rotate(-12deg) scale(.94)}55%{transform:rotate(-102deg) scale(.86)}100%{transform:rotate(-90deg) scale(.87)}}
-@keyframes p4-rise-bed{0%{transform:translate(-15%,-10%) rotate(-65deg) scale(.87)}100%{transform:rotate(0deg) scale(1)}}
-@keyframes p4-lie-breathe{0%,100%{transform:rotate(-90deg) scale(.87)}50%{transform:rotate(-90deg) scale(.89,.87)}}
+@keyframes p4-lie-down{0%{transform:translate(22%, -18%) rotate(0deg)}55%{transform:rotate(-95deg)}100%{transform:rotate(-90deg)}}
+@keyframes p4-rise-bed{0%{transform:translate(-15%,-10%) rotate(-90deg)}100%{transform:rotate(0deg)}}
+@keyframes p4-lie-breathe{0%,100%{transform:rotate(-90deg)}50%{transform:translateY(-1px) rotate(-90deg)}}
 #poupy-web.p4-live .p4-petwrap[data-pose=bed] .p4-petbubble{right:auto;left:9%;top:1%;background:none;box-shadow:none;font-size:clamp(17px,5cqi,26px);color:#8657a3;font-weight:700;animation:p4-zzz 2.8s ease-in-out infinite}
 @keyframes p4-zzz{0%,100%{opacity:.35;transform:translateY(2px) scale(.8)}50%{opacity:1;transform:translateY(-20px) scale(1.1)}}
 #poupy-web.p4-live .p4-stage[data-activity=pet] .p4-pet{animation:p4-cuddle .55s ease-in-out 3}
@@ -274,7 +273,7 @@ html:is(.nh-phone-device,.nh-phone-wide,.nh-mobile-ux) body[data-interface="vidr
 }
 @media(prefers-reduced-motion:reduce){
  #poupy-web.p4-live .p4-food-flight,#poupy-web.p4-live .p4-particle,#poupy-web.p4-live .p4-crumb{display:none!important}
- #poupy-web.p4-live .p4-petwrap[data-pose=bed] .p4-pet{transform:rotate(-90deg) scale(.87)!important}
+ #poupy-web.p4-live .p4-petwrap[data-pose=bed] .p4-pet{transform:rotate(-90deg)!important}
  #poupy-web.p4-live .p4-bath-foam i{opacity:1!important}
 }
 
@@ -288,7 +287,15 @@ html:is(.nh-phone-device,.nh-phone-wide,.nh-mobile-ux) body[data-interface="vidr
 #poupy-web.p4-live .p4-stage:is([data-room=bedroom],[data-room=bathroom]) .p4-petwrap[data-pose=floor]{z-index:4;bottom:1%;width:35%;height:36%;max-width:175px;max-height:175px;aspect-ratio:auto}
 #poupy-web.p4-live .p4-stage:is([data-room=bedroom],[data-room=bathroom]) .p4-petwrap[data-pose=floor] .p4-shadow{bottom:3%;left:22%;right:22%}
 #poupy-web.p4-live .p4-stage:is([data-room=bedroom],[data-room=bathroom]) .p4-object:is(.p4-bed,.p4-bath),#poupy-web.p4-live .p4-stage:is([data-room=bedroom],[data-room=bathroom]) :is(.p4-bed-cover,.p4-bath-front){height:34%}
-#poupy-web.p4-live .p4-petwrap[data-pose=bed]{width:min(44%,220px);height:auto;max-width:44%;aspect-ratio:1}
+/* The bedroom uses one sprite box before, during and after sleep.
+   Only its position and angle change, even on short or compact screens. */
+#poupy-web.p4-live .p4-stage[data-room=bedroom] .p4-petwrap:is([data-pose=floor],[data-pose=bed]){
+ width:35%!important;height:36%!important;max-width:175px!important;max-height:175px!important;aspect-ratio:auto!important;
+}
+#poupy-web.p4-live .p4-stage[data-room=bedroom]:not([data-activity=wake]) .p4-petwrap[data-pose=floor] .p4-pet{
+ animation:p4-bedroom-breathe 3.6s ease-in-out infinite;
+}
+@keyframes p4-bedroom-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)}}
 #poupy-web.p4-live .p4-stage[data-relax=sleeping] .p4-bed-quilt{left:42%;top:21%;bottom:12%;border-radius:11px 13px 16px 8px}
 #poupy-web.p4-live .p4-stage[data-room=bedroom][data-relax=sleeping] .p4-petbubble{top:1%;left:8%;z-index:7}
 #poupy-web.p4-live .p4 button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
