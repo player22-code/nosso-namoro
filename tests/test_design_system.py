@@ -65,8 +65,8 @@ with sync_playwright() as p:
             assert page.locator("#nh-photo-count").inner_text()=="4 / 4"
             page.locator("#nh-photo-next").click()
         if mobile:
-            assert_inside(page, "#nh-dock button", width)
-            assert page.locator("#nh-dock button").evaluate_all("""buttons=>buttons.every(b=>{
+            assert_inside(page, "#nh-dock button:visible", width)
+            assert page.locator("#nh-dock button:visible").evaluate_all("""buttons=>buttons.length===3&&buttons.every(b=>{
               const r=b.getBoundingClientRect();
               return r.width>=44 && r.height>=44 && b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
             })""")

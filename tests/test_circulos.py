@@ -80,3 +80,24 @@ with sync_playwright() as p:
     assert not errors,errors
     print('PASS circles, navigation, private chat isolation, 4 simultaneous video peers')
     browser.close()
+
+# Check the public entry screen without authenticating or sending mail.
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
+    for w in (320,390,1366):
+        page=browser.new_page(viewport={'width':w,'height':824},service_workers='block')
+        page.set_default_timeout(8000)
+        page.route('https://**/*',lambda r:r.fulfill(status=204,body=''))
+        page.add_init_script("window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:null}}),onAuthStateChange(){}}})}")
+        page.goto('http://127.0.0.1:8765/',wait_until='domcontentloaded')
+        page.locator('#nh-mail').wait_for()
+        page.screenshot(path=str(OUT/f'entrar-{w}.png'))
+        page.locator('#nh-mail').click()
+        page.locator('#nh-access input[type=email]').wait_for()
+        page.keyboard.press('Escape')
+        page.locator('#login-painel .nh-link').click()
+        page.locator('#nh-access-title').wait_for()
+        assert not page.locator('#cc-solo').is_visible()
+        page.close()
+    browser.close()
+    print('PASS login and privacy, no live auth')

@@ -394,6 +394,11 @@ botao('login-google',async()=>{if(!db)return;const {error}=await db.auth.signInW
 botao('sair-conta',async()=>{await window.nhPush?.beforeSignOut();const {error}=await db.auth.signOut();if(error)throw error;await mostrarSessao(null);});
 let sessaoId=0,sessaoInicializada=false;
 async function mostrarSessao(u){
+ if(u&&window.nhAccessCheck&&!(await window.nhAccessCheck(u))){
+  if(usuario)await mostrarSessao(null);
+  $('login-painel').hidden=false;
+  return;
+ }
  const anterior=usuario?.id||null,proximo=u?.id||null;
  // Supabase may repeat SIGNED_IN on focus or token restoration. Do not rebuild
  // settings, navigation, galleries, recording drafts or live chat for the same account.

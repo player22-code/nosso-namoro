@@ -41,7 +41,7 @@ insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
 values ('nh-circulos','nh-circulos',false,8388608,array['video/mp4','video/webm','image/jpeg','audio/webm','audio/mp4','audio/ogg']);
 create function public.nh_circulo_arquivo(path text,writing boolean)
 returns boolean language sql stable security definer set search_path='' as $$
- select exists(select 1 from nh_circulos.people m where m.uid=auth.uid() and m.room::text=split_part(path,'/',1)
+ select not exists(select 1 from auth.mfa_factors where user_id=auth.uid() and status='verified' and factor_type='totp' and coalesce(auth.jwt()->>'aal','')<>'aal2') and exists(select 1 from nh_circulos.people m where m.uid=auth.uid() and m.room::text=split_part(path,'/',1)
  and ( (not writing and (split_part(path,'/',2)=m.uid::text or
  exists(select from nh_circulos.posts h where h.room=m.room and h.extra->>'file'=path) or
  exists(select from nh_circulos.rooms g where g.id=m.room and (g.cover=path or g.game->>'drawing'=path)) or
@@ -53,6 +53,23 @@ create policy nh_circulos_read on storage.objects for select to authenticated us
 create policy nh_circulos_upload on storage.objects for insert to authenticated with check(bucket_id='nh-circulos' and public.nh_circulo_arquivo(name,true));
 create policy nh_circulos_delete on storage.objects for delete to authenticated using(bucket_id='nh-circulos' and public.nh_circulo_arquivo(name,true));
 
+-- Only revision numbers are published. Message bodies and positions never enter this feed.
+create table public.nh_circulos_rev(room uuid primary key references nh_circulos.rooms on delete cascade,rev bigint not null);
+alter table public.nh_circulos_rev enable row level security;
+revoke all on public.nh_circulos_rev from public,anon,authenticated;
+grant select on public.nh_circulos_rev to authenticated;
+create policy nh_revision_member on public.nh_circulos_rev for select to authenticated using(public.nh_circulo_arquivo(room::text||'/'||auth.uid()::text||'/rev',true));
+alter publication supabase_realtime add table public.nh_circulos_rev;
+create function nh_circulos.changed() returns trigger language plpgsql security definer set search_path='' as $$
+begin
+ insert into public.nh_circulos_rev(room,rev)values(new.id,new.revision) on conflict(room)do update set rev=excluded.rev;
+ return new;
+end;$$;
+create trigger changed after insert or update of revision on nh_circulos.rooms for each row execute function nh_circulos.changed();
+create table nh_circulos.requests(uid uuid references auth.users on delete cascade,kind text,created timestamptz default now(),primary key(uid,kind));
+alter table nh_circulos.requests enable row level security;
+revoke all on nh_circulos.requests from public,anon,authenticated;
+
 create function public.nh_circulos(op text,p jsonb default '{}') returns jsonb
 language plpgsql security definer set search_path='' as $$
 declare
@@ -62,6 +79,12 @@ declare
  x jsonb:='{}'; y jsonb; z uuid; n int; admin boolean; stamp timestamptz:=clock_timestamp(); f text:=p->>'file';
 begin
  if u is null or p is null or jsonb_typeof(p)<>'object' or octet_length(p::text)>80000 then raise exception 'Sessão ou dados inválidos.';end if;
+ if auth.jwt()->>'session_id' is not null and not exists(select from auth.sessions where id=(auth.jwt()->>'session_id')::uuid and user_id=u) then raise exception 'Sessão encerrada.';end if;
+ if exists(select from auth.mfa_factors where user_id=u and status='verified' and factor_type='totp') and coalesce(auth.jwt()->>'aal','')<>'aal2' then raise exception 'Confirme o segundo fator.';end if;
+ if op='request' and k in ('delete','export','support') then
+  insert into nh_circulos.requests(uid,kind)values(u,k) on conflict do nothing;return '{"ok":true}';
+ elsif op='requests' then return coalesce((select jsonb_agg(jsonb_build_object('kind',kind,'created',created)) from nh_circulos.requests where uid=u),'[]');
+ elsif op='cancel_request' then delete from nh_circulos.requests where uid=u and kind=k;return '{}';end if;
  if op not in ('list','read','history','inbox','signal') then
   insert into nh_circulos.limits as l values(u,stamp,1) on conflict(uid) do update set
   hits=case when l.start_time<stamp-interval '1 minute' then 1 else l.hits+1 end,
@@ -83,9 +106,10 @@ begin
   return jsonb_build_object('id',r);
  end if;
  if op in ('preview','join') then
-  select room into r from nh_circulos.invites where token=(p->>'token')::uuid and expires>now() for update;
+  select room into r from nh_circulos.invites where token=(p->>'token')::uuid and expires>now();
   if r is null then raise exception 'Convite inválido, usado ou vencido.';end if;
   select * into g from nh_circulos.rooms where id=r for update;
+  if not exists(select from nh_circulos.invites where token=(p->>'token')::uuid and room=r and expires>now()) then raise exception 'Convite inválido, usado ou vencido.';end if;
   if op='preview' then return jsonb_build_object('title',g.title);end if;
   if nick_in='' or (select count(*) from nh_circulos.people where room=r)>=40 then raise exception 'Apelido obrigatório. Limite de 40 pessoas.';end if;
   if exists(select from nh_circulos.people where room=r and uid=u) then raise exception 'Você já participa deste círculo.';end if;
@@ -104,6 +128,8 @@ begin
  admin:=me.role in ('owner','admin');
  if f is not null and (not public.nh_circulo_arquivo(f,true) or split_part(f,'/',1)<>r::text or not exists(select from storage.objects where bucket_id='nh-circulos' and name=f)) then raise exception 'Arquivo inválido.';end if;
  if op='read' then
+  update nh_circulos.people set spot=null,until_at=null where room=r and until_at<=stamp;
+  delete from nh_circulos.signals where room=r and created<stamp-interval '2 minutes';
   update nh_circulos.people set seen=stamp where room=r and uid=u and (seen is null or seen<stamp-interval '18 seconds');
   select jsonb_agg(jsonb_build_object('id',m.uid,'nick',m.nick,'role',m.role,'points',m.points,'visits',m.visits,'pet',m.pet,'decor',m.decor,
    'avatar',m.avatar,'x',m.pos_x,'y',m.pos_y,'online',m.seen>stamp-interval '55 seconds','spot',case when m.until_at>stamp then m.spot end,
@@ -151,8 +177,8 @@ begin
   if g.game->>'host'=t::text then update nh_circulos.rooms set game=null where id=r;delete from nh_circulos.play where room=r;end if;
  elsif op in ('pair','team') then
   if t is not null and (t=u or not exists(select from nh_circulos.people where room=r and uid=t)) then raise exception 'Escolha outro participante.';end if;
-  if op='pair' then update nh_circulos.people set partner=t where room=r and uid=u;
-  else update nh_circulos.people set team=t where room=r and uid=u;end if;
+  if op='pair' then update nh_circulos.people set partner=null where room=r and uid=me.partner and partner=u and t is distinct from me.partner;update nh_circulos.people set partner=t where room=r and uid=u;
+  else update nh_circulos.people set team=null where room=r and uid=me.team and team=u and t is distinct from me.team;update nh_circulos.people set team=t where room=r and uid=u;end if;
  elsif op='spot' then
   if p ? 'lat' then
    if not coalesce((p->>'lat')::numeric between -90 and 90 and (p->>'lng')::numeric between -180 and 180,false) then raise exception 'Local inválido.';end if;
@@ -212,7 +238,7 @@ begin
   if g.movie is not null and g.movie->>'host'<>u::text and not admin and exists(select from nh_circulos.people where room=r and uid::text=g.movie->>'host' and seen>stamp-interval '55 seconds') then raise exception 'Só o anfitrião ou um administrador controla a sessão.';end if;
   update nh_circulos.rooms set movie=jsonb_build_object('video',p->>'video','host',u,'at',stamp,'playing',coalesce((p->>'playing')::boolean,false),'pos',least(86400,greatest(0,(p->>'pos')::numeric))) where id=r;
  elsif op='game' then
-  if g.game->>'closed'='false' and g.game->>'host'<>u::text and not admin and (g.game->>'started')::timestamptz>stamp-interval '15 minutes' then raise exception 'Já existe uma rodada em andamento.';end if;
+  if g.game->>'closed'='false' and (g.game->>'started')::timestamptz>stamp-interval '15 minutes' then raise exception 'Já existe uma rodada em andamento.';end if;
   if length(a) not between 1 and 350 or k not in ('Sintonia','Verdade ou desafio','Mais provável','Eu nunca','Desenho','Detetive','Quiz','Batalha','Karaokê','Stop','Mímica','Pets') then raise exception 'Rodada inválida.';end if;
   if k='Detetive' then
    if (select count(*) from nh_circulos.people where room=r and seen>stamp-interval '55 seconds')<3 then raise exception 'Reúna três pessoas online para jogar.';end if;

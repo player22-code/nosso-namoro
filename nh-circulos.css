@@ -93,3 +93,49 @@ html body #conteudo-privado #cc-solo[hidden]{display:none!important}
  html body :is(#circulos,#cc-sheet,#nh-access) button:active{scale:.96}
  .cc-pin{transition:left .4s ease,top .4s ease}
 }
+html body #login-painel .nh-login-symbol{background:transparent!important;color:var(--nh-quality-accent)!important;width:96px;height:78px}
+html body #login-painel .nh-login-symbol svg{width:96px}
+html body[data-interface="vidro"]:has(#login-painel:not([hidden])) #login-painel{padding:clamp(20px,5vw,36px)!important;margin:clamp(20px,8vh,90px) auto 90px!important;border-radius:26px!important}
+html body #login-painel :is(#nh-mail,#login-google),html body #conteudo-configuracoes #nh-security{
+ display:block!important;width:100%!important;max-width:340px!important;min-height:52px!important;box-sizing:border-box;
+ padding:12px 16px!important;border-radius:18px!important;margin:10px auto!important;font:650 16px system-ui!important;
+}
+html body #login-painel #nh-mail,html body #conteudo-configuracoes #nh-security{background:var(--nh-quality-paper)!important;color:var(--nh-quality-ink)!important;border:1px solid var(--nh-quality-border)!important}
+html body #login-painel .nh-link{min-height:44px;color:var(--nh-quality-ink)!important;border:none!important;background:none!important;box-shadow:none!important;text-decoration:underline;font-size:14px!important}
+html body :is(#cc-sheet,#nh-access) [role=status]:empty{display:none}
+html body #nh-access[open]{display:block!important}
+html body #nh-access[open]>*{margin-bottom:14px!important;width:100%!important}
+html body #nh-access p{font:400 15px/1.55 system-ui!important}
+html body #nh-access img{max-width:225px;display:block;margin:auto}
+html body #nh-access .cc-row h2{flex:1}
+html body #circulos .cc-pin{color:white!important}
+html body #circulos .cc-nav{scrollbar-width:none}
+html body #circulos .cc-nav::-webkit-scrollbar{display:none}
+html body #circulos .cc-hero{min-height:130px!important}
+html body #circulos .cc-grid>button small{font-size:13px!important}
+html body #circulos .cc-avatar{aspect-ratio:1}
+html body #circulos .cc-foot textarea{max-height:98px}
+html body #circulos .cc-main{min-height:0}
+html body #circulos .cc-live{flex-shrink:0}
+html body #circulos .cc-foot{flex-shrink:0}
+html body #circulos .cc-main:has(.cc-bubble){background:var(--cc-paper)}
+html body #circulos .cc-row button{line-height:1.2!important}
+#nh-dock-more,#nh-dock-search{display:none!important}
+html.nh-mobile-ux body.nh-clean-active #nh-dock :is(#nh-dock-more,#nh-dock-search){display:none!important}
+html.nh-mobile-ux body.nh-clean-active.nh-scroll-away #nh-dock [data-nh-go]:not([data-nh-go=inicio]){display:none!important}
+html.nh-mobile-ux body.nh-clean-active.nh-scroll-away #nh-dock :is(#nh-dock-more,#nh-dock-search){display:flex!important;font-size:13px!important;min-height:44px!important}
+html.nh-mobile-ux body.nh-clean-active.nh-scroll-away #nh-dock [data-nh-go=inicio]{min-height:44px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-dock{border-radius:25px 25px 0 0!important}
+html.nh-mobile-ux body.nh-clean-active.nh-scroll-away #nh-clean-nav .nh-clean-brand{font-size:17px!important}
+@media(max-width:600px){
+ html body #circulos[open]{top:var(--cc-top,0px)!important;bottom:auto!important}
+ html body #circulos .cc-nav{padding:6px 10px}
+ html body #circulos .cc-main:has(.cc-bubble) .cc-bubble{padding:10px 12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html.nh-mobile-ux body #nh-dock svg{transition:transform .18s ease-out}
+ html.nh-mobile-ux body #nh-dock button:active svg{transform:translateY(-2px) scale(1.07)}
+ html.nh-mobile-ux body #conteudo-privado{transition:translate .18s ease-out}
+ html.nh-mobile-ux body:has(#nh-clean-more[open]) #conteudo-privado{translate:-12px 0}
+ html.nh-mobile-ux body #nh-clean-nav .nh-clean-brand{transition:font-size .18s ease}
+}
