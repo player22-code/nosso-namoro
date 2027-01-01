@@ -1,0 +1,82 @@
+"""Synthetic group server for UI checks. Database permissions are tested in circulos.sql."""
+from pathlib import Path
+import os
+from playwright.sync_api import sync_playwright
+OUT=Path(os.getenv("NH_SCREENSHOTS","/tmp/groups"))
+OUT.mkdir(exist_ok=True,parents=True)
+fixture=Path('tests/ux-mock.js').read_text().replace('window.supabase={',"""
+const baseRpc=client.rpc;
+client.rpc=async (method,args)=>{
+ if(method!=='nh_circulos')return baseRpc(method,args);
+ return navigator.locks.request('fixture-circles',()=>{
+ const {op,p}=args,s=JSON.parse(localStorage.getItem('fixture')||'{"members":[],"posts":[],"signals":[],"rev":1}');
+ const me=s.members.find(m=>m.id===uid);
+ let data={};
+ if(op==='create'||op==='join'){
+  s.members.push({id:uid,nick:p.nick,role:op==='create'?'owner':'member',online:true,points:0,visits:0,decor:'rose',x:50,y:50});
+  s.rev++;data={id:'sample'};
+ }
+ if(op==='preview')data={title:'Turma do café'};
+ if(op==='list')data=me?[{id:'sample',title:'Turma do café',count:s.members.length}]:[];
+ if(op==='read')data={members:s.members,rev:s.rev,...(p.rev===s.rev?{}:{group:{id:'sample',title:'Turma do café',pet:'Pipoca',care:5,theme:'rosa'},posts:s.posts})};
+ if(op==='post'){s.posts.push({id:crypto.randomUUID(),author:uid,nick:me.nick,created:new Date().toISOString(),kind:p.kind,body:p.text,reactions:{},votes:{},extra:{options:p.options}});s.rev++}
+ if(op==='call'){me.call=crypto.randomUUID();me.video=p.video;data={id:me.call}}
+ if(op==='exit')me.call=null;
+ if(op==='signal')s.signals.push({id:s.signals.length+1,src:p.session,dst:p.target,data:p.packet});
+ if(op==='inbox')data={peers:s.members.filter(m=>m.call&&m.id!==uid).map(m=>({id:m.call,nick:m.nick,video:m.video})),packets:s.signals.filter(x=>x.id>p.after&&x.dst===p.session)};
+ localStorage.setItem('fixture',JSON.stringify(s));return {data,error:null}
+ });
+};
+window.NH_ICE_SERVERS=[];
+window.supabase={""")
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'),args=['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--autoplay-policy=no-user-gesture-required'])
+    ctx=browser.new_context(service_workers='block',is_mobile=True,has_touch=True)
+    ctx.route('https://**/*',lambda r:r.fulfill(status=204,body=''))
+    pages=[];errors=[]
+    for i,w in enumerate([390,320,430,1366]):
+        page=ctx.new_page();pages.append(page)
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        page.set_default_timeout(12000)
+        page.set_viewport_size({'width':w,'height':844})
+        page.add_init_script(fixture.replace("uid='test-user'",f"uid='participant{i}'"))
+        page.goto('http://127.0.0.1:8765/',wait_until='domcontentloaded')
+        page.locator('#nh-home-preview').wait_for()
+        if i==0:
+            page.locator('#abrir-chat').click()
+            page.locator('#cc-strip button').click()
+            page.get_by_role('button',name='+ Criar círculo',exact=True).click()
+            page.get_by_placeholder('Nome do círculo').fill('Turma do café')
+        else:
+            page.locator('#cc-home').click()
+            page.get_by_role('button',name='Usar convite').click()
+            page.get_by_placeholder('Código de convite').fill('a'*36)
+            page.get_by_role('button',name='Ver convite').click()
+        page.get_by_placeholder('Seu apelido').fill(['Ana','Bia','Carla','Davi'][i])
+        page.locator('#cc-sheet .primary').click()
+        page.locator('.cc-hero').wait_for()
+        page.screenshot(path=str(OUT/f'circulo-{w}.png'))
+        assert page.locator('.cc-main').evaluate('n=>n.scrollWidth<=n.clientWidth+2')
+        if i==0:
+            for tab in ['Chat','Álbum','Agenda','Enquetes','Gastos','Jogos','Vila','Cinema','Playlist','Pessoas','Ajustes','Início']:
+                page.locator('.cc-nav').get_by_role('button',name=tab,exact=True).click()
+                if tab=='Chat':
+                    page.get_by_placeholder('Mensagem para o grupo').fill('Olá, turma!')
+                    page.locator('.cc-foot .primary').click()
+                    page.locator('.cc-bubble').wait_for()
+                if tab in ('Chat','Vila','Pessoas'):page.screenshot(path=str(OUT/f'group-{tab}.png'))
+            assert not page.locator('#chat-mensagens').get_by_text('Olá, turma!').count()
+        if i==1:
+            page.locator('.cc-nav').get_by_role('button',name='Chat',exact=True).click()
+            page.locator('.cc-bubble').get_by_text('Olá, turma!').wait_for()
+            page.locator('.cc-nav').get_by_role('button',name='Início',exact=True).click()
+        page.get_by_role('button',name='Com vídeo',exact=True).click()
+        page.locator('.cc-live .danger').wait_for()
+    for page in pages:
+        page.wait_for_function("""()=>{const list=[...document.querySelectorAll('.cc-videos .cc-box video')];return list.length===3 && list.every(v=>v.videoWidth>0&&v.currentTime>0&&v.srcObject.getAudioTracks().length===1)}""",timeout=28000)
+    for page in pages:
+        page.locator('.cc-live .danger').click()
+        assert not page.locator('.cc-videos').count()
+    assert not errors,errors
+    print('PASS circles, navigation, private chat isolation, 4 simultaneous video peers')
+    browser.close()

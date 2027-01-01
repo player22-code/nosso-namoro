@@ -156,3 +156,4 @@ with sync_playwright() as p:
 if __name__ == "__main__":
     import runpy
     runpy.run_path("tests/test_call_browser.py", run_name="__main__")
+    runpy.run_path("tests/test_circulos.py", run_name="__main__")

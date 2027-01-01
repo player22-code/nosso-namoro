@@ -1,0 +1,95 @@
+/* A separate, scoped surface for shared spaces. */
+html body :is(#circulos,#cc-sheet,#nh-access){
+ --cc-paper:#fffaf8;--cc-panel:#fff;--cc-ink:#3f2233;--cc-muted:#755764;--cc-line:#e8d7df;--cc-accent:#932f60;--cc-soft:#f7e8ef;
+ color:var(--cc-ink)!important;background:var(--cc-paper)!important;
+ padding:0!important;border:1px solid var(--cc-line)!important;border-radius:24px!important;
+ width:min(880px,96vw);height:min(900px,94dvh);max-width:100vw!important;max-height:100dvh!important;
+ margin:auto!important;position:fixed!important;inset:0!important;box-shadow:0 20px 70px #250f2330!important;text-align:left;
+ font:400 16px/1.45 system-ui;overflow:hidden;box-sizing:border-box;color-scheme:light
+}
+html body.tema-escuro :is(#circulos,#cc-sheet,#nh-access){
+ --cc-paper:#201a25;--cc-panel:#2d2330;--cc-ink:#fff3fb;--cc-muted:#d9bfd3;--cc-line:#513c50;--cc-soft:#482d40;color-scheme:dark
+}
+html body :is(#circulos,#cc-sheet,#nh-access)::backdrop{background:#190f23a1}
+html body:has(#circulos[open],#nh-access[open]){overflow:hidden!important}
+html body #circulos[open]{display:flex!important;flex-direction:column;gap:0!important}
+html body :is(#cc-sheet,#nh-access)[open]{display:flex!important;flex-direction:column;gap:14px;width:min(460px,94vw);height:auto;max-height:88dvh!important;overflow:auto;padding:20px!important}
+html body :is(#circulos,#cc-sheet,#nh-access) [hidden],html body #cc-solo[hidden],html body :is(#circulos,#cc-sheet,#nh-access):not([open]){display:none!important}
+html body :is(#circulos,#cc-sheet,#nh-access) *{box-sizing:border-box;min-width:0;max-width:100%;overflow-wrap:anywhere;text-shadow:none!important}
+html body :is(#circulos,#cc-sheet,#nh-access) :is(h2,h3,p,label,small,blockquote,strong,span,time,a){margin:0;text-align:left;color:inherit!important;letter-spacing:normal;white-space:pre-line}
+html body :is(#circulos,#cc-sheet,#nh-access) :is(h2,h3){font:600 22px/1.22 Georgia,serif!important}
+html body :is(#circulos,#cc-sheet,#nh-access) :is(small,label){font:500 14px/1.4 system-ui!important;color:var(--cc-muted)!important}
+html body :is(#circulos,#cc-sheet,#nh-access) label{display:grid;gap:6px}
+html body :is(#circulos,#cc-sheet,#nh-access) :is(input:not([type=checkbox]),textarea,select,button){
+ width:auto!important;height:auto;min-height:44px;margin:0!important;padding:10px 13px!important;
+ font:500 16px/1.35 system-ui!important;border:1px solid var(--cc-line)!important;
+ color:var(--cc-ink)!important;background:var(--cc-panel)!important;border-radius:13px!important;box-shadow:none!important;
+}
+html body :is(#circulos,#cc-sheet,#nh-access) :is(input:not([type=checkbox]),textarea,select){width:100%!important}
+html body :is(#circulos,#cc-sheet,#nh-access) :is(input,textarea)::placeholder{color:var(--cc-muted)!important;opacity:1}
+html body :is(#circulos,#cc-sheet,#nh-access) button{cursor:pointer;touch-action:manipulation;font-size:14px!important;font-weight:650!important;white-space:normal}
+html body :is(#circulos,#cc-sheet,#nh-access) button:is(.primary,[aria-current=page],[aria-pressed=true]){background:var(--cc-accent)!important;color:white!important;border-color:transparent!important}
+html body #circulos button.danger{background:#ac2b43!important;color:white!important}
+html body :is(#circulos,#cc-sheet,#nh-access) :focus-visible{outline:3px solid #c56ca3!important;outline-offset:1px}
+html body :is(#circulos,#cc-sheet,#nh-access) button:disabled{opacity:.58}
+html body #circulos :is(.cc-main,.cc-box,.cc-bubble,.cc-hero,.cc-house),html body #cc-sheet .cc-box{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+html body #circulos .cc-main{overflow:auto;overscroll-behavior:contain;flex:1;padding:20px;scroll-padding:15px}
+html body :is(#circulos,#cc-sheet,#nh-access) .cc-row,html body #janela-chat #cc-strip{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+html body #circulos>.cc-row{padding:12px 16px;flex-wrap:nowrap;background:var(--cc-panel);border-bottom:1px solid var(--cc-line)}
+html body #circulos>.cc-row button{flex:none}
+html body #circulos #cc-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #circulos .cc-nav{display:flex;flex:none;overflow-x:auto;overscroll-behavior-x:contain;gap:5px;padding:8px 14px;scrollbar-width:thin}
+html body #circulos .cc-nav:empty,html body #circulos .cc-foot:empty{display:none}
+html body #circulos .cc-nav button{flex:none;white-space:nowrap;border-radius:22px!important;background:transparent!important;border:0!important}
+html body #circulos .cc-nav button[aria-current=page]{background:var(--cc-accent)!important}
+html body #circulos :is(.cc-box,.cc-house,.cc-bubble),html body #cc-sheet .cc-box{padding:16px;border-radius:18px;background:var(--cc-panel);border:1px solid var(--cc-line)}
+html body #circulos .cc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+html body #circulos .cc-grid>button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:16px!important}
+html body #circulos .cc-grid .nh-ui-icon{width:38px;height:38px;border-radius:12px}
+html body #circulos .cc-grid strong{font-size:16px}
+html body #circulos .cc-grid small{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+html body #circulos :is(.cc-hero,button.cc-group){position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:6px;min-height:146px;text-align:left;background:var(--cc-accent)!important;border-radius:19px!important;padding:22px!important;color:white!important}
+html body #circulos :is(.cc-hero,.cc-group)::before{content:'';position:absolute;border:1px solid #ffffff63;box-shadow:0 0 0 24px #ffffff12,0 0 0 54px #ffffff0d;width:145px;height:145px;right:-12px;top:-34px;border-radius:50%;z-index:-1}
+html body #circulos :is(.cc-hero,.cc-group) small{color:#fff!important}
+html body #circulos :is(.cc-hero,.cc-group) :is(strong,h3){font:600 27px/1.14 Georgia,serif!important}
+html body #circulos :is(.cc-hero,.cc-group) img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;opacity:.32;z-index:-2}
+html body #circulos[data-theme=mar],html body #circulos .cc-group[data-theme=mar]{--cc-accent:#146274}
+html body #circulos[data-theme=uva],html body #circulos .cc-group[data-theme=uva]{--cc-accent:#64408b}
+html body #circulos[data-theme=sol],html body #circulos .cc-group[data-theme=sol]{--cc-accent:#923f24}
+html body #circulos .cc-bubble{align-self:flex-start;width:fit-content;max-width:min(92%,560px);gap:6px;border-radius:16px 16px 16px 4px}
+html body #circulos .cc-bubble.mine{align-self:flex-end;background:var(--cc-soft);border-radius:16px 16px 4px 16px}
+html body #circulos .cc-bubble button{background:transparent!important;padding:4px!important;font-size:13px!important;min-height:38px;border:0!important}
+html body #circulos .cc-bubble blockquote{font-size:14px;border-left:3px solid var(--cc-accent);padding:6px}
+html body #circulos .cc-foot{padding:8px 12px;border-top:1px solid var(--cc-line);background:var(--cc-panel);display:grid;gap:6px}
+html body #circulos .cc-foot .cc-row{flex-wrap:nowrap}
+html body #circulos .cc-foot button{flex:none;padding:8px!important}
+html body #circulos .cc-foot textarea{resize:none}
+html body #circulos .cc-status:not(:empty){padding:8px 16px;background:var(--cc-soft);font-size:14px}
+html body #circulos .cc-live:not(:empty){padding:8px 15px;max-height:35dvh;overflow-y:auto}
+.cc-videos{display:flex;gap:6px;overflow:auto}
+html body #circulos .cc-videos>*{flex:0 0 125px;max-height:115px;padding:3px;gap:1px}
+.cc-videos video{object-fit:cover;max-height:85px}
+html body #circulos :is(.cc-media,iframe,canvas){display:block;max-height:50dvh;width:100%;object-fit:contain;border-radius:12px}
+html body #circulos .cc-avatar{width:48px;height:48px;object-fit:cover;border-radius:50%}
+#circulos .cc-map{position:relative;min-height:200px;border-radius:20px;background:radial-gradient(circle at center,#91d6db 0 28px,#fff2d4 29px 36px,#dfca9c 37px 49px,transparent 50px),linear-gradient(90deg,transparent 46%,#dfca9c 46% 54%,transparent 54%),linear-gradient(transparent 44%,#dfca9c 44% 56%,transparent 56%),#a2c69c;cursor:crosshair}
+.cc-pin{position:absolute;border:2px solid white;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;background:var(--cc-accent);color:white!important;transform:translate(-50%,-50%);pointer-events:none}
+.cc-house{--roof:#b45a78}
+.cc-house[data-color=sea]{--roof:#43879d}.cc-house[data-color=sun]{--roof:#ba7328}.cc-house[data-color=lilac]{--roof:#8661b4}
+.cc-cottage{position:relative;width:74px;height:48px;margin:30px auto 0;background:linear-gradient(#895e51,#895e51) center bottom/18px 30px no-repeat,linear-gradient(#d1f0ff,#d1f0ff) 7px 12px/14px 14px no-repeat,linear-gradient(#d1f0ff,#d1f0ff) right 7px top 12px/14px 14px no-repeat,#ffddb1;border-radius:4px}
+.cc-cottage:before{content:'';position:absolute;inset:-32px -6px auto;height:35px;background:var(--roof);clip-path:polygon(50% 0,100% 100%,0 100%)}
+html body #janela-chat #cc-strip{flex:none;padding:4px 12px;background:var(--nh-chat-paper);color:var(--nh-chat-ink);font-size:13px;border-bottom:1px solid var(--nh-chat-edge)}
+html body :is(#nh-home-preview,#janela-chat,#conteudo-privado) button.cc-launch{display:inline-flex!important;align-items:center;justify-content:center;border-radius:24px!important;padding:8px 15px!important;min-height:44px!important;width:auto!important;color:white!important;background:#923460!important;border:none!important;font:650 14px system-ui!important;box-shadow:none!important}
+html body #conteudo-privado #cc-solo[hidden]{display:none!important}
+@media(max-width:600px){
+ html body #circulos[open]{width:100vw;height:var(--cc-height,100dvh);max-height:var(--cc-height,100dvh)!important;border-radius:0!important;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important}
+ html body #circulos .cc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ html body #circulos .cc-main{padding:12px}
+ html body #circulos .cc-grid>button{padding:12px!important}
+ html body #circulos .cc-foot .cc-row button{font-size:13px!important}
+ html body #nh-home-preview .nh-hp-heading{flex-wrap:wrap!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ html body :is(#circulos,#cc-sheet,#nh-access) button{transition:scale .15s ease-out}
+ html body :is(#circulos,#cc-sheet,#nh-access) button:active{scale:.96}
+ .cc-pin{transition:left .4s ease,top .4s ease}
+}
