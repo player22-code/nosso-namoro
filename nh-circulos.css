@@ -139,3 +139,14 @@ html.nh-mobile-ux body.nh-clean-active.nh-scroll-away #nh-clean-nav .nh-clean-br
  html.nh-mobile-ux body:has(#nh-clean-more[open]) #conteudo-privado{translate:-12px 0}
  html.nh-mobile-ux body #nh-clean-nav .nh-clean-brand{transition:font-size .18s ease}
 }
+
+/* Keep scrolling within the dialog and limit paint work behind it. */
+html body #circulos .cc-main{contain:layout paint;overflow-x:hidden;overflow-y:auto;scroll-behavior:auto}
+html body #circulos .cc-main>*{flex-shrink:0}
+html body #circulos .cc-nav{scroll-behavior:auto;overflow-y:hidden}
+html body #circulos .cc-bubble{contain:layout}
+@media (pointer:coarse),(max-width:760px){
+ html body #circulos[open]::backdrop{background:var(--cc-paper,#fffaf8);backdrop-filter:none!important}
+ html body #circulos[open],html body #circulos[open] button{transition:none!important;backdrop-filter:none!important}
+ html body:has(>#circulos[open])>:not(dialog),html body:has(>#circulos[open])>:not(dialog) *{animation-play-state:paused!important}
+}

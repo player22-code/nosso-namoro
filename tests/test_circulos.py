@@ -81,6 +81,40 @@ with sync_playwright() as p:
     for page in pages:
         page.locator('.cc-live .danger').click()
         assert not page.locator('.cc-videos').count()
+    # Exercise a crowded room under CPU throttling, with touch and live changes.
+    page=pages[0]
+    cdp=ctx.new_cdp_session(page)
+    cdp.send('Emulation.setCPUThrottlingRate',{'rate':4})
+    page.evaluate("""()=>{
+      const s=JSON.parse(localStorage.fixture);
+      for(let i=0;i<49;i++)s.posts.push({...s.posts[0],id:'msg-'+i,body:'Texto longo de exemplo '+i,created:new Date(Date.now()+i).toISOString()});
+      s.rev++;localStorage.fixture=JSON.stringify(s);
+      document.dispatchEvent(new Event('visibilitychange'))
+    }""")
+    def touch_tab(name):
+        page.locator('.cc-nav').get_by_role('button',name=name,exact=True).tap()
+    touch_tab('Chat')
+    page.get_by_text('Texto longo de exemplo 48',exact=True).wait_for()
+    assert page.locator('.cc-bubble').count()==30
+    page.get_by_text('Mostrar mensagens anteriores').tap()
+    assert page.locator('.cc-bubble').count()==50
+    page.locator('.cc-main').evaluate('n=>n.scrollTop=0')
+    bounds=page.locator('.cc-main').bounding_box()
+    for i in range(12):
+        cdp.send('Input.dispatchTouchEvent',{'type':'touchStart' if i==0 else 'touchMove','touchPoints':[{'x':155,'y':bounds['y']+bounds['height']*(.85-i*.052)}]})
+    cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+    page.wait_for_function("document.querySelector('.cc-main').scrollTop>40")
+    page.evaluate("""()=>{
+      window.keptBubble=document.querySelector('.cc-bubble');
+      const s=JSON.parse(localStorage.fixture);s.posts[49].reactions={u:'❤️'};s.rev++;
+      localStorage.fixture=JSON.stringify(s);document.dispatchEvent(new Event('visibilitychange'))
+    }""")
+    page.wait_for_function("document.querySelector('.cc-main').textContent.includes('❤️')")
+    assert page.evaluate("window.keptBubble.isConnected")
+    for name in ['Vila','Início','Pessoas','Chat','Agenda','Vila','Chat','Início']:
+        touch_tab(name)
+        assert page.locator('.cc-nav [aria-current=page]').inner_text()==name
+    print('PASS touch scrolling, incremental chat, 50 messages and tab switches with 4x CPU slowdown')
     assert not errors,errors
     print('PASS circles, navigation, private chat isolation, 4 simultaneous video peers')
     browser.close()
