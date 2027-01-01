@@ -18,6 +18,7 @@ client.rpc=async (method,args)=>{
  }
  if(op==='preview')data={title:'Turma do café'};
  if(op==='list')data=me?[{id:'sample',title:'Turma do café',count:s.members.length}]:[];
+ if(op==='read'&&window.failOnce){window.failOnce=false;return {data:null,error:{message:'Sem conexão'}}}
  if(op==='read')data={members:s.members,rev:s.rev,...(p.rev===s.rev?{}:{group:{id:'sample',title:'Turma do café',pet:'Pipoca',care:5,theme:'rosa'},posts:s.posts})};
  if(op==='post'){s.posts.push({id:crypto.randomUUID(),author:uid,nick:me.nick,created:new Date().toISOString(),kind:p.kind,body:p.text,reactions:{},votes:{},extra:{options:p.options}});s.rev++}
  if(op==='call'){me.call=crypto.randomUUID();me.video=p.video;data={id:me.call}}
@@ -67,6 +68,19 @@ with sync_playwright() as p:
         page.screenshot(path=str(OUT/f'circulo-{w}.png'))
         assert page.locator('.cc-main').evaluate('n=>n.scrollWidth<=n.clientWidth+2')
         if i==0:
+            page.locator('#circulos>.cc-row>button').first.tap()
+            page.evaluate("window.failOnce=true")
+            page.locator('.im-thread[data-type=Grupos]').tap()
+            page.get_by_role('button',name='Tentar novamente',exact=True).tap()
+            page.locator('.cc-hero').wait_for()
+            page.locator('#circulos>.cc-row>button').first.tap()
+            page.locator('.im-thread[data-type=Grupos]').tap()
+            page.locator('.cc-hero').wait_for()
+            page.get_by_role('button',name='Enviar a primeira mensagem').tap()
+            page.get_by_text('Ainda não há mensagens').wait_for()
+            page.get_by_role('button',name='Ver atividades do grupo').tap()
+            page.locator('.cc-grid').wait_for()
+            print('PASS empty inbox group, failed read and retry, empty chat and group hub')
             for tab in ['Chat','Álbum','Agenda','Enquetes','Gastos','Jogos','Vila','Cinema','Playlist','Pessoas','Ajustes','Início']:
                 if not page.locator('.cc-nav').is_visible():page.get_by_label('Opções do grupo').click()
                 page.locator('.cc-nav').get_by_role('button',name=tab,exact=True).click()
