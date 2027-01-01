@@ -269,3 +269,93 @@ html.nh-mobile-ux body.nh-clean-active.tema-escuro #nh-clean-more .nh-clean-menu
 #voz-tela #voz-arrastar button{width:40px;height:40px}
 #voz-tela #voz-altofalante{font-size:13px;min-height:44px;padding:8px 14px}
 #voz-tela #voz-botoes>:is(#voz-atender,#voz-recusar){flex-basis:104px;max-width:110px;font-size:14px}
+
+/* Dashboard and navigation */
+#nh-dock,.nh-dismiss-mode{display:none}
+body.nh-clean-active:not(.nh-mobile-mode-open):has(#modo-seletor button.ativo) #modo-seletor{display:none!important}
+body.nh-clean-active.nh-mobile-mode-open #modo-seletor{margin:16px auto!important;scroll-margin-top:94px}
+body.nh-clean-active.nh-mobile-mode-open .nh-dismiss-mode{display:inline-flex;align-items:center;min-height:44px}
+body.nh-clean-active #nh-clean-more .nh-clean-menu>[data-nh-go="perfil"]{display:none!important}
+html:not(.nh-mobile-ux) body.nh-clean-active #nh-clean-more .nh-clean-menu>[data-nh-go="perfil"]{display:flex!important}
+body.nh-clean-active #nh-clean-nav nav [data-nh-go=arvore]{display:none!important}
+html body.nh-clean-active #nh-clean-dashboard .nh-clean-welcome p{display:none}
+html body.nh-clean-active .nh-clean-welcome .nh-profile-avatar{width:30px;height:30px;font-size:13px}
+html body.nh-clean-active .nh-clean-welcome .nh-profile-plus{color:var(--nh-design-muted);margin-inline:3px}
+html body.nh-clean-active #nh-clean-dashboard .nh-clean-welcome h1{margin:0!important}
+html body.nh-clean-active #nh-clean-dashboard .nh-clean-welcome h1 br{display:none}
+@media(min-width:900px){
+ html:not(.nh-mobile-ux) body.nh-clean-active #nh-clean-dashboard .nh-clean-hero{grid-template-columns:minmax(0,1.25fr) minmax(360px,1fr);gap:20px}
+ html:not(.nh-mobile-ux) body.nh-clean-active .nh-clean-welcome{grid-column:1/-1;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:6px 0}
+ html:not(.nh-mobile-ux) body.nh-clean-active .nh-clean-welcome h1{font-size:clamp(35px,3.3vw,48px)!important}
+ html:not(.nh-mobile-ux) body.nh-clean-active .nh-clean-feature{min-height:320px}
+ html:not(.nh-mobile-ux) body.nh-clean-active .nh-clean-totals{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html:not(.nh-mobile-ux) body.nh-clean-active .nh-clean-totals>div{display:flex;align-items:baseline;justify-content:center;gap:6px;flex-wrap:wrap}
+ html:not(.nh-mobile-ux) body.nh-clean-active .nh-clean-time-top{grid-template-columns:72px 1fr}
+ html:not(.nh-mobile-ux) body.nh-clean-active .nh-clean-ring{width:72px}
+}
+html body[data-interface="vidro"].nh-clean-active :is(#nh-home-preview .nh-hp-card,.nh-clean-card){
+ border:1px solid var(--nh-design-line)!important;
+ box-shadow:inset 0 1px 0 #ffffff40,0 4px 12px var(--nh-design-depth)!important;
+ background:var(--nh-design-fill)!important;
+}
+html body.nh-clean-active #nh-home-preview .nh-hp-card .nh-hp-meter[hidden]{display:none!important}
+html body.nh-clean-active #nh-home-preview .nh-hp-card .nh-hp-meter:not([hidden]){display:grid!important;grid-template-columns:1fr auto!important}
+html body.nh-clean-active #nh-home-preview .nh-hp-meter .nh-hp-track{grid-column:1/-1}
+html body.nh-clean-active #nh-home-preview .nh-hp-meter small{font-size:12px!important}
+.nh-meter-value{font-variant-numeric:tabular-nums}
+html body.nh-clean-active #nh-home-preview .nh-hp-card .nh-hp-footer{margin-top:auto!important}
+html body.nh-clean-active #nh-clean-dashboard .nh-clean-totals>div{box-shadow:none!important;background:var(--clean-card)!important}
+html body.nh-clean-active #nh-clean-dashboard .nh-clean-textbtn{color:var(--nh-design-focus)!important;font-weight:600}
+html body[data-interface] .nh-ux-search-dialog[open]{background:#fff9fc!important;color:#48223a!important}
+html body[data-interface].tema-escuro .nh-ux-search-dialog[open]{background:#322532!important;color:#fff5fa!important}
+html body[data-interface] .nh-ux-search-dialog .nh-ux-result .nh-ux-result-copy small{font-size:13px!important;color:var(--nh-design-muted,currentColor)!important}
+html body.nh-clean-active .nh-clean-feature{touch-action:pan-y pinch-zoom}
+html body.nh-clean-active #nh-clean-dots[hidden]{display:none!important}
+html body.nh-clean-active #nh-clean-dots:not([hidden]){display:flex;align-items:center;gap:0;right:12px;bottom:12px;background:#21121fc9;color:#fff;border:1px solid #ffffff50;border-radius:28px;font:600 13px/1 system-ui;font-variant-numeric:tabular-nums}
+html body.nh-clean-active #nh-clean-dots button{width:44px;height:44px;display:grid;place-items:center;min-height:44px;background:none!important;box-shadow:none!important;border:none!important;color:white!important;padding:0!important}
+html body.nh-clean-active #nh-clean-dots button::before{display:none}
+#nh-clean-dots svg,#nh-dock svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body.nh-clean-active .nh-clean-feature-open{bottom:8px;right:152px;max-width:calc(100% - 174px)}
+html body.nh-clean-active .nh-clean-feature:has(#nh-clean-dots[hidden]) .nh-clean-feature-open{right:12px;max-width:calc(100% - 25px)}
+html body.nh-clean-active .nh-clean-feature::after{inset:25% 0 0;background:linear-gradient(transparent,#1e0d20d6)}
+@media(max-width:520px){
+ html body.nh-clean-active .nh-clean-feature:has(#nh-clean-dots:not([hidden])) .nh-clean-feature-open{bottom:52px;right:12px;max-width:calc(100% - 26px);padding-bottom:6px!important}
+ html body.nh-clean-active #nh-clean-dots:not([hidden]){bottom:6px;right:10px}
+ html body.nh-clean-active .nh-clean-feature::after{inset:0;background:linear-gradient(transparent 20%,#1c0a20d9 85%)}
+}
+
+/* Keep the existing theme switch and chat launcher at the edges of the mobile bar. */
+html.nh-mobile-ux:has(body.nh-clean-active){scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+html.nh-mobile-ux body.nh-clean-active:has(> #nh-floating-theme-switch){
+ --nh-corner-bottom:calc(9px + env(safe-area-inset-bottom,0px));
+ --nh-corner-left:max(8px,env(safe-area-inset-left,0px));
+ --nh-corner-right:max(8px,env(safe-area-inset-right,0px));
+}
+html.nh-mobile-ux body.nh-clean-active[data-interface="vidro"]:has(#historia-painel:not([hidden])):has(#login-painel[hidden]) #conteudo-privado{
+ padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important;
+}
+html.nh-mobile-ux:not(.nh-chat-open) body.nh-clean-active:not(:has(dialog[open],#janela-configuracoes:not([hidden]),#janela-chat:not([hidden]),#voz-tela:not([hidden]),#nh-clean-more[open],#janela-musicas:not([hidden])))>#nh-dock{
+ display:grid;position:fixed;bottom:0;left:0;right:0;z-index:1345;
+ grid-template-columns:repeat(3,minmax(0,1fr));box-sizing:border-box;
+ padding:7px calc(66px + env(safe-area-inset-right,0px)) calc(7px + env(safe-area-inset-bottom,0px)) calc(96px + env(safe-area-inset-left,0px));
+ border-top:1px solid var(--nh-design-line);background:#fff8fcf7;
+ box-shadow:0 -4px 18px var(--nh-design-depth);backdrop-filter:blur(12px);
+}
+html.nh-mobile-ux body.nh-clean-active.tema-escuro>#nh-dock{background:#291e2bfa!important}
+html.nh-mobile-ux body.nh-clean-active #nh-dock button{
+ display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-width:0;min-height:54px;
+ padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;background:none!important;
+ color:var(--nh-design-muted)!important;font:600 12px/1.2 system-ui!important;border-radius:14px!important;touch-action:manipulation;
+}
+html.nh-mobile-ux body.nh-clean-active #nh-dock button[aria-current=page]{color:var(--nh-design-focus)!important;background:var(--clean-pill)!important}
+html.nh-mobile-ux body.nh-clean-active #nh-dock button:focus-visible{outline:2px solid var(--nh-design-focus);outline-offset:-2px}
+html.nh-mobile-ux body.nh-clean-active:has(> #nh-floating-theme-switch)>#nh-floating-theme-switch{bottom:calc(11px + env(safe-area-inset-bottom,0px))!important;box-shadow:0 2px 6px #4a25432b!important}
+html.nh-mobile-ux body.nh-clean-active:has(> #nh-floating-theme-switch)>#abrir-chat:not([hidden]){bottom:calc(7px + env(safe-area-inset-bottom,0px))!important;box-shadow:0 2px 6px #4a25432b!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-dashboard .nh-clean-welcome{padding:8px 4px 2px!important;gap:6px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-dashboard .nh-clean-welcome h1{font-size:32px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-dashboard .nh-clean-hero{gap:14px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-grid{gap:12px!important}
+@media(prefers-reduced-motion:no-preference){
+ #nh-dock button{transition:scale 150ms ease-out,background-color 180ms ease}
+ #nh-dock button:active{scale:.95}
+}

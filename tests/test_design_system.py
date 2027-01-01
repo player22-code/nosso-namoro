@@ -80,7 +80,7 @@ with sync_playwright() as p:
         assert page.locator(".nh-ux-search-results").evaluate("(n)=>['auto','scroll'].includes(getComputedStyle(n).overflowY)")
         page.screenshot(path=str(OUT/f"search-{width}.png"))
         search.fill("chat")
-        page.get_by_role("button",name="Chat Seção").click()
+        page.get_by_role("button",name="Chat Mensagens e chamadas").click()
         chat=page.locator("#janela-chat")
         chat.wait_for(state="visible")
         assert page.locator("#chat-ligar").is_visible() and page.locator("#chat-video").is_visible()

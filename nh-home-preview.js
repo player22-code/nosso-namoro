@@ -19,8 +19,8 @@ panel.innerHTML=`
   <button class="nh-hp-card nh-hp-pet" type="button" data-nh-go="pet">
    <span class="nh-hp-cardhead"><span class="nh-hp-icon nh-ui-icon" data-icon="pet" aria-hidden="true"></span><span class="nh-hp-label">Nosso pet</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
    <span class="nh-hp-pet-title"><strong id="nh-hp-pet-name">Seu companheiro</strong><small id="nh-hp-pet-level">Cuide e evolua</small></span>
-   <span class="nh-hp-meter"><small>Fome</small><span class="nh-hp-track"><span id="nh-hp-hunger"></span></span></span>
-   <span class="nh-hp-meter"><small>Carinho</small><span class="nh-hp-track"><span id="nh-hp-happy"></span></span></span>
+   <span class="nh-hp-meter" hidden><small>Saciedade</small><small class="nh-meter-value" id="nh-hp-hunger-value"></small><span class="nh-hp-track"><span id="nh-hp-hunger"></span></span></span>
+   <span class="nh-hp-meter" hidden><small>Carinho</small><small class="nh-meter-value" id="nh-hp-happy-value"></small><span class="nh-hp-track"><span id="nh-hp-happy"></span></span></span>
    <small class="nh-hp-footer" id="nh-hp-pet-status">Visitar o pet</small>
   </button>
   <button class="nh-hp-card nh-hp-plan" type="button" data-nh-go="planner">
@@ -56,7 +56,15 @@ const clipped=(s,n)=>{s=String(s||'').trim().replace(/\s+/g,' ');return s.length
 let scope='',generation=0,lastFetch=0,inflight=null,frame=0,lastPhotoSignature='',currentPet=null,lastVisible=false;
 function scoped(c){return c.userId&&c.storyId&&c.modo==='casal'?c.userId+'|'+c.storyId:''}
 function valid(key,epoch){return home()&&!document.hidden&&scope===key&&scoped(ctx())===key&&generation===epoch}
-function meter(id,v){by(id).style.width=Number.isFinite(v)?Math.max(0,Math.min(100,v))+'%':'0%'}
+function meter(id,v){
+ const bar=by(id),row=bar.closest('.nh-hp-meter'),valid=Number.isFinite(v);
+ row.hidden=!valid;
+ if(valid){
+  const pct=Math.round(Math.max(0,Math.min(100,v)))+'%';
+  bar.style.width=pct;
+  set(id+'-value',pct);
+ }
+}
 function reset(){
  generation++;lastFetch=0;inflight=null;lastPhotoSignature='';currentPet=null;
  by('nh-hp-photos').replaceChildren(...Array.from({length:3},()=>{const e=document.createElement('span');e.textContent='♡';return e}));
