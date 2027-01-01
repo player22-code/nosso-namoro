@@ -6,7 +6,7 @@ if(!dashboard)return;
 const panel=document.createElement('section');
 panel.id='nh-home-preview';panel.hidden=true;panel.setAttribute('aria-labelledby','nh-home-preview-title');
 panel.innerHTML=`
- <header class="nh-hp-heading"><div><h2 id="nh-home-preview-title">Nosso cantinho</h2><p>Um pouco de tudo que vocês estão construindo.</p></div><span class="nh-hp-heading-heart" aria-hidden="true">♡</span></header>
+ <header class="nh-hp-heading"><div><h2 id="nh-home-preview-title">Nosso cantinho</h2></div></header>
  <div class="nh-hp-grid">
   <button class="nh-hp-card nh-hp-photo" type="button" data-nh-go="galeria">
    <span class="nh-hp-cardhead"><span class="nh-hp-icon nh-ui-icon" data-icon="memorias" aria-hidden="true"></span><span class="nh-hp-label">Memórias</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
@@ -14,7 +14,7 @@ panel.innerHTML=`
   </button>
   <button class="nh-hp-card nh-hp-chat" type="button" data-nh-go="chat">
    <span class="nh-hp-cardhead"><span class="nh-hp-icon nh-ui-icon" data-icon="chat" aria-hidden="true"></span><span class="nh-hp-label">Chat</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
-   <span class="nh-hp-bubble"><small id="nh-hp-chat-author">Nossa conversa</small><strong id="nh-hp-chat-text">Diga algo especial</strong></span><small class="nh-hp-footer" id="nh-hp-chat-time">Abrir conversa</small>
+   <span class="nh-hp-bubble"><small id="nh-hp-chat-author">Nossa conversa</small><strong id="nh-hp-chat-text">Enviar mensagem</strong></span><small class="nh-hp-footer" id="nh-hp-chat-time">Abrir conversa</small>
   </button>
   <button class="nh-hp-card nh-hp-pet" type="button" data-nh-go="pet">
    <span class="nh-hp-cardhead"><span class="nh-hp-icon nh-ui-icon" data-icon="pet" aria-hidden="true"></span><span class="nh-hp-label">Nosso pet</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
@@ -39,14 +39,16 @@ panel.innerHTML=`
   </button>
   <button class="nh-hp-card nh-hp-game" type="button" data-nh-go="jogos">
    <span class="nh-hp-cardhead"><span class="nh-hp-icon nh-ui-icon" data-icon="jogos" aria-hidden="true"></span><span class="nh-hp-label">Jogos a dois</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
-   <span class="nh-hp-game-body"><span class="nh-hp-game-chip">Quiz do amor</span><span class="nh-hp-game-chip">Compatibilidade</span><small>Descubram mais um sobre o outro.</small></span>
+   <span class="nh-hp-game-body"><span class="nh-hp-game-chip">Quiz do amor</span><span class="nh-hp-game-chip">Compatibilidade</span><small>Conheçam-se melhor.</small></span>
   </button>
   <button class="nh-hp-card nh-hp-tree" type="button" data-nh-go="arvore">
    <span class="nh-hp-cardhead"><span class="nh-hp-icon nh-ui-icon" data-icon="arvore" aria-hidden="true"></span><span class="nh-hp-label">Árvore do amor</span><span class="nh-hp-arrow" aria-hidden="true">›</span></span>
-   <span class="nh-hp-game-body"><strong id="nh-hp-tree-count">Cada lembrança faz crescer</strong><small>Revisitem os momentos de vocês.</small></span>
+   <span class="nh-hp-game-body"><strong id="nh-hp-tree-count">Nossa árvore cresce com vocês</strong><small>Ver nossa árvore.</small></span>
   </button>
  </div>`;
-dashboard.append(panel);
+// Bring everyday actions before the longer timeline and secondary shortcuts.
+const secondary=dashboard.querySelector('.nh-clean-shortcuts');
+if(secondary)dashboard.insertBefore(panel,secondary);else dashboard.append(panel);
 panel.querySelector('[data-nh-go="planner"]').addEventListener('click',()=>window.nhQuality?.openPlanner());
 const gallery=by('galeria'), ctx=()=>window.nhQuality?.context()||{}, home=()=>body.classList.contains('nh-clean-active')&&body.dataset.aba==='inicio'&&body.dataset.nhWorkspace==='inicio'&&!dashboard.hidden&&!dashboard.classList.contains('nh-workspace-hidden')&&by('login-painel')?.hidden&&by('historia-painel')?.hidden===false;
 const set=(id,t)=>{const n=by(id);if(n&&n.textContent!==String(t))n.textContent=String(t)};
@@ -59,8 +61,8 @@ function reset(){
  generation++;lastFetch=0;inflight=null;lastPhotoSignature='';currentPet=null;
  by('nh-hp-photos').replaceChildren(...Array.from({length:3},()=>{const e=document.createElement('span');e.textContent='♡';return e}));
  set('nh-hp-photo-count','Nossas lembranças');set('nh-hp-photo-detail','Abra a galeria');
- set('nh-hp-tree-count','Cada lembrança faz crescer');
- set('nh-hp-chat-author','Nossa conversa');set('nh-hp-chat-text','Diga algo especial');set('nh-hp-chat-time','Abrir conversa');
+ set('nh-hp-tree-count','Nossa árvore cresce com vocês');
+ set('nh-hp-chat-author','Nossa conversa');set('nh-hp-chat-text','Enviar mensagem');set('nh-hp-chat-time','Abrir conversa');
  set('nh-hp-pet-name','Seu companheiro');set('nh-hp-pet-level','Cuide e evolua');set('nh-hp-pet-status','Visitar o pet');meter('nh-hp-hunger',NaN);meter('nh-hp-happy',NaN);
  set('nh-hp-plan-label','Próximo encontro');set('nh-hp-plan-title','Planejem algo juntos');set('nh-hp-goal-count','Calendário, metas e diário');
  by('nh-hp-date').querySelector('strong').textContent='♡';by('nh-hp-date').querySelector('small').textContent='A DOIS';
@@ -72,8 +74,8 @@ function updatePhotos(c){
  const signature=JSON.stringify([c.storyId,images.length,sources]);if(signature===lastPhotoSignature)return;lastPhotoSignature=signature;
  const elements=Array.from({length:3},(_,i)=>{const e=document.createElement('span');if(sources[i]){const im=document.createElement('img');im.src=sources[i];im.alt='Lembrança do casal';im.decoding='async';e.append(im)}else e.textContent='♡';return e});by('nh-hp-photos').replaceChildren(...elements);
  set('nh-hp-photo-count',images.length===1?'1 lembrança':images.length+' lembranças');
- set('nh-hp-photo-detail',images.length?'Reviva seus melhores momentos':'Adicione a primeira foto');
- set('nh-hp-tree-count',images.length?images.length+(images.length===1?' memória guardada':' memórias guardadas'):'Cada lembrança faz crescer');
+ set('nh-hp-photo-detail',images.length?'Ver lembranças':'Adicione a primeira foto');
+ set('nh-hp-tree-count',images.length?images.length+(images.length===1?' memória guardada':' memórias guardadas'):'Nossa árvore cresce com vocês');
 }
 function letter(){const t=by('mensagem-romantica-dia')?.textContent;if(t&&!/carregando|aguarde|erro|não foi possível/i.test(t))set('nh-hp-letter-text',clipped(t,125));}
 function updatePet(state){if(!state||typeof state!=='object')return;set('nh-hp-pet-name',clipped(state.name||'Nosso pet',25));set('nh-hp-pet-level','Nível '+(Number(state.level)||1));meter('nh-hp-hunger',Number(state.hunger));meter('nh-hp-happy',Number(state.happy));set('nh-hp-pet-status',state.sick?'Precisa de cuidados':state.sleeping?'Descansando':Number(state.hunger)<35?'Está com fome':'Visitar o pet');}

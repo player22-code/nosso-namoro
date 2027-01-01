@@ -10,7 +10,7 @@ const active=()=>root.classList.contains('nh-phone-device')||mq.matches;
 const context=()=>window.nhQuality?.context()||{};
 const storyKey=()=>{const c=context();return c.storyId&&c.userId&&by('login-painel')?.hidden&&!by('historia-painel')?.hidden?c.userId+'|'+c.storyId:''};
 const originalClose=close.onclick;
-let frame=0,oldPhone=null,oldScope='',open=false,closing=false,closeTimer=0,priorFocus=null,lastView='',animation=null;
+let frame=0,oldPhone=null,oldScope='',open=false,closing=false,closeTimer=0,priorFocus=null,lastView='';
 const inactive=new Map();
 function setClass(node,name,yes){if(node.classList.contains(name)!==yes)node.classList.toggle(name,yes)}
 function setInert(yes){
@@ -81,9 +81,8 @@ function viewAnimation(phone,key){
  const tab=body.dataset.aba||'inicio',ws=body.dataset.nhWorkspace||'',next=key+'|'+tab+'|'+ws;
  if(next===lastView)return;lastView=next;
  if(!phone||!key)return;
- const target=tab==='inicio'?by(({inicio:'nh-clean-dashboard',arvore:'nh-love-tree',pet:'mascote-juntos',cinema:'nosso-cineminha',data:'contador'})[ws]||'aba-inicio'):by('aba-'+tab);
- if(animation)animation.classList.remove('nh-mobile-view-enter');
- if(target&&!target.hidden&&!reduced.matches){animation=target;target.classList.remove('nh-mobile-view-enter');requestAnimationFrame(()=>target.classList.add('nh-mobile-view-enter'));target.addEventListener('animationend',()=>target.classList.remove('nh-mobile-view-enter'),{once:true})}
+ // Do not animate the whole active panel: that creates temporary containing
+ // blocks for fixed children and delays navigation on every tap.
  const nav=by('nh-clean-nav')?.querySelector('nav'),tabs=by('nh-work-tabs');
  requestAnimationFrame(()=>{scrollActive(nav,nav?.querySelector('[aria-current="true"]'));scrollActive(tabs,tabs?.querySelector('[aria-selected="true"]'))});
 }

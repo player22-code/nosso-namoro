@@ -1,0 +1,97 @@
+"""Browser regression checks using synthetic users only (no real backend)."""
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+BASE = "http://127.0.0.1:8765/"
+MOCK = Path("tests/ux-mock.js").read_text()
+OUT = Path(os.getenv("NH_SCREENSHOTS", "/tmp/nh-design-screenshots"))
+OUT.mkdir(parents=True, exist_ok=True)
+
+def assert_inside(page, selector, width):
+    bad = page.locator(selector).evaluate_all(
+        "(nodes,w)=>nodes.filter(n=>{const r=n.getBoundingClientRect();return r.width>0&&(r.left < -2||r.right>w+2)}).map(n=>[n.id,n.className,n.getBoundingClientRect().toJSON()])", width
+    )
+    assert not bad, (selector, bad)
+
+with sync_playwright() as p:
+    launch = dict(args=["--no-sandbox", "--disable-dev-shm-usage"])
+    if os.getenv("CHROMIUM_PATH"):
+        launch["executable_path"] = os.environ["CHROMIUM_PATH"]
+    browser = p.chromium.launch(**launch)
+    for width, height, reduce in [(320, 800, False), (390, 844, False), (430, 920, True), (1366, 900, False)]:
+        mobile = width < 600
+        context = browser.new_context(
+            viewport={"width":width,"height":height}, screen={"width":width,"height":height},
+            is_mobile=mobile, has_touch=mobile, device_scale_factor=1,
+            reduced_motion="reduce" if reduce else "no-preference",
+            user_agent="Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36" if mobile else None,
+            service_workers="block",
+        )
+        page = context.new_page()
+        page.route("https://**/*", lambda r:r.fulfill(status=204,body=""))
+        page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js**", lambda r:r.fulfill(status=200,content_type="application/javascript",body=MOCK))
+        errors=[]
+        page.on("pageerror", lambda e:errors.append(str(e)))
+        page.goto(BASE, wait_until="domcontentloaded")
+        page.wait_for_function("window.nhUX && document.body.classList.contains('nh-clean-active')", timeout=15000)
+        page.locator("#nh-home-preview").wait_for(state="visible")
+        page.wait_for_timeout(600)
+        page.evaluate("window.__nhDesignStay = 'same document'")
+        assert page.locator("#nh-home-preview .nh-hp-card").count() == 8
+        assert page.evaluate("Boolean(document.querySelector('.nh-clean-hero').nextElementSibling.matches('#nh-home-preview'))")
+        columns = page.locator("#nh-home-preview .nh-hp-card").evaluate_all("(a)=>new Set(a.map(n=>Math.round(n.getBoundingClientRect().left))).size")
+        assert columns == (2 if mobile else 4), (width, columns)
+        assert_inside(page, "#nh-clean-nav,.nh-clean-hero,#nh-home-preview,.nh-hp-card,.nh-clean-timeline", width)
+        # No unnecessary per-digit DOM elements, or continuous animation.
+        assert page.locator("#nh-clean-seconds").evaluate("(n)=>n.children.length===0&&!n.getAnimations().length")
+        page.screenshot(path=str(OUT/f"home-{width}.png"), full_page=False)
+        page.locator("#nh-home-preview").scroll_into_view_if_needed()
+        page.screenshot(path=str(OUT/f"previews-{width}.png"))
+        # Both floating controls stay in the viewport and retain their actions.
+        for selector in ["#abrir-chat","#nh-floating-theme-switch"]:
+            control=page.locator(selector)
+            assert control.is_visible(), selector
+            box=control.bounding_box()
+            assert box and box["y"]+box["height"]<=height+2 and box["y"]>=0, (selector, box)
+        if mobile:
+            menu = page.locator("#nh-clean-more summary")
+            menu.click()
+            page.locator(".nh-polish-menu-pages").wait_for(state="visible")
+            assert_inside(page, "#nh-clean-more .nh-clean-menu", width)
+            page.screenshot(path=str(OUT/f"menu-{width}.png"))
+            page.locator(".nh-polish-menu-pages").get_by_role("button",name="Galeria",exact=True).click()
+            page.locator("#galeria .item-foto").first.wait_for(state="visible")
+            assert not page.locator("#nh-clean-more").evaluate("(n)=>n.open")
+            page.locator("#nh-clean-more summary").click()
+            page.locator(".nh-polish-menu-pages").get_by_role("button",name="Início",exact=True).click()
+            page.locator("#nh-home-preview").wait_for(state="visible")
+        # Search can scroll without losing its own input. Opening it does not
+        # restart any application state or animate the frequently used dialog.
+        page.evaluate("window.nhUX.search()")
+        search=page.get_by_role("searchbox",name="Buscar no site")
+        search.wait_for()
+        assert page.locator(".nh-ux-search-dialog").evaluate("(n)=>getComputedStyle(n).animationName==='none'")
+        assert page.locator(".nh-ux-search-results").evaluate("(n)=>['auto','scroll'].includes(getComputedStyle(n).overflowY)")
+        page.screenshot(path=str(OUT/f"search-{width}.png"))
+        search.fill("chat")
+        page.get_by_role("button",name="Chat Seção").click()
+        chat=page.locator("#janela-chat")
+        chat.wait_for(state="visible")
+        assert page.locator("#chat-ligar").is_visible() and page.locator("#chat-video").is_visible()
+        assert page.locator("#chat-ligar").bounding_box()["width"] >= 39
+        assert not page.locator("#chat-texto-enviar").is_disabled()
+        page.screenshot(path=str(OUT/f"chat-{width}.png"))
+        page.locator("#chat-fechar").click()
+        chat.wait_for(state="hidden")
+        assert page.evaluate("window.__nhDesignStay==='same document'")
+        # Appearance toggle still works on the website, and never moves the launcher.
+        theme=page.locator("#nh-floating-theme-switch")
+        state=theme.get_attribute("aria-checked")
+        theme.click()
+        page.wait_for_function("(v)=>document.querySelector('#nh-floating-theme-switch').getAttribute('aria-checked')!==v",arg=state)
+        assert_inside(page,"#abrir-chat,#nh-floating-theme-switch",width)
+        page.screenshot(path=str(OUT/f"theme-{width}.png"))
+        assert not errors, errors
+        print(f"PASS {width}px: {columns} columns, no cropped section, search, chat, theme, reduced-motion={reduce}; same document",flush=True)
+        context.close()
+    browser.close()

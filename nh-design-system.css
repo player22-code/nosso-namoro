@@ -1,0 +1,246 @@
+/* Nossa História — visual cleanup of the existing site, not a new interface.
+   One spacing and motion scale; existing colors, icons, data and handlers retained.
+   Motion principles: Emil Kowalski / design direction: Taste Skill. */
+:root{
+  --nh-space-1:4px;--nh-space-2:8px;--nh-space-3:12px;--nh-space-4:16px;--nh-space-5:24px;
+  --nh-radius-control:12px;--nh-radius-panel:20px;
+  --nh-ease-out:cubic-bezier(.23,1,.32,1);
+  --nh-ease-in-out:cubic-bezier(.77,0,.175,1);
+  --nh-press:160ms;--nh-popover:180ms;--nh-modal:240ms;
+}
+/* Keep the optical edge from Liquid Glass. Increase readability and reduce
+   expensive background blur on repetitive preview rows, not on photographs. */
+body[data-interface="vidro"].nh-clean-active{
+  --nh-design-fill:rgba(255,248,251,.82);--nh-design-depth:rgba(86,39,66,.10);
+  --nh-design-line:rgba(157,102,130,.28);--nh-design-muted:#735563;
+  --nh-design-focus:#91436b;
+}
+body[data-interface="vidro"].nh-clean-active.tema-escuro{
+  --nh-design-fill:rgba(55,37,53,.94);--nh-design-depth:rgba(7,4,12,.22);
+  --nh-design-line:rgba(225,170,206,.31);--nh-design-muted:#d5bccd;
+  --nh-design-focus:#f0afd3;
+}
+html body[data-interface="vidro"].nh-clean-active :is(.nh-clean-card,#nh-home-preview .nh-hp-card){
+  --nh-liquid-fill:var(--nh-design-fill);
+  --nh-glass-depth:var(--nh-design-depth);
+  --nh-glass-outline:var(--nh-design-line);
+  --nh-glass-inner:transparent;
+  border-radius:var(--nh-radius-panel)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+html body[data-interface="vidro"].nh-clean-active #nh-clean-dashboard{
+  gap:var(--nh-space-5);min-width:0;
+}
+html body[data-interface="vidro"].nh-clean-active .nh-clean-hero{gap:var(--nh-space-4)}
+body.nh-clean-active .nh-clean-welcome{padding:20px 12px 20px 16px;gap:9px}
+body.nh-clean-active .nh-clean-welcome h1{
+  font:400 clamp(34px,3.8vw,56px)/1.06 Georgia,serif!important;
+  font-style:normal!important;letter-spacing:-.035em!important;
+  margin:0!important;overflow-wrap:break-word;text-shadow:none!important;
+}
+body.nh-clean-active .nh-clean-welcome p{margin:0;line-height:1.45;color:var(--nh-design-muted,var(--clean-muted));font-size:16px}
+body.nh-clean-active .nh-clean-welcome small{
+  color:var(--clean-ink)!important;font-size:15px;font-weight:600;line-height:1.4;
+  margin:4px 0 0;min-width:0;
+}
+body.nh-clean-active #nh-clean-couple{max-width:100%;overflow-wrap:break-word}
+body.nh-clean-active .nh-clean-feature{border-radius:var(--nh-radius-panel)!important;min-width:0}
+body.nh-clean-active .nh-clean-feature-badge{
+  border-radius:10px;font-size:12px;padding:6px 9px;
+  background:#fff8f5ed;color:#67384e;border:1px solid #fff;
+}
+body.nh-clean-active .nh-clean-feature-open{right:12px;max-width:calc(100% - 24px);padding:10px 8px!important;bottom:25px}
+body.nh-clean-active #nh-clean-feature-title{overflow-wrap:break-word;line-height:1.17}
+body.nh-clean-active #nh-clean-feature-date{font-size:13px;line-height:1.35;text-shadow:0 1px 4px #000c}
+body.nh-clean-active #nh-clean-favorite{min-width:44px;min-height:44px}
+body.nh-clean-active #nh-clean-dots{bottom:9px}
+body.nh-clean-active #nh-clean-dots button{width:20px;height:20px;min-width:20px;min-height:20px;position:relative;background:transparent;border:0}
+body.nh-clean-active #nh-clean-dots button::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid #fff;background:#ffffff60}
+body.nh-clean-active #nh-clean-dots button[aria-current=true]::before{background:#fff}
+body.nh-clean-active .nh-clean-time{gap:var(--nh-space-3)}
+body.nh-clean-active .nh-clean-totals{gap:8px}
+body.nh-clean-active .nh-clean-totals>div{
+  background:color-mix(in srgb,var(--clean-card) 80%,var(--clean-pill))!important;
+  border:1px solid var(--clean-border)!important;
+  border-radius:var(--nh-radius-control)!important;box-shadow:none!important;min-width:0;padding:8px 5px!important;
+}
+body.nh-clean-active .nh-clean-totals>div>span{display:none}
+body.nh-clean-active .nh-clean-totals b{
+  font-family:system-ui,sans-serif!important;font-weight:690!important;font-variant-numeric:tabular-nums;
+  font-size:clamp(12px,1.08vw,16px)!important;white-space:nowrap!important;letter-spacing:-.025em;
+  margin:0 0 2px!important;text-shadow:none!important;
+}
+body.nh-clean-active .nh-clean-totals small{font-size:12px!important;color:var(--nh-design-muted,var(--clean-muted))}
+body.nh-clean-active #nh-clean-since{font-size:13px;line-height:1.35;color:var(--nh-design-muted,var(--clean-muted))}
+body.nh-clean-active .nh-clean-textbtn{font-size:14px!important;min-height:44px}
+body.nh-clean-active #nh-home-preview:not([hidden]){background:none!important;border:0!important;box-shadow:none!important}
+body.nh-clean-active #nh-home-preview .nh-hp-heading{margin:0 0 12px!important}
+body.nh-clean-active #nh-home-preview .nh-hp-heading h2{font:600 26px/1.16 Georgia,serif!important;margin:0!important;color:var(--clean-ink)!important}
+body.nh-clean-active #nh-home-preview .nh-hp-grid{gap:14px!important;align-items:stretch}
+html body[data-interface="vidro"].nh-clean-active #nh-home-preview .nh-hp-card{
+  min-width:0!important;min-height:164px!important;padding:14px!important;gap:10px!important;
+  justify-content:flex-start!important;height:auto!important;
+  transition:scale var(--nh-press) var(--nh-ease-out),border-color var(--nh-popover) ease,background-color var(--nh-popover) ease!important;
+  transform:none!important;
+}
+body.nh-clean-active #nh-home-preview .nh-hp-cardhead{gap:8px!important;min-height:37px}
+body.nh-clean-active #nh-home-preview .nh-hp-cardhead .nh-hp-icon{width:36px!important;height:36px!important;border-radius:10px!important}
+body.nh-clean-active #nh-home-preview .nh-hp-card .nh-hp-label{
+  font-size:16px!important;font-weight:690!important;letter-spacing:-.015em!important;line-height:1.25!important;overflow-wrap:normal!important;
+}
+body.nh-clean-active #nh-home-preview .nh-hp-card :is(small,.nh-hp-footer){color:var(--nh-design-muted,var(--hp-muted))!important}
+body.nh-clean-active #nh-home-preview .nh-hp-photo-caption strong{font-weight:700!important}
+body.nh-clean-active #nh-home-preview .nh-hp-bubble{border-radius:12px!important;min-height:62px!important}
+body.nh-clean-active #nh-home-preview .nh-hp-card .nh-hp-letter-body strong{-webkit-line-clamp:3}
+body.nh-clean-active #nh-home-preview .nh-hp-card .nh-hp-letter-body>span{font-size:26px;}
+body.nh-clean-active #nh-home-preview .nh-hp-card .nh-hp-cinema-screen{min-height:78px!important;border-radius:12px!important}
+body.nh-clean-active #nh-home-preview .nh-hp-card .nh-hp-game-chip{border-radius:8px!important}
+body.nh-clean-active .nh-clean-shortcut{gap:12px;padding:var(--nh-space-4)}
+body.nh-clean-active .nh-clean-shortcut p{line-height:1.45;color:var(--nh-design-muted,var(--clean-muted))}
+body.nh-clean-active .nh-clean-pill{min-height:44px;border-radius:var(--nh-radius-control)!important;font-size:14px!important}
+body.nh-clean-active .nh-clean-timeline{scroll-margin-top:calc(var(--nh-sticky-nav-height,72px) + 16px)}
+body.nh-clean-active .nh-clean-memory :is(strong,span,small){min-width:0;overflow-wrap:break-word;word-break:normal}
+body.nh-clean-active .nh-clean-memory strong{line-height:1.25}
+body.nh-clean-active .nh-clean-timeline-body>button{min-height:44px;min-width:32px}
+/* Search is used often: open immediately, and keep the query at the top. */
+html body .nh-ux-search-dialog[open]{
+  display:flex!important;flex-direction:column!important;gap:0!important;
+  height:min(680px,calc(var(--nh-chat-height,100dvh) - 28px))!important;
+  max-height:calc(var(--nh-chat-height,100dvh) - 28px)!important;overflow:hidden!important;
+  animation:none!important;
+}
+html body .nh-ux-search-dialog::backdrop{animation:none!important;backdrop-filter:none!important}
+html body .nh-ux-search-dialog .nh-ux-dialog-top{flex:none}
+html body .nh-ux-search-dialog .nh-ux-dialog-body{flex:1 1 0!important;min-height:0!important;overflow:hidden!important}
+html body .nh-ux-search-dialog .nh-ux-search-results{
+  flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+  row-gap:7px!important;scrollbar-width:thin;overscroll-behavior:contain;scroll-padding:6px;
+}
+html body[data-interface="vidro"] .nh-ux-search-dialog .nh-ux-result{
+  --nh-liquid-fill:var(--nh-glass-popup);
+  --nh-glass-inner:transparent;
+  --nh-glass-depth:transparent;
+  border-radius:var(--nh-radius-control)!important;min-height:60px!important;
+  box-shadow:none!important;border:1px solid var(--nh-quality-border,#d7b4c8)!important;
+}
+html body .nh-ux-search-dialog .nh-ux-result .nh-ux-result-copy small{opacity:1;font-size:12px!important}
+/* One press feedback; independent scale doesn't overwrite positioning transforms.
+   No animation is applied to whole application panels, counters or calls. */
+body.nh-clean-active :is(#nh-clean-nav nav button,#nh-clean-more summary,.nh-clean-menu button,.nh-clean-pill,.nh-clean-textbtn,.nh-clean-timeline-body>button),
+.nh-ux-dialog :is(.nh-ux-result,.nh-ux-close,.nh-ux-quick-grid button),
+html body #janela-chat.nh-chat-redesigned :is(#chat-cabecalho>button,#chat-enviar,.nh-media-icon),
+body #abrir-chat,body #nh-floating-theme-switch{
+  transition:scale var(--nh-press) var(--nh-ease-out),background-color var(--nh-press) ease,border-color var(--nh-press) ease!important;
+}
+body.nh-clean-active :is(#nh-clean-nav nav button,#nh-clean-more summary,.nh-clean-menu button,.nh-clean-pill,.nh-clean-textbtn,.nh-clean-timeline-body>button,#nh-home-preview .nh-hp-card):not(:disabled):active,
+.nh-ux-dialog :is(.nh-ux-result,.nh-ux-close,.nh-ux-quick-grid button):not(:disabled):active,
+html body #janela-chat.nh-chat-redesigned :is(#chat-cabecalho>button,#chat-enviar,.nh-media-icon):not(:disabled):active,
+body #abrir-chat:active,body #nh-floating-theme-switch:active{scale:.97!important}
+body.nh-clean-active :is(#nh-clean-nav,#nh-clean-dashboard) button:focus-visible,
+.nh-ux-dialog :is(button,summary):focus-visible{
+  outline:2px solid var(--nh-design-focus,#91436b)!important;outline-offset:2px!important;
+}
+@media(hover:hover) and (pointer:fine){
+ body.nh-clean-active #nh-home-preview .nh-hp-card:hover{--nh-glass-outline:var(--nh-design-focus);--nh-liquid-fill:var(--nh-glass-hover)}
+ html body .nh-ux-search-dialog .nh-ux-result:hover{border-color:var(--nh-design-focus,#91436b)!important}
+}
+@media(hover:none){
+ body.nh-clean-active #nh-home-preview .nh-hp-card:hover{--nh-liquid-fill:var(--nh-design-fill)}
+}
+/* Only occasional layers animate. Transform origin follows the hamburger;
+   native dialogs enter centered and focus remains native. */
+html body .nh-ux-dialog[open]:not(.nh-ux-search-dialog){animation:nh-design-modal var(--nh-modal) var(--nh-ease-out) both}
+html body .nh-ux-dialog:not(.nh-ux-search-dialog)::backdrop{animation:nh-design-fade 200ms var(--nh-ease-out) both;backdrop-filter:none}
+@keyframes nh-design-modal{from{opacity:0;scale:.96}to{opacity:1;scale:1}}
+@keyframes nh-design-fade{from{opacity:0}to{opacity:1}}
+@keyframes nh-design-menu{from{opacity:0;scale:.97}to{opacity:1;scale:1}}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-more[open] .nh-clean-menu{
+  transform-origin:top right;animation:nh-design-menu var(--nh-popover) var(--nh-ease-out) both!important;
+}
+html.nh-mobile-ux #nh-clean-more[open] .nh-polish-menu-pages button{animation:none!important}
+html #nh-clean-more .nh-polish-menu-icon i{transition:transform var(--nh-popover) var(--nh-ease-out),opacity var(--nh-press) ease!important;filter:none!important}
+html.nh-mobile-ux body[data-interface="vidro"] #janela-chat:not([hidden]){
+  animation:nh-chat-enter 200ms var(--nh-ease-out) both!important;
+}
+html.nh-mobile-ux body[data-interface="vidro"] #janela-chat.nh-chat-closing:not([hidden]){
+  animation:nh-chat-leave 170ms var(--nh-ease-out) both!important;
+}
+@keyframes nh-chat-enter{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@keyframes nh-chat-leave{from{opacity:1;translate:0 0}to{opacity:0;translate:0 8px}}
+html body #janela-chat.nh-chat-redesigned #chat-cabecalho>button{
+  width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;flex:0 0 44px!important;
+}
+html body #janela-chat.nh-chat-redesigned #chat-mensagens .chat-texto{font-size:16px!important;line-height:1.48!important}
+html body #janela-chat.nh-chat-redesigned #chat-mensagens .chat-hora{font-size:11px!important}
+html body #janela-chat.nh-chat-redesigned #chat-cabecalho>button:not([aria-expanded=true]):hover{background:transparent!important}
+@media(hover:hover) and (pointer:fine){
+ html body #janela-chat.nh-chat-redesigned #chat-cabecalho>button:hover{background:var(--nh-chat-soft)!important}
+}
+html body #nh-floating-theme-switch .nh-switch-thumb{transition:transform 240ms var(--nh-ease-in-out),background 180ms ease}
+html body #nh-floating-theme-switch :is(.nh-switch-day,.nh-switch-night){transition:transform 240ms var(--nh-ease-in-out),opacity 200ms ease}
+html body #nh-floating-theme-switch .nh-theme-switch-track{transition:background-color 200ms ease}
+.nh-quality-toast:not([hidden]){animation:nh-design-fade 220ms ease both}
+/* Keep the desktop structure and the user's two-column phone layout. Use the
+   actual phone class as well as breakpoints for browsers using desktop mode. */
+html.nh-mobile-ux body[data-interface="vidro"].nh-clean-active #conteudo-privado{
+  padding-inline:max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-right,0px))!important;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important;
+}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-dashboard{gap:20px!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-hero{gap:12px!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-welcome{padding:7px 5px 4px!important;gap:5px!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-welcome h1{font-size:36px!important;line-height:1.08!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-welcome h1 br{display:none}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-welcome p{font-size:16px!important;line-height:1.4!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-feature{min-height:200px!important;aspect-ratio:1.72!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-time{padding:13px!important;gap:10px!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-time-top{grid-template-columns:52px minmax(0,1fr)!important;gap:10px}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-ring{width:52px!important;padding:6px!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-ring span{font-size:26px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-dashboard .nh-clean-time h2{font:600 16px/1.2 system-ui,sans-serif!important;margin:0 0 4px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-duration{font-size:23px!important;line-height:1.15}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-since{margin:5px 0 0!important;font-size:13px!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-totals{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-totals>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:3px 6px;padding:8px 5px!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-totals b{font-size:16px!important;line-height:1.2!important;margin:0!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-totals small{font-size:12px!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-textbtn{min-height:44px;padding:4px 10px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+html.nh-mobile-ux body[data-interface="vidro"].nh-clean-active #nh-home-preview .nh-hp-card{
+  padding:11px!important;gap:8px!important;min-height:154px!important;
+}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-cardhead{
+  grid-template-columns:30px minmax(0,1fr)!important;gap:6px!important;min-height:32px;
+}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-cardhead .nh-hp-icon{width:30px!important;height:30px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-cardhead .nh-hp-arrow{display:none!important}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-card .nh-hp-label{font-size:15px!important;overflow-wrap:break-word!important}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-card strong{font-size:15px!important;line-height:1.3!important}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-card small{font-size:13px!important;line-height:1.35!important}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-card .nh-hp-date{width:46px!important;min-height:46px!important;border-radius:10px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-card .nh-hp-date strong{font-size:23px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-card .nh-hp-date small{font-size:10px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-card .nh-hp-meter{gap:4px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-card .nh-hp-track{height:7px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-card .nh-hp-bubble{min-height:58px!important;padding:8px!important}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-card .nh-hp-letter-body strong{font-size:15px!important;-webkit-line-clamp:3}
+html.nh-mobile-ux body.nh-clean-active #nh-home-preview .nh-hp-card .nh-hp-cinema-screen strong{font-size:14px!important;color:#fff2e8!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-shortcuts{gap:10px!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-shortcut{min-height:0!important;padding:13px!important;gap:8px!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-shortcut .nh-clean-art{width:58px!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-shortcut p{font-size:14px!important}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-shortcut:last-child{grid-column:1/-1}
+html.nh-mobile-ux body.nh-clean-active .nh-clean-shortcut:last-child .nh-clean-art{align-self:flex-start}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-nav .nh-clean-brand{flex-shrink:1!important;min-width:0!important;overflow:hidden;text-overflow:ellipsis}
+html.nh-mobile-ux body.nh-clean-active #nh-clean-more .nh-clean-menu{max-height:calc(var(--nh-chat-height,100dvh) - 78px)!important;border-radius:16px!important}
+/* Accessibility: no movement with reduced motion; retain unobtrusive opacity where feasible. */
+@media(prefers-reduced-motion:reduce){
+  html body .nh-ux-dialog[open],html body .nh-ux-dialog::backdrop,
+  html.nh-mobile-ux body.nh-clean-active #nh-clean-more[open] .nh-clean-menu,
+  html.nh-mobile-ux body[data-interface="vidro"] #janela-chat:not([hidden]),
+  html.nh-mobile-ux body[data-interface="vidro"] #janela-chat.nh-chat-closing:not([hidden]){animation:none!important;scale:1!important;translate:none!important}
+  body.nh-clean-active :is(#nh-clean-nav nav button,#nh-clean-more summary,.nh-clean-menu button,.nh-clean-pill,.nh-clean-textbtn,.nh-clean-timeline-body>button,#nh-home-preview .nh-hp-card),
+  .nh-ux-dialog :is(.nh-ux-result,.nh-ux-close,.nh-ux-quick-grid button),
+  html body #janela-chat.nh-chat-redesigned :is(#chat-cabecalho>button,#chat-enviar,.nh-media-icon),
+  body #abrir-chat,body #nh-floating-theme-switch,html body #nh-floating-theme-switch *{transition:none!important;scale:1!important}
+}
