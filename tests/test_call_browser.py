@@ -48,7 +48,12 @@ with sync_playwright() as p:
             caller.locator("#chat-"+button).click()
             partner.locator("#voz-atender").click()
             for page in pages:
-                page.wait_for_function("""async mode=>{
+                page.wait_for_function("""mode=>{
+                  const el=document.querySelector('#voz-'+mode+'-remoto');
+                  return vozPc?.connectionState==='connected' && el.srcObject &&
+                    !el.paused && el.currentTime>0.25 && (mode==='audio'||el.videoWidth>0);
+                }""",arg=mode)
+                received=page.evaluate("""async mode=>{
                   const el=document.querySelector('#voz-'+mode+'-remoto');
                   if(!el.srcObject||el.paused||el.currentTime<=0||vozPc?.connectionState!=='connected')return false;
                   const stats=[...(await vozPc.getStats()).values()];
@@ -56,6 +61,7 @@ with sync_playwright() as p:
                     stats.some(s=>s.type==='inbound-rtp'&&s.kind===kind&&s.bytesReceived>0&&
                       (kind!=='video'||s.framesDecoded>0)));
                 }""",arg=mode)
+                assert received, f"Missing inbound RTP for {mode}"
                 if mode=="audio":
                     assert page.locator("#voz-estado-central").inner_text()=="Conectados ♡"
                 else:

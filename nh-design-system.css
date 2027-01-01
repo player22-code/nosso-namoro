@@ -153,7 +153,7 @@ html body .nh-ux-dialog[open]:not(.nh-ux-search-dialog){animation:nh-design-moda
 html body .nh-ux-dialog:not(.nh-ux-search-dialog)::backdrop{animation:nh-design-fade 200ms var(--nh-ease-out) both;backdrop-filter:none}
 @keyframes nh-design-modal{from{opacity:0;scale:.96}to{opacity:1;scale:1}}
 @keyframes nh-design-fade{from{opacity:0}to{opacity:1}}
-@keyframes nh-design-menu{from{opacity:0;scale:.97}to{opacity:1;scale:1}}
+@keyframes nh-design-menu{from{scale:.97}to{scale:1}}
 html.nh-mobile-ux body.nh-clean-active #nh-clean-more[open] .nh-clean-menu{
   transform-origin:top right;animation:nh-design-menu var(--nh-popover) var(--nh-ease-out) both!important;
 }
