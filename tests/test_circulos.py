@@ -74,7 +74,7 @@ with sync_playwright() as p:
             page.locator('#chat-texto-enviar').wait_for()
             page.wait_for_function('!!window.nhChat.scope()')
             page.evaluate('''window.touchTrace=[];
-              for(const t of ['pointerdown','pointerup','pointercancel','click'])document.addEventListener(t,e=>touchTrace.push([e.type,e.target.tagName,e.isPrimary,e.button]),true)''')
+              for(const t of ['pointerdown','pointerup','pointercancel','click'])document.addEventListener(t,e=>touchTrace.push([e.type,e.target.outerHTML.slice(0,110),e.isPrimary,e.button]),true)''')
             page.locator('#janela-chat .vn-mic').tap()
             page.wait_for_timeout(750)
             print('voice state',errors,page.evaluate('''[touchTrace,document.hidden,nhChatMedia.active(),document.querySelector('.nh-media-draft').innerText,document.querySelector('.nh-media-note').innerText]'''),flush=True)

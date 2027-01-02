@@ -24,6 +24,8 @@ window.nhAttachments=(dialog,items)=>{
 window.nhVoice=({mic,panel,limit,activate,valid,clear,notify,send})=>{
  let session,hold,delay;
  mic.classList.add('vn-mic');mic.oncontextmenu=e=>e.preventDefault();
+ // A compatibility click can hit a new control replacing the mic under the finger.
+ mic.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
  function detach(){
   clearTimeout(delay);hold=null;
   window.removeEventListener('pointermove',move,true);window.removeEventListener('pointerup',up,true);window.removeEventListener('pointercancel',cancel,true);
