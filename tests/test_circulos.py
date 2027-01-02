@@ -74,6 +74,34 @@ with sync_playwright() as p:
             page.locator('.im-thread[data-type=Grupos]').tap()
             page.get_by_role('button',name='Tentar novamente',exact=True).tap()
             page.get_by_text('Ainda não há mensagens').wait_for()
+            # Android desktop layout fallback, then pinch zoom and simulated keyboard.
+            def check_fit(tag):
+                page.wait_for_function("""()=>{
+                  const v=visualViewport, d=document.querySelector('#circulos');
+                  const fits=n=>{
+                    const b=n.getBoundingClientRect();
+                    return b.width>8 && b.height>8 && b.x>=v.offsetLeft-2 && b.y>=v.offsetTop-2 &&
+                      b.right<=v.offsetLeft+v.width+2 && b.bottom<=v.offsetTop+v.height+2
+                  };
+                  return fits(d) && fits(d.querySelector('#cc-title')) && fits(d.querySelector('.cc-foot textarea')) &&
+                    fits(d.querySelector('.cc-foot button.primary:not([hidden])')) && fits(d.querySelector('.cc-main .cc-box button'))
+                }""",timeout=4000)
+                page.screenshot(path=str(OUT/f'chat-fit-{tag}.png'))
+            check_fit('empty')
+            page.set_viewport_size({'width':780,'height':1528})
+            page.evaluate("document.body.style.setProperty('zoom','2','important');window.dispatchEvent(new Event('resize'))")
+            check_fit('wide')
+            page.evaluate("document.body.style.removeProperty('zoom')")
+            page.set_viewport_size({'width':390,'height':844})
+            mobile=ctx.new_cdp_session(page)
+            mobile.send('Emulation.setPageScaleFactor',{'pageScaleFactor':1.25})
+            check_fit('pinch')
+            mobile.send('Emulation.setPageScaleFactor',{'pageScaleFactor':1})
+            page.set_viewport_size({'width':360,'height':410})
+            page.get_by_placeholder('Mensagem para o grupo').fill('Teste')
+            check_fit('keyboard')
+            page.set_viewport_size({'width':390,'height':844})
+            mobile.detach()
             page.locator('#circulos>.cc-row>button').first.tap()
             page.locator('.im-thread[data-type=Grupos]').tap()
             page.get_by_placeholder('Mensagem para o grupo').fill('Rascunho')

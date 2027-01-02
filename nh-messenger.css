@@ -123,3 +123,21 @@ html body #circulos #im-info .im-media>*{width:100%;aspect-ratio:1;object-fit:co
 @media(max-width:700px){
  html body #circulos #im-info[open]{width:100vw;height:var(--cc-height,100dvh);max-height:100dvh!important;top:var(--cc-top,0px);bottom:auto;border-radius:0;padding-block:env(safe-area-inset-top) calc(16px + env(safe-area-inset-bottom))!important}
 }
+/* Keep both fixed bars inside the visual viewport, even on a wide layout
+   viewport with CSS zoom, a panned page, or a raised software keyboard. */
+html body #circulos[open][data-fit],
+html body #circulos[data-fit] #im-info[open]{
+ inset:var(--cc-top) auto auto var(--cc-left)!important;margin:0!important;
+ width:var(--cc-width)!important;max-width:var(--cc-width)!important;
+ height:var(--cc-height)!important;max-height:var(--cc-height)!important;
+ min-height:0!important;min-width:0!important;border-radius:0!important;box-sizing:border-box
+}
+html body #cc-sheet[open][data-fit]{
+ inset:calc(var(--cc-top) + var(--cc-height)/2) auto auto calc(var(--cc-left) + var(--cc-width)/2)!important;
+ transform:translate(-50%,-50%)!important;margin:0!important;
+ width:min(460px,calc(var(--cc-width) - 16px))!important;max-height:calc(var(--cc-height) - 16px)!important
+}
+html body #circulos[data-fit] .cc-foot{grid-template-columns:minmax(0,1fr)}
+html body #circulos[data-view=chat] .cc-main>.cc-box:only-of-type,
+html body #circulos[data-view=chat] .cc-main>.cc-row:empty+.cc-box{width:100%;align-self:center}
+html body #circulos[data-view=chat] .cc-main>.cc-box h3{font:600 17px/1.3 system-ui!important}

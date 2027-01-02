@@ -1,15 +1,34 @@
 (()=>{
 'use strict';
 const by=id=>document.getElementById(id),body=document.body,dock=by('nh-dock'),more=by('nh-clean-more'),group=by('circulos');
-const resize=()=>{
+// visualViewport is in layout pixels. Fixed dialogs inherit the site's
+// CSS zoom in Android desktop mode, including when rendered in the top layer.
+const sheet=by('cc-sheet'),root=document.documentElement;
+let fitFrame=0;
+function fitChat(){
+ fitFrame=0;
+ if(!group.open&&!sheet.open)return;
  const v=window.visualViewport;
- if(v&&v.scale===1){
-  group.style.setProperty('--cc-height',v.height+'px');
-  group.style.setProperty('--cc-top',v.offsetTop+'px');
+ const zoom=body.currentCSSZoom||parseFloat(getComputedStyle(body).zoom)||1;
+ const width=(v?.width||innerWidth)/zoom,height=(v?.height||innerHeight)/zoom;
+ const fit=width<=600||root.classList.contains('nh-phone-device');
+ for(const dialog of [group,sheet]){
+  dialog.toggleAttribute('data-fit',fit);
+  if(!fit)continue;
+  for(const [key,value] of Object.entries({width,height,top:(v?.offsetTop||0)/zoom,left:(v?.offsetLeft||0)/zoom})){
+   dialog.style.setProperty('--cc-'+key,value+'px')
+  }
  }
-};
-window.visualViewport?.addEventListener('resize',resize);
-window.visualViewport?.addEventListener('scroll',resize);resize();
+}
+function queueFit(){
+ if(!fitFrame&&(group.open||sheet.open))fitFrame=requestAnimationFrame(fitChat)
+}
+const onOpen=new MutationObserver(fitChat);
+for(const dialog of [group,sheet])onOpen.observe(dialog,{attributes:true,attributeFilter:['open']});
+new MutationObserver(queueFit).observe(root,{attributes:true,attributeFilter:['class','style']});
+window.addEventListener('resize',queueFit);
+window.visualViewport?.addEventListener('resize',queueFit);
+window.visualViewport?.addEventListener('scroll',queueFit);
 let previous=scrollY,frame=0;
 window.addEventListener('scroll',()=>{
  if(frame)return;
