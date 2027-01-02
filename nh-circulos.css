@@ -96,11 +96,11 @@ html body #conteudo-privado #cc-solo[hidden]{display:none!important}
 html body #login-painel .nh-login-symbol{background:transparent!important;color:var(--nh-quality-accent)!important;width:96px;height:78px}
 html body #login-painel .nh-login-symbol svg{width:96px}
 html body[data-interface="vidro"]:has(#login-painel:not([hidden])) #login-painel{padding:clamp(20px,5vw,36px)!important;margin:clamp(20px,8vh,90px) auto 90px!important;border-radius:26px!important}
-html body #login-painel :is(#nh-mail,#login-google),html body #conteudo-configuracoes #nh-security{
+html body #login-painel #login-google,html body #conteudo-configuracoes #nh-security{
  display:block!important;width:100%!important;max-width:340px!important;min-height:52px!important;box-sizing:border-box;
  padding:12px 16px!important;border-radius:18px!important;margin:10px auto!important;font:650 16px system-ui!important;
 }
-html body #login-painel #nh-mail,html body #conteudo-configuracoes #nh-security{background:var(--nh-quality-paper)!important;color:var(--nh-quality-ink)!important;border:1px solid var(--nh-quality-border)!important}
+html body #conteudo-configuracoes #nh-security{background:var(--nh-quality-paper)!important;color:var(--nh-quality-ink)!important;border:1px solid var(--nh-quality-border)!important}
 html body #login-painel .nh-link{min-height:44px;color:var(--nh-quality-ink)!important;border:none!important;background:none!important;box-shadow:none!important;text-decoration:underline;font-size:14px!important}
 html body :is(#cc-sheet,#nh-access) [role=status]:empty{display:none}
 html body #nh-access[open]{display:block!important}

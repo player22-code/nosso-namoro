@@ -24,22 +24,6 @@ function privacy(){
  h('Compras e suporte'),p('Confira o valor, o produto e o provedor antes de confirmar uma compra. O registro de despesas entre amigos não transfere dinheiro. Para solicitar revisão de uma compra ou reembolso, entre na conta e use Segurança e dados → Solicitar atendimento. Guarde seu comprovante.'),
  h('Seus dados'),p('Em Configurações → Segurança e dados, você pode registrar pedidos de acesso e exclusão para análise manual. A exclusão de um item da interface pode não apagar cópias, backups ou arquivos imediatamente.'))
 }
-const mail=button('Continuar com e-mail',()=>{
- const n=mk('input','');n.type='email';n.autocomplete='email';n.placeholder='Seu e-mail';n.required=true;n.setAttribute('aria-label','Seu e-mail');
- const send=button('Enviar link de acesso',async()=>{
-  if(!n.reportValidity())return;
-  if(Date.now()<Number(sessionStorage.getItem('nh-mail-cooldown')))throw Error('Aguarde um minuto antes de solicitar outro link.');
-  const {error}=await db.auth.signInWithOtp({email:n.value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});
-  if(error)throw Error('Não foi possível enviar o link. Confira o endereço e tente novamente mais tarde.');
-  sessionStorage.setItem('nh-mail-cooldown',Date.now()+60000);localStorage.setItem('nh-last-login','email');open('Confira seu e-mail',p('Procure o link de acesso, inclusive na pasta de spam. Abra o link neste navegador.'));
- },true);
- n.onkeydown=e=>{if(e.key==='Enter')send.click()};
- open('Entrar por e-mail',p('Use o link enviado ao seu e-mail. Não é preciso definir uma senha.'),n,send);n.focus();
-});
-mail.id='nh-mail';$('login-google').after(mail);
-$('login-google').addEventListener('click',()=>localStorage.setItem('nh-last-login','google'));
-const last=localStorage.getItem('nh-last-login');
-if(last)$('login-painel').querySelector('.nh-login-note').textContent='Último método usado · '+(last==='email'?'E-mail':'Google');
 const info=button('Privacidade e uso',privacy);info.className='nh-link';$('login-painel').append(info);
 const check=async promise=>{const {data,error}=await promise;if(error)throw error;return data};
 async function requests(){
