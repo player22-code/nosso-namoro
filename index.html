@@ -5,6 +5,29 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
 <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="description" content="Um espaço privado para casais guardarem lembranças, conversarem, cuidarem do pet e planejarem momentos juntos."><meta property="og:title" content="Nossa História"><meta property="og:description" content="Um cantinho para construir nossa história juntos."><meta property="og:image" content="https://player22-code.github.io/nosso-namoro/nh-app-icon.png"><meta property="og:type" content="website"><meta property="og:url" content="https://player22-code.github.io/nosso-namoro/"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<style>
+html[data-starting]{background:#fff7f9!important;overflow:hidden!important}
+html[data-starting] body{opacity:0!important;pointer-events:none!important}
+html[data-starting]::after{
+ content:"Nossa História";position:fixed;inset:0;display:grid;place-items:center;
+ background:#fff7f9;color:#7b3857;font:600 26px Georgia,serif;letter-spacing:-.6px;
+ z-index:2147483647;pointer-events:auto
+}
+@media(prefers-color-scheme:dark){
+ html[data-starting],html[data-starting]::after{background:#1e151e!important;color:#ffd9e5}
+}
+</style>
+<script>
+(()=>{
+ const root=document.documentElement;
+ root.setAttribute('data-starting','');
+ const timer=setTimeout(()=>window.nhStarted(),18000);
+ window.nhStarted=()=>{
+  clearTimeout(timer);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>root.removeAttribute('data-starting')))
+ };
+})();
+</script>
 <meta name="nh-release" content="20261231-icons-layout"><script id="nh-phone-viewport">/* Detect physical phones even when an embedded browser requests the desktop viewport. */
 (()=>{'use strict';
  const root=document.documentElement,meta=document.querySelector('meta[name="viewport"]');
@@ -1205,7 +1228,7 @@ body[data-interface="vidro"] section,body[data-interface="vidro"] .aba-btn{trans
  <button id="voz-altofalante" type="button">Ativar áudio</button><audio id="voz-audio-remoto" autoplay playsinline></audio>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="nh-core-1.js?v=20270101-uid"></script>
+<script src="nh-core-1.js?v=20270102-start"></script>
 <!-- BLOQUEIO DE JOGOS EM ANDAMENTO -->
 <script>
 (function () {

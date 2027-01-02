@@ -18,6 +18,37 @@ with sync_playwright() as p:
     if os.getenv("CHROMIUM_PATH"):
         launch["executable_path"] = os.environ["CHROMIUM_PATH"]
     browser = p.chromium.launch(**launch)
+    # A restored session must never show the onboarding modal, even when slow.
+    for mode in ['casal','solo','guest','new']:
+        ctx=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,service_workers='block')
+        boot=ctx.new_page()
+        fx=MOCK.replace('getSession:async()=>({data:', 'getSession:async()=> (await new Promise(r=>setTimeout(r,220)),{data:')
+        if mode=='solo':
+            fx=fx.replace("modo:'casal'","modo:'solo',solo_story_id:'example-solo'")
+        if mode=='guest':
+            fx=fx.replace("session:{user:{id:uid,email:'test@example.invalid'},access_token:'test-token'}","session:null")
+        if mode=='new':
+            fx=fx.replace("modo:'casal'","modo:null").replace("minhas_historias:[{","minhas_historias:[],ignored:[{")
+        boot.add_init_script(fx)
+        boot.route('https://**/*',lambda r:r.fulfill(status=204,body=''))
+        boot.add_init_script("""window.flashes=[];
+        function sample(){
+          if(!document.body)return requestAnimationFrame(sample);
+          if(document.documentElement.hasAttribute('data-starting')){
+            if(getComputedStyle(document.body).opacity!=='0')flashes.push('visible');
+            if(document.getElementById('janela-configuracoes')?.hidden===false)flashes.push('settings');
+            requestAnimationFrame(sample)
+          }
+        }requestAnimationFrame(sample)""")
+        boot.goto(BASE,wait_until='domcontentloaded')
+        boot.wait_for_function("!document.documentElement.hasAttribute('data-starting')",timeout=8000)
+        assert boot.locator('#login-painel').is_visible()==(mode=='guest'),mode
+        assert boot.locator('#janela-configuracoes').is_visible()==(mode=='new'),mode
+        if mode in ('casal','solo'):
+            assert not boot.evaluate('flashes'),mode
+            assert boot.locator('#historia-painel').is_visible(),mode
+        ctx.close()
+        print('PASS startup',mode,flush=True)
     for width, height, reduce in [(320, 800, False), (390, 844, False), (430, 920, True), (1366, 900, False)]:
         mobile = width < 600
         context = browser.new_context(
