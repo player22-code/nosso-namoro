@@ -147,6 +147,7 @@ function clearInfo(){
  info.replaceChildren()
 }
 info.onclose=()=>{if(!info.open){clearInfo();markSeen()}};
+info.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing){e.preventDefault();info.close()}});
 function groupInfo(section='Membros'){
  if(tab!=='Chat'||!room)return;
  clearInfo();
@@ -162,7 +163,7 @@ function groupInfo(section='Membros'){
  }
  info.append(head,avatar,heading(g.title),label('Grupo · '+count+(count===1?' membro':' membros')),actions,tabs);
  if(section==='Membros'){
-  if(admin())info.append(button('＋ Adicionar membros',()=>{
+  if(admin())info.append(button('+ Adicionar membros',()=>{
    modal('Adicionar membros',label('Convide uma pessoa por vez. Cada participante entra com a própria conta e escolhe seu apelido.'),
     button('Convidar via link',async()=>{const {token}=await act('invite');invite(token)},'primary'),
     button('Gerenciar convites',()=>{sheet.close();go('Pessoas')}))
