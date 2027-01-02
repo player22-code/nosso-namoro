@@ -171,14 +171,22 @@ with sync_playwright() as p:
         print('Tapped',name,'active',page.locator('.cc-nav [aria-current=page]').inner_text(),flush=True)
         page.wait_for_function("name=>document.querySelector('.cc-nav [aria-current=page]')?.textContent===name",arg=name,timeout=3000)
     print('PASS touch scrolling, incremental chat, 50 messages and tab switches with 4x CPU slowdown')
+    page.evaluate("""()=>{
+      const s=JSON.parse(localStorage.fixture);
+      s.posts.push({...s.posts[0],id:'new-reply',author:s.members[1].id,nick:'Bia',body:'Resposta nova',created:new Date(Date.now()+2000).toISOString()});
+      s.rev++;localStorage.fixture=JSON.stringify(s)
+    }""")
     page.locator('#circulos>.cc-row>button').first.click()
     page.locator('.im-thread[data-type=Grupos]').wait_for()
+    page.get_by_role('button',name='Não lidas',exact=True).tap()
+    assert page.locator('.im-thread[data-type=Grupos] .im-counter').inner_text()=='1'
     page.screenshot(path=str(OUT/'inbox.png'))
     page.locator('.im-search').fill('café')
     assert page.locator('.im-thread:visible').count()==1
     page.locator('#im-style').select_option('blue')
     page.locator('.im-thread:visible').click()
     page.locator('.cc-bubble').first.wait_for()
+    page.locator('.im-unread').wait_for()
     page.screenshot(path=str(OUT/'blue.png'))
     rect=page.locator('.cc-bubble p').last.bounding_box()
     for i in range(7):
