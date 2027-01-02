@@ -7,6 +7,13 @@ OUT.mkdir(exist_ok=True,parents=True)
 fixture=Path('tests/ux-mock.js').read_text().replace('window.supabase={',"""
 const baseRpc=client.rpc;
 client.rpc=async (method,args)=>{
+ if(method==='nh_uid'){
+  const {op,p}=args;
+  if(op==='me')return {data:{number:'1',invites:window.pendingUID?[{id:'demo',title:'Café',sender:'Bia',number:'2'}]:[],requests:{}}};
+  if(op==='search')return {data:p.number==='2'?{name:'Bia',number:'2'}:{error:'Pessoa não encontrada.'}};
+  if(op==='decline')window.pendingUID=false;
+  window.lastUid={op,p};return {data:{}}
+ }
  if(method!=='nh_circulos')return baseRpc(method,args);
  return navigator.locks.request('fixture-circles',()=>{
  const {op,p}=args,s=JSON.parse(localStorage.getItem('fixture')||'{"members":[],"posts":[],"signals":[],"rev":1}');
@@ -49,13 +56,24 @@ with sync_playwright() as p:
         else:
             page.locator('#nh-home-preview').wait_for()
         if i==0:
+            page.evaluate('window.pendingUID=true')
             page.locator('#abrir-chat').click()
+            page.locator('#uid-inbox').get_by_text('Meu ID · 1').wait_for()
+            page.locator('#uid-inbox').get_by_text('Convite · Café',exact=False).click()
+            page.get_by_role('button',name='Recusar convite').click()
+            page.locator('#uid-inbox').get_by_text('Buscar por ID').click()
+            page.get_by_placeholder('ID da pessoa').fill('2')
+            page.locator('#cc-sheet').get_by_text('Buscar',exact=True).tap()
+            page.locator('#cc-sheet').get_by_text('Bia · ID 2').wait_for()
+            page.get_by_role('button',name='Enviar pedido de namoro').tap()
+            assert page.evaluate("window.lastUid.op==='couple'&&window.lastUid.p.number==='2'")
+            page.locator('#cc-sheet').get_by_text('Fechar',exact=True).click()
             page.locator('.im-thread').first.wait_for()
-            page.locator('#im-style').select_option('blue')
+            page.locator('#im-style').select_option('dark')
             page.locator('.im-thread').first.click()
             page.locator('#chat-texto-enviar').wait_for()
             page.locator('#cc-strip button').click()
-            page.locator('#im-style').select_option('green')
+            page.locator('#im-style').select_option('light')
             page.get_by_role('button',name='+ Criar círculo',exact=True).click()
             page.get_by_placeholder('Nome do círculo').fill('Turma do café')
         else:
@@ -106,6 +124,13 @@ with sync_playwright() as p:
             page.locator('.im-thread[data-type=Grupos]').tap()
             page.get_by_placeholder('Mensagem para o grupo').fill('Rascunho')
             page.locator('#cc-title').tap()
+            page.locator('#im-info .im-add').tap()
+            page.locator('#cc-sheet').get_by_text('Convidar por ID',exact=True).tap()
+            page.get_by_placeholder('ID da pessoa').fill('2')
+            page.locator('#cc-sheet').get_by_text('Buscar',exact=True).tap()
+            page.locator('#cc-sheet').get_by_text('Convidar para o grupo',exact=True).tap()
+            assert page.evaluate("window.lastUid.op==='invite'&&window.lastUid.p.room==='sample'&&window.lastUid.p.number==='2'")
+            page.locator('#cc-sheet').get_by_text('Fechar',exact=True).click()
             page.locator('#im-info .im-add').tap()
             page.get_by_role('button',name='Convidar via link').tap()
             assert '#circulo=' in page.get_by_label('Link de convite',exact=True).input_value()
@@ -211,11 +236,12 @@ with sync_playwright() as p:
     page.screenshot(path=str(OUT/'inbox.png'))
     page.locator('.im-search').fill('café')
     assert page.locator('.im-thread:visible').count()==1
-    page.locator('#im-style').select_option('blue')
+    page.locator('#im-style').select_option('dark')
     page.locator('.im-thread:visible').click()
     page.locator('.cc-bubble').first.wait_for()
     page.locator('.im-unread').wait_for()
-    page.screenshot(path=str(OUT/'blue.png'))
+    assert page.locator('#circulos').evaluate("n=>getComputedStyle(n).backgroundColor")=='rgb(16, 25, 30)'
+    page.screenshot(path=str(OUT/'dark.png'))
     rect=page.locator('.cc-bubble p').last.bounding_box()
     for i in range(7):
         cdp.send('Input.dispatchTouchEvent',{'type':'touchStart' if i==0 else 'touchMove','touchPoints':[{'x':rect['x']+8+i*12,'y':rect['y']+10}]})

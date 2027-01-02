@@ -84,7 +84,7 @@ const icon=(key,t,fn)=>glyph(button('',fn),key,t);
 const privateChat=$('janela-chat'),launcher=$('abrir-chat');
 const skin=key=>{document.documentElement.dataset.im=key;try{localStorage.setItem('nh-im',key)}catch{}};
 let saved;try{saved=localStorage.getItem('nh-im')}catch{}
-skin(saved==='blue'?'blue':'green');
+skin(['blue','dark'].includes(saved)?'dark':'light');
 const chatBtn=icon('back','Voltar às conversas',()=>{$('chat-fechar').click();return launch()});
 const strip=line(chatBtn);strip.id='cc-strip';$('chat-cabecalho').prepend(strip);
 launcher.addEventListener('click',ev=>{
@@ -165,6 +165,7 @@ function groupInfo(section='Membros'){
  if(section==='Membros'){
   if(admin())info.append(button('+ Adicionar membros',()=>{
    modal('Adicionar membros',label('Convide uma pessoa por vez. Cada participante entra com a própria conta e escolhe seu apelido.'),
+    button('Convidar por ID',()=>searchPerson(room),'primary'),button('Convites por ID enviados',pendingSent),
     button('Convidar via link',async()=>{const {token}=await act('invite');invite(token)},'primary'),
     button('Gerenciar convites',()=>{sheet.close();go('Pessoas')}))
   },'im-add'));
@@ -235,6 +236,84 @@ window.addEventListener('nh-sessao',e=>{if(e.detail&&inviteLink)setTimeout(()=>{
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dlg.open&&room)refresh()});
 const get=id=>state.members?.find(m=>m.id===id),name=id=>get(id)?.nick||'Ex-participante',self=()=>get(user),admin=()=>['owner','admin'].includes(self()?.role);
 const paired=(m,key='pair')=>m?.[key]&&get(m[key])?.[key]===m.id?get(m[key]):null;
+async function numberApi(op,p={}){
+ const account=uid();
+ if(!account)throw Error('Entre na sua conta.');
+ const {data,error}=await db.rpc('nh_uid',{op,p});
+ if(account!==uid())throw Error('Conta alterada.');
+ if(error||!data||data.error)throw Error(error?.message||data?.error||'Não foi possível carregar o ID.');
+ return data
+}
+function searchPerson(group=null){
+ const input=field('ID da pessoa','text','',18),result=el('div',null,'uid-result');
+ input.inputMode='numeric';input.autocomplete='off';
+ const find=button('Buscar',async()=>{
+  const number=input.value.trim().replace(/^#/,'');
+  if(!/^[1-9][0-9]{0,17}$/.test(number))throw Error('Informe apenas o número do ID.');
+  sheet.querySelector('[role=status]').textContent='';result.replaceChildren();
+  const person=await numberApi('search',{number});
+  if(!result.isConnected||input.value.trim().replace(/^#/,'')!==number)return;
+  const name=person.name+' · ID '+person.number;
+  result.append(heading(name));
+  if(person.self){result.append(label('Este é o seu perfil.'));return}
+  const send=button(group?'Convidar para o grupo':'Enviar pedido de namoro',async()=>{
+   await numberApi(group?'invite':'couple',{number,room:group});
+   if(!group)carregarPedidos().catch(()=>{});
+   if(result.isConnected)modal('Convite enviado',label(group?'O convite para '+name+' vale por 48 horas. A pessoa entra quando aceitar.':'Aguarde a resposta de '+name+'. Você pode cancelar o pedido nas configurações.'))
+  },'primary');
+  result.append(label(group?'Grupo · '+state.group.title:'A história do casal começa quando a outra pessoa aceitar.'),send)
+ },'primary');
+ input.oninput=()=>result.replaceChildren();
+ input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();find.click()}};
+ modal(group?'Convidar por ID':'Buscar pessoa por ID',input,find,result);input.focus()
+}
+async function pendingSent(){
+ const sent=await numberApi('sent',{room});
+ modal('Convites por ID',...(sent.length?sent.map(i=>line(label('ID '+i.number),button('Cancelar convite',async()=>{
+  await numberApi('cancel',{id:i.id});await pendingSent()
+ }))):[label('Nenhum convite pendente.')]))
+}
+function reviewInvite(i){
+ const nick=field('Seu apelido','text','',32);
+ modal(i.title,label(i.sender+' · ID '+i.number+' convidou você para este grupo. Seu apelido ficará visível aos participantes.'),nick,
+  button('Aceitar convite',async()=>{
+   const data=await numberApi('accept',{id:i.id,nick:nick.value});
+   sheet.close();if(!dlg.open){user=uid();dlg.showModal()}
+   await enter(data.id,true,i.title);updateNumbers()
+  },'primary'),button('Recusar convite',async()=>{
+   await numberApi('decline',{id:i.id});sheet.close();updateNumbers()
+  }))
+}
+const accountPanel=el('div',null,'uid-panel');
+$('config-secao-conectar').querySelector('h2').after(accountPanel);
+function renderNumbers(panel,data){
+ const copy=button('Meu ID · '+data.number,async(e,b)=>{
+  await navigator.clipboard.writeText(data.number);b.textContent='ID copiado · '+data.number
+ });
+ copy.title='Copiar meu ID';
+ panel.replaceChildren(line(copy,button('Buscar por ID',()=>searchPerson())));
+ for(const i of data.invites)panel.append(button('Convite · '+i.title+' — '+i.sender,()=>reviewInvite(i),'primary'))
+}
+let idSeq=0;
+async function updateNumbers(){
+ const seq=++idSeq,account=uid();if(!account)return;
+ try{
+  const data=await numberApi('me');
+  if(seq!==idSeq||uid()!==account)return;
+  renderNumbers(accountPanel,data);
+  const inbox=$('uid-inbox');if(inbox)renderNumbers(inbox,data);
+  for(const row of $('solicitacoes').children){
+   const num=data.requests?.[row.dataset.request];
+   if(num&&!row.querySelector('.uid-request'))row.prepend(el('small','ID '+num,'uid-request'))
+  }
+ }catch(e){
+  if(seq!==idSeq||uid()!==account)return;
+  for(const panel of [accountPanel,$('uid-inbox')])if(panel)panel.replaceChildren(button('Recarregar meu ID',updateNumbers))
+ }
+}
+window.nhUpdateNumbers=updateNumbers;
+window.addEventListener('nh-sessao',()=>{idSeq++;accountPanel.replaceChildren();if(sheet.open)sheet.close()});
+if(uid())updateNumbers();
 function create(){
  const nick=field('Seu apelido','text','',32),title=field('Nome do círculo','text','',48);
  modal('Criar círculo',labeled('Nome do círculo',title),labeled('Seu apelido no grupo',nick),label('Só entra quem aceitar um convite. Fotos e conversas privadas permanecem separadas.'),
@@ -257,7 +336,7 @@ inviteLink=inviteLink||sessionStorage.getItem('nhPendingCircle')||'';
 async function list(){
  stop();display('inbox');title.textContent='Conversas';back.hidden=true;dlg.dataset.theme='rosa';
  const q=field('Pesquisar conversas','search'),filters=line(),cards=box(),empty=label('Nenhuma conversa encontrada.'),loading=label('Buscando grupos…');
- const view=select('Visual do chat',[['green','WhatsApp'],['blue','Telegram']],document.documentElement.dataset.im);
+ const view=select('Visual do chat',[['light','Claro'],['dark','Escuro']],document.documentElement.dataset.im);
  view.onchange=()=>skin(view.value);view.id='im-style';title.after(view);
  q.className='im-search';cards.className='im-list';filters.className='im-filters';
  let filter='Todas';
@@ -269,7 +348,9 @@ async function list(){
  }
  q.oninput=apply;
  for(const t of ['Todas','Não lidas','Privadas','Grupos'])filters.append(button(t,()=>{filter=t;apply()}));
- main.append(q,filters,cards,loading,empty,line(button('+ Criar círculo',create,'primary'),button('Usar convite',join)));
+ const panel=el('div',null,'uid-panel');panel.id='uid-inbox';
+ main.append(q,filters,panel,cards,loading,empty,line(button('+ Criar círculo',create,'primary'),button('Usar convite',join)));
+ updateNumbers();
  function add(name,preview,meta,type,fn,avatar,metaData={}){
   const b=button('',fn,'im-thread'),a=el('span',null,'im-avatar');
   if(avatar)a.append(avatar);else a.textContent=name.slice(0,1).toUpperCase();
@@ -414,6 +495,7 @@ function draw(){
 function people(){
  main.append(heading('Participantes'),label('Escolham um ao outro para aparecer como casal ou dupla. A dupla de jogo termina ao revelar a rodada.'));
  if(admin()){
+  main.append(line(button('Convidar por ID',()=>searchPerson(room)),button('Convites por ID enviados',pendingSent)));
   main.append(button('+ Gerar convite',async()=>{const {token}=await act('invite');invite(token)},'primary'));
   for(const token of state.invites||[])main.append(line(button('Convite '+token.slice(0,6),()=>invite(token)),button('Revogar',()=>act('revoke',{token}))));
  }
