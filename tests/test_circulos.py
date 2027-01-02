@@ -72,6 +72,23 @@ with sync_playwright() as p:
             page.locator('#im-style').select_option('dark')
             page.locator('.im-thread').first.click()
             page.locator('#chat-texto-enviar').wait_for()
+            page.locator('#janela-chat .vn-mic').tap()
+            page.locator('.vn-pause').wait_for()
+            page.wait_for_timeout(1350)
+            page.locator('.vn-pause').tap()
+            page.screenshot(path=str(OUT/'voice-private.png'))
+            page.locator('.vn-wave audio').evaluate('a=>a.play()')
+            page.wait_for_function("document.querySelector('.vn-wave audio').currentTime>0.1")
+            page.locator('.vn-resume').tap()
+            page.wait_for_timeout(1150)
+            page.evaluate('''window.oldSend=window.nhChat.sendMedia;window.nhChat.sendMedia=async d=>{
+                const ctx=new AudioContext();
+                window.voiceDuration=(await ctx.decodeAudioData(await d.blob.arrayBuffer())).duration;
+                ctx.close()
+            }''')
+            page.locator('.vn-send').tap()
+            page.wait_for_function("window.voiceDuration>2")
+            page.evaluate('window.nhChat.sendMedia=window.oldSend')
             page.locator('#cc-strip button').click()
             page.locator('#im-style').select_option('light')
             page.get_by_role('button',name='+ Criar círculo',exact=True).click()
@@ -92,6 +109,24 @@ with sync_playwright() as p:
             page.locator('.im-thread[data-type=Grupos]').tap()
             page.get_by_role('button',name='Tentar novamente',exact=True).tap()
             page.get_by_text('Ainda não há mensagens').wait_for()
+            page.locator('#circulos [title="Anexar"]').tap()
+            page.locator('.vn-grid .vn-poll').wait_for()
+            page.screenshot(path=str(OUT/'attachments.png'))
+            page.get_by_role('button',name='Cancelar',exact=True).tap()
+            for dx,dy in [(-100,0),(0,-80)]:
+                rect=page.locator('#circulos .vn-mic').bounding_box()
+                x,y=rect['x']+20,rect['y']+20
+                page.mouse.move(x,y)
+                page.mouse.down()
+                page.locator('.vn-hint').wait_for()
+                page.mouse.move(x+dx,y+dy,steps=6)
+                page.mouse.up()
+                if dy:
+                    page.locator('.vn-pause').wait_for()
+                    page.screenshot(path=str(OUT/'voice-group.png'))
+                    page.locator('.vn-delete').tap()
+                page.locator('#circulos .vn-mic').wait_for()
+                assert not page.evaluate("JSON.parse(localStorage.fixture).posts.length")
             # Android desktop layout fallback, then pinch zoom and simulated keyboard.
             def check_fit(tag):
                 page.wait_for_function("""()=>{
