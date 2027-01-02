@@ -35,7 +35,7 @@ for(const event of ['pointerup','pointercancel','pointerleave','pointermove'])do
 dock.addEventListener('click',e=>{if(held&&e.isTrusted){held=false;e.preventDefault();e.stopImmediatePropagation()}},true);
 let start;
 group.addEventListener('touchstart',e=>{
- start=e.touches.length===1&&!e.target.closest('.cc-bubble,canvas,input,button,select,textarea,video,audio,a,nav,.cc-map,.cc-videos')?e.touches[0]:null;
+ start=e.touches.length===1&&!e.target.closest('#im-info,.cc-bubble,canvas,input,button,select,textarea,video,audio,a,nav,.cc-map,.cc-videos')?e.touches[0]:null;
 },{passive:true});
 group.addEventListener('touchend',e=>{
  if(!start||e.touches.length)return;
@@ -45,7 +45,7 @@ group.addEventListener('touchend',e=>{
  const tabs=[...group.querySelectorAll('.cc-nav button')],i=tabs.findIndex(t=>t.getAttribute('aria-current')==='page');
  if(i<0)return;
  if(dx>0&&edge){if(!group.querySelector('.cc-live video'))group.querySelector('button').click();return}
- if(group.querySelector('textarea')?.value||group.querySelector('canvas')||tabs[i].textContent==='Ajustes')return;
+ if(group.dataset.view==='chat'||group.querySelector('textarea')?.value||group.querySelector('canvas')||tabs[i].textContent==='Ajustes')return;
  tabs[i+(dx<0?1:-1)]?.click();
 },{passive:true});
 })();

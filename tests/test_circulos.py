@@ -16,8 +16,9 @@ client.rpc=async (method,args)=>{
   s.members.push({id:uid,nick:p.nick,role:op==='create'?'owner':'member',online:true,points:0,visits:0,decor:'rose',x:50,y:50});
   s.rev++;data={id:'sample'};
  }
+ if(op==='invite')data={token:'a'.repeat(36)};
  if(op==='preview')data={title:'Turma do café'};
- if(op==='list')data=me?[{id:'sample',title:'Turma do café',count:s.members.length}]:[];
+ if(op==='list')data=me?[{id:'sample',title:'Turma do café',count:s.members.length,last:s.posts.at(-1)?.body,sent:s.posts.at(-1)?.created,unread:s.posts.filter(x=>x.author!==uid&&x.created>(p.seen?.sample||'')).length}]:[];
  if(op==='read'&&window.failOnce){window.failOnce=false;return {data:null,error:{message:'Sem conexão'}}}
  if(op==='read')data={members:s.members,rev:s.rev,...(p.rev===s.rev?{}:{group:{id:'sample',title:'Turma do café',pet:'Pipoca',care:5,theme:'rosa'},posts:s.posts})};
  if(op==='post'){s.posts.push({id:crypto.randomUUID(),author:uid,nick:me.nick,created:new Date().toISOString(),kind:p.kind,body:p.text,reactions:{},votes:{},extra:{options:p.options}});s.rev++}
@@ -72,11 +73,20 @@ with sync_playwright() as p:
             page.evaluate("window.failOnce=true")
             page.locator('.im-thread[data-type=Grupos]').tap()
             page.get_by_role('button',name='Tentar novamente',exact=True).tap()
-            page.locator('.cc-hero').wait_for()
+            page.get_by_text('Ainda não há mensagens').wait_for()
             page.locator('#circulos>.cc-row>button').first.tap()
             page.locator('.im-thread[data-type=Grupos]').tap()
-            page.locator('.cc-hero').wait_for()
-            page.get_by_role('button',name='Enviar a primeira mensagem').tap()
+            page.get_by_placeholder('Mensagem para o grupo').fill('Rascunho')
+            page.locator('#cc-title').tap()
+            page.locator('#im-info .im-add').tap()
+            page.get_by_role('button',name='Convidar via link').tap()
+            assert '#circulo=' in page.get_by_label('Link de convite',exact=True).input_value()
+            page.locator('#cc-sheet').get_by_text('Fechar',exact=True).click()
+            page.locator('#im-info').get_by_text('Mídias',exact=True).tap()
+            page.get_by_text('Nenhuma foto ou vídeo ainda.').wait_for()
+            page.locator('#im-info').get_by_text('Configurações',exact=True).tap()
+            page.get_by_label('Voltar ao chat').tap()
+            assert page.locator('.cc-foot textarea').input_value()=='Rascunho'
             page.get_by_text('Ainda não há mensagens').wait_for()
             page.get_by_role('button',name='Ver atividades do grupo').tap()
             page.locator('.cc-grid').wait_for()
@@ -147,6 +157,15 @@ with sync_playwright() as p:
             steady=n.scrollTop===y?steady+1:0;y=n.scrollTop;
         }
     }''')
+    y=page.locator('.cc-main').evaluate('n=>n.scrollTop')
+    page.locator('#circulos>.cc-row>.im-avatar').tap()
+    assert page.locator('.im-member').count()==4
+    page.screenshot(path=str(OUT/'members.png'))
+    page.get_by_placeholder('Pesquisar membros').fill('Bia')
+    assert page.locator('.im-member:visible').count()==1
+    page.keyboard.press('Escape')
+    page.locator('#im-info').wait_for(state='hidden')
+    assert abs(page.locator('.cc-main').evaluate('n=>n.scrollTop')-y)<2
     for name in ['Vila','Início','Pessoas','Chat','Agenda','Vila','Chat','Início']:
         touch_tab(name)
         print('Tapped',name,'active',page.locator('.cc-nav [aria-current=page]').inner_text(),flush=True)

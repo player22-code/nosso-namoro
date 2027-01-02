@@ -130,7 +130,12 @@ area.addEventListener('scroll',markRead,{passive:true});input.addEventListener('
 new MutationObserver(()=>{if(visible()){catchup();refreshAux();markRead()}}).observe(by('janela-chat'),{attributes:true,attributeFilter:['hidden']});
 window.addEventListener('online',()=>{if(chatHistoriaId)catchup()});document.addEventListener('visibilitychange',()=>{if(visible()){catchup();markRead()}});
 setInterval(()=>{if(visible()){refreshAux();markRead();if(!connected)catchup()}},6000);
-window.nhChat={preview:()=>{
+window.nhChat={summary:()=>{
+ const c=scope();if(!c||searchMode)return {};
+ const list=[...rows.values()].filter(x=>x.story_id===c.story);
+ const read=readLast||receipts.find(r=>r.user_id===usuario?.id)?.read_at;
+ return {sent:list.map(x=>x.created_at).sort().at(-1),unread:read?list.filter(x=>x.sender_id!==usuario?.id&&Date.parse(x.created_at)>Date.parse(read)).length:0}
+},preview:()=>{
  const c=scope();if(!c||searchMode)return '';
  const m=[...rows.values()].filter(x=>x.story_id===c.story).sort((a,b)=>b.created_at.localeCompare(a.created_at))[0];
  return String(m?.content||'').slice(0,65)
