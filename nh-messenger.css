@@ -171,3 +171,8 @@ html body :is(#cc-sheet,dialog).vn-sheet[open]{
 html body :is(#cc-sheet,dialog).vn-sheet .vn-grid button{flex-direction:column;background:transparent!important;font-size:13px!important}
 .vn-grid svg{color:#2977df;border-radius:16px;background:var(--im-soft);padding:12px;box-sizing:content-box}
 .vn-camera svg{color:#dd3e74}.vn-poll svg{color:#bf801a}.vn-event svg{color:#009677}
+html body #cc-sheet.vn-sheet[open][data-fit]{
+ inset:calc(var(--cc-top) + var(--cc-height)) auto auto var(--cc-left)!important;
+ transform:translateY(-100%)!important;margin:0!important;width:var(--cc-width)!important;max-width:var(--cc-width)!important
+}
+html body :is(#cc-sheet,dialog).vn-sheet .vn-grid svg{box-sizing:content-box!important;width:22px!important;height:22px!important}

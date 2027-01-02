@@ -112,6 +112,14 @@ with sync_playwright() as p:
             page.get_by_text('Ainda não há mensagens').wait_for()
             page.locator('#circulos [title="Anexar"]').tap()
             page.locator('.vn-grid .vn-poll').wait_for()
+            page.wait_for_function('''()=>{
+                const items=[...document.querySelectorAll('.vn-grid button')],v=visualViewport;
+                return items.length===4 && items.every(b=>{
+                    const r=b.getBoundingClientRect();
+                    return r.left>=v.offsetLeft-1 && r.right<=v.offsetLeft+v.width+1 &&
+                      r.top>=v.offsetTop-1 && r.bottom<=v.offsetTop+v.height+1 && r.width>=44 && r.height>=44
+                })
+            }''')
             page.screenshot(path=str(OUT/'attachments.png'))
             page.get_by_role('button',name='Cancelar',exact=True).tap()
             for dx,dy in [(-100,0),(0,-80)]:
