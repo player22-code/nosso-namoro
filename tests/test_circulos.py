@@ -5,6 +5,11 @@ from playwright.sync_api import sync_playwright
 OUT=Path(os.getenv("NH_SCREENSHOTS","/tmp/groups"))
 OUT.mkdir(exist_ok=True,parents=True)
 fixture=Path('tests/ux-mock.js').read_text().replace('window.supabase={',"""
+const store=client.storage.from;
+client.storage.from=name=>name!=='nh-circulos'?store(name):{
+ ...store(name),upload:async(key,data)=>{window.voiceSample=data;return {error:null}},
+ download:async key=>({data:window.voiceSample})
+};
 const baseRpc=client.rpc;
 client.rpc=async (method,args)=>{
  if(method==='nh_uid'){
@@ -28,7 +33,7 @@ client.rpc=async (method,args)=>{
  if(op==='list')data=me?[{id:'sample',title:'Turma do café',count:s.members.length,last:s.posts.at(-1)?.body,sent:s.posts.at(-1)?.created,unread:s.posts.filter(x=>x.author!==uid&&x.created>(p.seen?.sample||'')).length}]:[];
  if(op==='read'&&window.failOnce){window.failOnce=false;return {data:null,error:{message:'Sem conexão'}}}
  if(op==='read')data={members:s.members,rev:s.rev,...(p.rev===s.rev?{}:{group:{id:'sample',title:'Turma do café',pet:'Pipoca',care:5,theme:'rosa'},posts:s.posts})};
- if(op==='post'){s.posts.push({id:crypto.randomUUID(),author:uid,nick:me.nick,created:new Date().toISOString(),kind:p.kind,body:p.text,reactions:{},votes:{},extra:{options:p.options}});s.rev++}
+ if(op==='post'){s.posts.push({id:crypto.randomUUID(),author:uid,nick:me.nick,created:new Date().toISOString(),kind:p.kind,body:p.text,reactions:{},votes:{},extra:{options:p.options,file:p.file,reply:p.target}});s.rev++}
  if(op==='call'){me.call=crypto.randomUUID();me.video=p.video;data={id:me.call}}
  if(op==='exit')me.call=null;
  if(op==='signal')s.signals.push({id:s.signals.length+1,src:p.session,dst:p.target,data:p.packet});
@@ -70,10 +75,23 @@ with sync_playwright() as p:
             assert page.evaluate("window.lastUid.op==='couple'&&window.lastUid.p.number==='2'")
             page.locator('#cc-sheet').get_by_text('Fechar',exact=True).click()
             page.locator('.im-thread').first.wait_for()
+            thread=page.locator('.im-thread').first
+            for action in ['Fixar conversa','Adicionar aos favoritos','Arquivar conversa']:
+                thread.click(button='right')
+                page.locator('#cc-sheet').get_by_text(action,exact=True).tap()
+            assert not thread.is_visible()
+            page.locator('.im-filters').get_by_text('Arquivadas').tap()
+            thread.click(button='right')
+            page.locator('#cc-sheet').get_by_text('Desarquivar conversa').tap()
+            page.locator('.im-filters').get_by_text('Favoritas').tap()
+            thread.wait_for()
             page.locator('#im-style').select_option('dark')
             page.locator('.im-thread').first.click()
             page.locator('#chat-texto-enviar').wait_for()
             page.wait_for_function('!!window.nhChat.scope()')
+            page.locator('.nh-chat-message-menu').first.click()
+            page.get_by_text('Favoritar mensagem',exact=True).tap()
+            page.locator('.chat-linha.im-starred').wait_for()
             page.locator('#janela-chat .vn-mic').tap()
             page.locator('.vn-pause').wait_for()
             page.wait_for_timeout(1350)
@@ -308,6 +326,15 @@ with sync_playwright() as p:
     cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
     page.wait_for_function("JSON.parse(localStorage.fixture).posts.at(-1).kind==='audio'")
     page.locator('#circulos .vn-mic').wait_for()
+    page.locator('.im-play').last.tap()
+    page.wait_for_function("document.querySelector('.im-sound').currentTime>0.05")
+    page.locator('.im-speed').last.tap()
+    assert page.locator('.im-sound').last.evaluate('a=>a.playbackRate')==1.5
+    page.wait_for_function("!!document.querySelector('.im-wave i[style]')")
+    page.screenshot(path=str(OUT/'voice-player.png'))
+    page.locator('.cc-bubble').last.get_by_label('Ações da mensagem').click()
+    page.get_by_text('Favoritar mensagem',exact=True).tap()
+    page.locator('.cc-bubble.im-starred').wait_for()
     assert not errors,errors
     print('PASS circles, navigation, private chat isolation, 4 simultaneous video peers')
     browser.close()
