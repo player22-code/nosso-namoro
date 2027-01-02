@@ -33,7 +33,8 @@ client.rpc=async (method,args)=>{
  if(op==='exit')me.call=null;
  if(op==='signal')s.signals.push({id:s.signals.length+1,src:p.session,dst:p.target,data:p.packet});
  if(op==='inbox')data={peers:s.members.filter(m=>m.call&&m.id!==uid).map(m=>({id:m.call,nick:m.nick,video:m.video})),packets:s.signals.filter(x=>x.id>p.after&&x.dst===p.session)};
- localStorage.setItem('fixture',JSON.stringify(s));return {data,error:null}
+ if(['create','join','post','call','exit','signal'].includes(op))localStorage.setItem('fixture',JSON.stringify(s));
+ return {data,error:null}
  });
 };
 window.NH_ICE_SERVERS=[];
@@ -298,6 +299,15 @@ with sync_playwright() as p:
     page.locator('.cc-foot [aria-label=Emojis]').click()
     page.locator('.im-emoji button').first.click()
     assert page.locator('.cc-foot textarea').input_value()=='❤️'
+    page.get_by_placeholder('Mensagem para o grupo').fill('')
+    rect=page.locator('#circulos .vn-mic').bounding_box()
+    point={'x':rect['x']+22,'y':rect['y']+22}
+    cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[point]})
+    page.locator('.vn-hint').wait_for()
+    page.wait_for_timeout(900)
+    cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+    page.wait_for_function("JSON.parse(localStorage.fixture).posts.at(-1).kind==='audio'")
+    page.locator('#circulos .vn-mic').wait_for()
     assert not errors,errors
     print('PASS circles, navigation, private chat isolation, 4 simultaneous video peers')
     browser.close()
