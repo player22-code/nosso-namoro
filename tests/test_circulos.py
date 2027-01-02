@@ -73,12 +73,7 @@ with sync_playwright() as p:
             page.locator('.im-thread').first.click()
             page.locator('#chat-texto-enviar').wait_for()
             page.wait_for_function('!!window.nhChat.scope()')
-            page.evaluate('''window.touchTrace=[];
-              for(const t of ['pointerdown','pointerup','pointercancel','click'])document.addEventListener(t,e=>touchTrace.push([e.type,e.target.outerHTML.slice(0,110),e.isPrimary,e.button]),true)''')
             page.locator('#janela-chat .vn-mic').tap()
-            page.wait_for_timeout(750)
-            print('voice state',errors,page.evaluate('''[touchTrace,document.hidden,nhChatMedia.active(),document.querySelector('.nh-media-draft').innerText,document.querySelector('.nh-media-note').innerText]'''),flush=True)
-            page.screenshot(path=str(OUT/'voice-start.png'))
             page.locator('.vn-pause').wait_for()
             page.wait_for_timeout(1350)
             page.locator('.vn-pause').tap()
@@ -87,14 +82,14 @@ with sync_playwright() as p:
             page.wait_for_function("document.querySelector('.vn-wave audio').currentTime>0.1")
             page.locator('.vn-resume').tap()
             page.wait_for_timeout(1150)
-            page.evaluate('''window.oldSend=window.nhChat.sendMedia;window.nhChat.sendMedia=async d=>{
+            page.evaluate('''()=>{window.oldSend=window.nhChat.sendMedia;window.nhChat.sendMedia=async d=>{
                 const ctx=new AudioContext();
                 window.voiceDuration=(await ctx.decodeAudioData(await d.blob.arrayBuffer())).duration;
                 ctx.close()
-            }''')
+            }}''')
             page.locator('.vn-send').tap()
             page.wait_for_function("window.voiceDuration>2")
-            page.evaluate('window.nhChat.sendMedia=window.oldSend')
+            page.evaluate('()=>{window.nhChat.sendMedia=window.oldSend}')
             page.locator('#cc-strip button').click()
             page.locator('#im-style').select_option('light')
             page.get_by_role('button',name='+ Criar círculo',exact=True).click()
