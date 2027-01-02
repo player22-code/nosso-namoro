@@ -90,7 +90,7 @@ with sync_playwright() as p:
             page.locator('#chat-texto-enviar').wait_for()
             page.wait_for_function('!!window.nhChat.scope()')
             page.locator('.nh-chat-message-menu').first.click()
-            page.get_by_text('Favoritar mensagem',exact=True).tap()
+            page.get_by_role('button',name='Favoritar mensagem',exact=True).tap()
             page.locator('.chat-linha.im-starred').wait_for()
             page.locator('#janela-chat .vn-mic').tap()
             page.locator('.vn-pause').wait_for()
@@ -332,9 +332,18 @@ with sync_playwright() as p:
     assert page.locator('.im-sound').last.evaluate('a=>a.playbackRate')==1.5
     page.wait_for_function("!!document.querySelector('.im-wave i[style]')")
     page.screenshot(path=str(OUT/'voice-player.png'))
+    page.locator('.im-speed').last.tap()
+    assert page.locator('.im-sound').last.evaluate('a=>a.playbackRate')==2
+    page.locator('.im-speed').last.tap()
+    assert page.locator('.im-sound').last.evaluate('a=>a.playbackRate')==1
+    page.locator('.cc-bubble blockquote').last.tap()
+    assert page.locator('.cc-bubble').get_by_text('Resposta nova',exact=True).first.is_visible()
     page.locator('.cc-bubble').last.get_by_label('Ações da mensagem').click()
-    page.get_by_text('Favoritar mensagem',exact=True).tap()
+    page.get_by_role('button',name='Favoritar mensagem',exact=True).tap()
     page.locator('.cc-bubble.im-starred').wait_for()
+    page.get_by_label('Buscar no grupo',exact=True).click()
+    page.locator('#cc-sheet').get_by_text('★ Favoritas',exact=True).tap()
+    page.locator('#cc-sheet').get_by_text('Ana · Mídia',exact=True).tap()
     assert not errors,errors
     print('PASS circles, navigation, private chat isolation, 4 simultaneous video peers')
     browser.close()

@@ -362,7 +362,7 @@ async function list(){
   for(const b of cards.children){
    const id=b.dataset.thread,marks=b.querySelector('.im-marks');
    b.dataset.pinned=Number(pins.has(id));
-   marks.textContent=(pins.has(id)?'⚑ ':'')+(favorites.has(id)?'★':'');
+   marks.textContent=(pins.has(id)?'Fixada ':'')+(favorites.has(id)?'★':'');
    marks.hidden=!marks.textContent
   }
   cards.append(...[...cards.children].sort((a,b)=>b.dataset.pinned-a.dataset.pinned||b.dataset.time-a.dataset.time));apply()
@@ -399,7 +399,7 @@ async function list(){
   side.append(el('span','','im-marks'));
   let timer,pressed=false;
   const cancel=()=>clearTimeout(timer);
-  b.onpointerdown=e=>{pressed=false;cancel();if(e.button===0)timer=setTimeout(()=>{pressed=true;options(b,name)},500)};
+  b.onpointerdown=e=>{pressed=false;cancel();if(e.button===0)timer=setTimeout(()=>{if(!b.isConnected||!dlg.open||sheet.open)return;pressed=true;options(b,name)},500)};
   b.onpointerup=b.onpointercancel=b.onpointerleave=cancel;
   b.onpointermove=e=>{if(Math.abs(e.movementX)+Math.abs(e.movementY)>6)cancel()};
   b.oncontextmenu=e=>{e.preventDefault();cancel();if(!sheet.open)options(b,name)};
